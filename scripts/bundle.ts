@@ -107,6 +107,15 @@ else if (sharedCss.gzip > budgets.sharedCssGzip) {
 	failures.push(`shared CSS ${sharedCss.gzip} exceeds ${budgets.sharedCssGzip}`);
 }
 if (!entry?.isEntry) failures.push("missing index.html entry in Vite manifest");
+// A deploy without prerendered content ships an empty shell; catch it before upload.
+const prerendered = readFileSync(join(dist, "index.html"), "utf8");
+if (!prerendered.includes('<main')) failures.push("dist/index.html is not prerendered: no server-rendered <main> content");
+if (!prerendered.includes('id="state"')) failures.push("dist/index.html is not prerendered: missing hydration state script");
+for (const route of ["docs", "setup", "download", "overview", "machine"]) {
+	if (!statSync(join(dist, `${route}.html`), { throwIfNoEntry: false })) {
+		failures.push(`dist/${route}.html missing: route was not prerendered`);
+	}
+}
 for (const name of eager) {
 	if (!js.some((file) => file.name === name)) failures.push(`missing critical JS asset: ${name}`);
 }
