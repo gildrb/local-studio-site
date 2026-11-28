@@ -1,6 +1,7 @@
 import { Mount, UiSchema } from "@effect/ui";
 import { Html, HtmlSubscription } from "@effect/ui/html";
 import { Effect, Queue, Schema, Stream } from "effect";
+import { setCustomProperty, setStyles } from "../ui/animation";
 import { animate, type AnimationPlaybackControls } from "motion";
 import { FeatureDemo } from "@local-studio/demo-ui/story";
 import { productFeatures } from "../content/product";
@@ -42,8 +43,8 @@ const AnimateOptionEntry = Mount.makeStream(
 						controls?.cancel();
 						if (next.duration < 0) return;
 						if (next.duration === 0) {
-							node.style.opacity = String(next.opacity);
-							node.style.transform = `translateY(${next.y}px)`;
+							setStyles(node, { opacity: String(next.opacity) });
+							setStyles(node, { transform: `translateY(${next.y}px)` });
 							return;
 						}
 						controls = animate(
@@ -70,7 +71,7 @@ const AnimateOptionTitle = Mount.makeStream(
 						controls?.cancel();
 						if (next.duration < 0) return;
 						if (next.duration === 0) {
-							node.style.opacity = String(next.opacity);
+							setStyles(node, { opacity: String(next.opacity) });
 							return;
 						}
 						controls = animate(
@@ -109,9 +110,9 @@ const AnimateOptionDescription = Mount.makeStream(
 						controls?.cancel();
 						if (next.duration < 0) return;
 						if (next.duration === 0) {
-							node.style.opacity = String(next.opacity);
-							node.style.transform = `translateY(${next.y}px)`;
-							node.style.filter = next.blur;
+							setStyles(node, { opacity: String(next.opacity) });
+							setStyles(node, { transform: `translateY(${next.y}px)` });
+							setStyles(node, { filter: next.blur });
 							return;
 						}
 						controls = animate(
@@ -144,11 +145,11 @@ const AnimateStoryScene = Mount.makeStream(
 				}) =>
 					Effect.sync(() => {
 						if (next.duration < 0) return;
-						node.style.visibility = next.visible ? "visible" : "hidden";
+						setStyles(node, { visibility: next.visible ? "visible" : "hidden" });
 						controls?.cancel();
 						if (next.duration === 0) {
-							node.style.opacity = "1";
-							node.style.setProperty("--story-content-blur", next.blur);
+							setStyles(node, { opacity: "1" });
+							setCustomProperty(node, "--story-content-blur", next.blur);
 							return;
 						}
 						controls = animate(

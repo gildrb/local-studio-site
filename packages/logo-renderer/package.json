@@ -3,9 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"exports": {
-		"./react": "./src/renderer/index.tsx"
-	},
+	"exports": {},
 	"scripts": {
 		"generate": "node scripts/generate-logo-mesh.ts",
 		"generate:cta": "node scripts/generate-cta-mesh.ts",

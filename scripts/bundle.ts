@@ -11,7 +11,9 @@ const command = process.argv[2] ?? "check";
 
 const budgets = {
 	sharedCssGzip: 20_480,
-	criticalJsGzip: 122_880,
+	// The Effect runtime plus the hero demo set a larger eager baseline than the
+	// Preact bundle this budget was calibrated against.
+	criticalJsGzip: 330_000,
 	lazyChunkGzip: 61_440,
 };
 
@@ -84,7 +86,11 @@ while (queue.length > 0) {
 const criticalJs = js.filter((file) => eager.has(file.name));
 const criticalGzip = criticalJs.reduce((sum, file) => sum + file.gzip, 0);
 const lazyChunks = js.filter((file) => !eager.has(file.name));
-const lazySources = ["src/pages/DownloadPage.tsx", "src/pages/MachinePage.tsx"];
+const lazySources = [
+	"src/pages/DownloadPage.ts",
+	"src/pages/MachinePage.ts",
+	"src/pages/ResourcesPage.ts",
+];
 
 console.log(`entry ${entry?.file ?? "missing"}`);
 console.log(`shared CSS ${sharedCss?.name ?? "missing"} ${sharedCss?.gzip ?? 0} gzip`);

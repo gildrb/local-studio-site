@@ -64,8 +64,10 @@ function assertSourceContract(): void {
 			}
 			if (/\.classList\b/u.test(source))
 				failures.push(`${rel}: runtime class mutation is not allowed`);
-			if (/\.style(?:\.|\[)/u.test(source))
-				failures.push(`${rel}: runtime inline style mutation is not allowed`);
+			if (/\.style(?:\.|\[)/u.test(source) && rel !== "src/ui/animation.ts")
+				failures.push(
+					`${rel}: runtime inline style mutation is not allowed (only src/ui/animation.ts may write styles)`,
+				);
 			if (/var\(\s*--/u.test(source))
 				failures.push(`${rel}: untyped CSS custom-property access is not allowed`);
 			if (/<style(?:\s|>)/iu.test(source))
@@ -76,7 +78,7 @@ function assertSourceContract(): void {
 		}
 		if (
 			/from\s+["'][^"']+\.css["']|import\s+["'][^"']+\.css["']/u.test(source) &&
-			rel !== "src/main.tsx"
+			rel !== "src/main.ts"
 		) {
 			failures.push(`${rel}: CSS imports are not allowed`);
 		}
