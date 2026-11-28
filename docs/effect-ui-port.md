@@ -72,3 +72,54 @@ anywhere). Branch `effect-ui`.
     must keep working (markup parity).
 12. Checks: vp check, vp test, vp run validate, vp build; scripts/check-styles
     and index-html script may need tsx extension updates.
+
+## Status (foundation commit bb5391c)
+
+Mine, compiles clean against @effect/ui except App/main cascades:
+- src/routes.ts (AppRoute), src/ui/sx.ts, src/ui/icons.ts, src/App.ts,
+  src/main.ts (hydrate on prerendered routes, mount otherwise),
+  src/entry.server.ts (HttpRouter.addAll + prerender list),
+  src/components/{Links,Link,MediaFrame,Footer,BrandLogo,PageIntro,PageCta,
+  CopyButton,PromptBlock,Header(=Shell with slots.content),PageShell,DocsLayout}.ts,
+  ui/prose.ts. Old .tsx/app/ deleted. vite.config.ts (react aliases gone,
+  HtmlServerVite plugin in), scripts/site-plugin.ts (prerender removed,
+  HtmlServerVite owns SSR), scripts/index-html.ts (app-html marker, main.ts),
+  index.html regenerated, tsconfig.app.json (jsx/react paths removed),
+  env.d.ts (+HtmlServerViteDocument reference). effect@4 + @effect/ui snapshot
+  installed.
+
+### Learned API facts (use in remaining ports)
+- `view` must return ONE `View.Content` (no arrays/fragments): compose with
+  `.children([...])`; nested arrays must be spread.
+- Element events: mouseenter/mouseleave (no pointerenter/pointerover);
+  click payload is PointerPayload (`pointerId === -1` = keyboard click).
+- Handlers: `Msg | (payload) => Msg | undefined`; `{ preventDefault: true }`
+  third arg only cancels when a message was returned.
+- `$.set` takes the whole Model; use `$.evolve({field})`. Steps chain `.run`.
+- `Command.asNoop` pipes; mounts end in `Component.noop` via
+  `Mount.map(() => Component.noop)`.
+- Mount.makeStream body: `(node: HTMLElement, args, changes) => Stream`;
+  streams via `Stream.callback` + `Queue.offerUnsafe` +
+  `Effect.acquireRelease`; arg changes observed through `changes`.
+- `View` type lives in "@effect/ui", not "@effect/ui/html".
+- `sx`/classes: only StyleX-compiled styles pass `classes()`; raw class
+  strings go through a second `.class("...")` call.
+- effect v4 HttpRouter: `HttpRouter.addAll([HttpRouter.route(...)])` returns
+  the Layer the HtmlServerVite entry exports as default.
+- HtmlSubscription.onWindow supports only focus/blur; matchMedia goes in a
+  mount (see SyncSheet in Header.ts).
+
+### Still open
+1. Children ports: src/pages (7), src/sections + hooks + logo
+   (sub-737a9f76), packages/demo-ui (sub-7104b063) - running.
+2. App/main cascades clear once pages are components; App renders ONE page
+   node (SkySelection must fold into the page or Shell subscriptions).
+3. Head titles: pages set Head.title themselves (from domain/route.ts).
+4. Deps removal after ports: preact, preact-render-to-string,
+   @tabler/icons-react, motion/react usage (keep vanilla motion), react
+   aliases in packages/demo-ui vite config; then `vp check`, `vp test`,
+   `vp run validate`, `vp build` (prerender all six routes), and reconcile
+   scripts/check-styles + bundle budgets.
+5. BrowserRouter does link interception/hash-scroll/scroll-restore/focus;
+   verify parity behaviors: scroll-to-top on push + heading focus,
+   route guard script no longer needed (all routes prerendered).
