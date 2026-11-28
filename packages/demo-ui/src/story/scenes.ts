@@ -1,8 +1,8 @@
-import { AutomateDemo } from "./automate-demo";
-import { ConfigureDemo } from "./configure-demo";
-import { ControlDemo } from "./control-demo";
-import { ServeDemo } from "./serve-demo";
-import { WorkDemo } from "./work-demo";
+import { AutomateDemo } from "./automate-demo.ts";
+import { ConfigureDemo } from "./configure-demo.ts";
+import { ControlDemo } from "./control-demo.ts";
+import { ServeDemo } from "./serve-demo.ts";
+import { WorkDemo } from "./work-demo.ts";
 
 export const scenes = {
 	control: ControlDemo,

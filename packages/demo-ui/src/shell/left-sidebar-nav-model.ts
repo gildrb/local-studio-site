@@ -1,5 +1,5 @@
-import { Activity, Boxes, Clock, ServerCog, TrendingUp } from "../ui/icon-registry";
-import type { IconComponent } from "../ui/icon-registry";
+import { Activity, Boxes, Clock, ServerCog, TrendingUp } from "../ui/icon-registry.ts";
+import type { IconComponent } from "../ui/icon-registry.ts";
 
 // An icon view function from the Effect UI registry; styled through className
 // and stroke width.

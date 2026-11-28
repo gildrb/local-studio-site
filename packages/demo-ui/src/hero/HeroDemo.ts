@@ -4,15 +4,15 @@ import { Effect, Queue, Schema, Stream } from "effect";
 import * as stylex from "@stylexjs/stylex";
 import { styles } from "./HeroDemo.styles.ts";
 import { demoStyles, lightTheme } from "../styles/demo-root.styles.ts";
-import { ArrowUp, ChevronDown, Plus } from "../ui/icon-registry";
-import { AgentChatPaneHeader } from "../workbench/agent-chat-pane-header";
-import { AgentComposerStatusBar } from "../workbench/agent-composer-status-bar";
-import { AgentComposerTextArea } from "../workbench/agent-composer-textarea";
-import { ComputerStatusPanel } from "../workbench/computer-status-panel";
-import { AssistantMessageActions } from "../workbench/assistant-message-actions";
-import { ToolBlockView, type ToolBlock } from "../workbench/tool-block";
-import { UserMessage } from "../workbench/user-message";
-import { BlockDemoTabs } from "../hooks/block-demo-tabs";
+import { ArrowUp, ChevronDown, Plus } from "../ui/icon-registry.ts";
+import { AgentChatPaneHeader } from "../workbench/agent-chat-pane-header.ts";
+import { AgentComposerStatusBar } from "../workbench/agent-composer-status-bar.ts";
+import { AgentComposerTextArea } from "../workbench/agent-composer-textarea.ts";
+import { ComputerStatusPanel } from "../workbench/computer-status-panel.ts";
+import { AssistantMessageActions } from "../workbench/assistant-message-actions.ts";
+import { ToolBlockView, type ToolBlock } from "../workbench/tool-block.ts";
+import { UserMessage } from "../workbench/user-message.ts";
+import { BlockDemoTabs } from "../hooks/block-demo-tabs.ts";
 import {
 	DEMO_MODEL,
 	DEMO_PROMPT,
@@ -27,13 +27,13 @@ import {
 	browserDemoClock,
 	type DemoClock,
 	type DemoState,
-} from "../scenario/sequence";
-import { ComputerHeader, ComputerLauncherPanel, type ComputerTab } from "./computer-header";
-import { HeroDesktopSidebar } from "./desktop-sidebar";
-import { HeroFilesystemTree } from "./files-tree";
-import type { HeroTaskId } from "./projects-nav";
-import { HeroReviewPanel } from "./review-panel";
-import { classes } from "../ui/sx";
+} from "../scenario/sequence.ts";
+import { ComputerHeader, ComputerLauncherPanel, type ComputerTab } from "./computer-header.ts";
+import { HeroDesktopSidebar } from "./desktop-sidebar.ts";
+import { HeroFilesystemTree } from "./files-tree.ts";
+import type { HeroTaskId } from "./projects-nav.ts";
+import { HeroReviewPanel } from "./review-panel.ts";
+import { classes } from "../ui/sx.ts";
 
 type ChatMessage = { id: string; role: "user" | "assistant"; text: string };
 type AgentModel = {

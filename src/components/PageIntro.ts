@@ -1,10 +1,10 @@
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
 import type { View } from "@effect/ui";
-import type { AnyContent } from "../ui/view";
-import { colors, constants, lengths } from "../styles/public-tokens.stylex";
-import { classes } from "../ui/sx";
+import type { AnyContent } from "../ui/view.ts";
+import { colors, constants, lengths } from "../styles/public-tokens.stylex.ts";
+import { classes } from "../ui/sx.ts";
 
 interface PageIntroOptions<M> {
 	readonly actions?: AnyContent<M> | View.Children<M> | string | undefined;

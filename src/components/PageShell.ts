@@ -1,8 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
-import type { AnyContent, AnyChildren } from "../ui/view";
-import { Shell } from "./Header";
-import { classes } from "../ui/sx";
+import type { AnyContent, AnyChildren } from "../ui/view.ts";
+import { Shell } from "./Header.ts";
+import { classes } from "../ui/sx.ts";
 
 // `display: contents`: the wrapper never becomes a box, so the shell's flex
 // layout sees the page's own children directly.

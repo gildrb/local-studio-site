@@ -1,9 +1,9 @@
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { classes } from "../ui/sx";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./configure-demo.styles.ts";
-import { Cpu, Monitor, Plus, Server, SquarePen } from "../ui/icon-registry";
-import { STORY_CROP } from "./demo-frame";
-import { DemoShell } from "./demo-shell";
+import { Cpu, Monitor, Plus, Server, SquarePen } from "../ui/icon-registry.ts";
+import { STORY_CROP } from "./demo-frame.ts";
+import { DemoShell } from "./demo-shell.ts";
 import type { Html } from "@effect/ui/html";
 
 const MACHINES = [

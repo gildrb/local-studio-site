@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, constants } from "./public-tokens.stylex";
+import { colors, constants } from "./public-tokens.stylex.ts";
 
 const coarsePointer = "@media (hover: none) and (pointer: coarse)";
 const reducedMotion = "@media (prefers-reduced-motion: reduce)";

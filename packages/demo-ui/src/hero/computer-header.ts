@@ -1,6 +1,6 @@
 import { UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
-import type { HeroDemoMessageValue } from "./HeroDemo";
+import type { HeroDemoMessageValue } from "./HeroDemo.ts";
 import { Schema } from "effect";
 import { demoStyles } from "../styles/demo-root.styles.ts";
 import { styles } from "./computer-header.styles.ts";
@@ -15,9 +15,9 @@ import {
 	Plus,
 	TerminalSquare,
 	type IconComponent,
-} from "../ui/icon-registry";
-import { CloseIcon } from "../ui/icons";
-import { classes } from "../ui/sx";
+} from "../ui/icon-registry.ts";
+import { CloseIcon } from "../ui/icons.ts";
+import { classes } from "../ui/sx.ts";
 
 export type ComputerTab =
 	| "status"

@@ -1,14 +1,14 @@
-import { Head } from "@effect/ui";
+import { pageHead } from "../ui/head.ts";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
-import { baseStyles } from "../styles/base-styles";
-import { CtaPair } from "../components/Links";
-import { PageIntro } from "../components/PageIntro";
-import { PageShell } from "../components/PageShell";
-import { docsPath, downloadLabel } from "../domain/route";
-import { release } from "../domain/release";
-import { styles } from "../styles/pages-styles";
-import { classes } from "../ui/sx";
+import { baseStyles } from "../styles/base-styles.ts";
+import { CtaPair } from "../components/Links.ts";
+import { PageIntro } from "../components/PageIntro.ts";
+import { PageShell } from "../components/PageShell.ts";
+import { docsPath, downloadLabel, downloadPath } from "../domain/route.ts";
+import { release } from "../domain/release.ts";
+import { styles } from "../styles/pages-styles.ts";
+import { classes } from "../ui/sx.ts";
 
 export const DownloadPage = Html.component({
 	name: "DownloadPage",
@@ -17,7 +17,7 @@ export const DownloadPage = Html.component({
 }).make({
 	init: () => ({}),
 	update: ($) => $.model,
-	head: () => [Head.title(downloadLabel())],
+	head: () => pageHead(downloadLabel(), downloadPath),
 	view: (h) =>
 		PageShell(h, {
 			backHref: "/",

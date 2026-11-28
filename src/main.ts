@@ -2,10 +2,10 @@ import { Layer, Effect } from "effect";
 import { BrowserRouter, BrowserHost, HtmlHydrate } from "@effect/ui/html";
 import { Router } from "@effect/ui";
 import * as stylex from "@stylexjs/stylex";
-import { App } from "./App";
-import { AppRoute } from "./routes";
-import { assets } from "./domain/asset";
-import { baseStyles } from "./styles/base-styles";
+import { App } from "./App.ts";
+import { AppRoute } from "./routes.ts";
+import { assets } from "./domain/asset.ts";
+import { baseStyles } from "./styles/base-styles.ts";
 import "./styles/stylex-entry.css";
 
 document.documentElement.className =

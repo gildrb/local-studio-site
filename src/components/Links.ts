@@ -1,11 +1,11 @@
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
 import type { View } from "@effect/ui";
-import type { AnyContent } from "../ui/view";
-import { colors, constants, lengths, times } from "../styles/public-tokens.stylex";
-import { downloadLabel, downloadPath } from "../domain/route";
-import { classes } from "../ui/sx";
+import type { AnyContent } from "../ui/view.ts";
+import { colors, constants, lengths, times } from "../styles/public-tokens.stylex.ts";
+import { downloadLabel, downloadPath } from "../domain/route.ts";
+import { classes } from "../ui/sx.ts";
 
 interface Cta {
 	readonly href: string;

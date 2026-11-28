@@ -1,9 +1,9 @@
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { TokenActivityHeatmap } from "../usage/token-activity-heatmap";
-import { classes } from "../ui/sx";
+import { TokenActivityHeatmap } from "../usage/token-activity-heatmap.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./control-demo.styles.ts";
-import { STORY_CROP } from "./demo-frame";
-import { DemoShell } from "./demo-shell";
+import { STORY_CROP } from "./demo-frame.ts";
+import { DemoShell } from "./demo-shell.ts";
 import type { Html } from "@effect/ui/html";
 
 function demoDays(): Array<{

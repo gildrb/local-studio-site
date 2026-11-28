@@ -2,8 +2,8 @@ import { UiSchema } from "@effect/ui";
 import { Schema } from "effect";
 import { Html } from "@effect/ui/html";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { GitBranchIcon } from "../ui/icons";
-import { classes } from "../ui/sx";
+import { GitBranchIcon } from "../ui/icons.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./agent-composer-status-bar.styles.ts";
 
 export const AgentComposerStatusBarEvents = UiSchema.TaggedEnum({

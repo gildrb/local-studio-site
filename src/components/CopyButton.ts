@@ -1,10 +1,10 @@
 import { Command, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Effect, Schema } from "effect";
-import { baseStyles } from "../styles/base-styles";
+import { baseStyles } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
-import { colors, lengths, times } from "../styles/public-tokens.stylex";
-import { classes } from "../ui/sx";
+import { colors, lengths, times } from "../styles/public-tokens.stylex.ts";
+import { classes } from "../ui/sx.ts";
 
 const copyPath =
 	"M8.25 2c.14 0 .25.11.25.25V3H10v-.75C10 1.28 9.22.5 8.25.5h-5.5C1.78.5 1 1.28 1 2.25v7.5c0 .97.78 1.75 1.75 1.75H4.5V10H2.75a.25.25 0 0 1-.25-.25v-7.5c0-.14.11-.25.25-.25zm5 4c.14 0 .25.11.25.25v7.5q-.02.23-.25.25h-5.5a.25.25 0 0 1-.25-.25v-7.5c0-.14.11-.25.25-.25zm0 9.5c.97 0 1.75-.78 1.75-1.75v-7.5c0-.97-.78-1.75-1.75-1.75h-5.5C6.78 4.5 6 5.28 6 6.25v7.5c0 .97.78 1.75 1.75 1.75z";

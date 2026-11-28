@@ -1,9 +1,9 @@
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { classes } from "../ui/sx";
-import { STORY_CROP } from "./demo-frame";
-import { DemoShell } from "./demo-shell";
+import { classes } from "../ui/sx.ts";
+import { STORY_CROP } from "./demo-frame.ts";
+import { DemoShell } from "./demo-shell.ts";
 import { styles } from "./work-demo.styles.ts";
-import { ChevronDown } from "../ui/icon-registry";
+import { ChevronDown } from "../ui/icon-registry.ts";
 import type { Html } from "@effect/ui/html";
 
 const PRIMARY_METRICS = [

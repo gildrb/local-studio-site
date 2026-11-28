@@ -1,15 +1,15 @@
-import { Head } from "@effect/ui";
+import { pageHead } from "../ui/head.ts";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
-import { baseStyles } from "../styles/base-styles";
-import { docsPath, routes, setupPath } from "../domain/route";
-import { CtaPair } from "../components/Links";
-import { DocsLayout } from "../components/DocsLayout";
-import { PageIntro } from "../components/PageIntro";
-import { PageShell } from "../components/PageShell";
-import { site } from "../domain/site";
-import { styles } from "../styles/pages-styles";
-import { classes } from "../ui/sx";
+import { baseStyles } from "../styles/base-styles.ts";
+import { docsPath, routes, setupPath } from "../domain/route.ts";
+import { CtaPair } from "../components/Links.ts";
+import { DocsLayout } from "../components/DocsLayout.ts";
+import { PageIntro } from "../components/PageIntro.ts";
+import { PageShell } from "../components/PageShell.ts";
+import { site } from "../domain/site.ts";
+import { styles } from "../styles/pages-styles.ts";
+import { classes } from "../ui/sx.ts";
 
 const toc = [
 	["Prerequisites", "prerequisites"],
@@ -51,7 +51,7 @@ export const DocsPage = Html.component({
 }).make({
 	init: () => ({}),
 	update: ($) => $.model,
-	head: () => [Head.title(routes[docsPath].title)],
+	head: () => pageHead(routes[docsPath].title, docsPath),
 	view: (h) =>
 		PageShell(h, {
 			children: [

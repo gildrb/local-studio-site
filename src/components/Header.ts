@@ -1,10 +1,10 @@
 import { Command, Component, Mount, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Effect, Queue, Schema, Stream } from "effect";
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
-import { site } from "../domain/site";
-import { downloadLabel, downloadPath, homePath, productNav, resourceNav } from "../domain/route";
+import { site } from "../domain/site.ts";
+import { downloadLabel, downloadPath, homePath, productNav, resourceNav } from "../domain/route.ts";
 import {
 	closedNav,
 	desktopMenu,
@@ -12,15 +12,15 @@ import {
 	reduceNav,
 	type MenuId,
 	type NavSurface,
-} from "../domain/nav";
-import { headerStyles } from "../styles/header-styles";
-import { shellStyles } from "../styles/shell-styles";
-import { classes } from "../ui/sx";
-import { ArrowLeftIcon, ChevronDownIcon, EqualIcon, XIcon } from "../ui/icons";
-import { BrandLogo } from "./BrandLogo";
-import { DownloadButton, Link } from "./Links";
-import { Footer } from "./Footer";
-import { SkySelection } from "../hooks/SkySelection";
+} from "../domain/nav.ts";
+import { headerStyles } from "../styles/header-styles.ts";
+import { shellStyles } from "../styles/shell-styles.ts";
+import { classes } from "../ui/sx.ts";
+import { ArrowLeftIcon, ChevronDownIcon, EqualIcon, XIcon } from "../ui/icons.ts";
+import { BrandLogo } from "./BrandLogo.ts";
+import { DownloadButton, Link } from "./Links.ts";
+import { Footer } from "./Footer.ts";
+import { SkySelection } from "../hooks/SkySelection.ts";
 
 type NavLink = {
 	readonly label: string;

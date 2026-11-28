@@ -1,7 +1,7 @@
 import { UiSchema } from "@effect/ui";
 import { Schema } from "effect";
 import { Html } from "@effect/ui/html";
-import type { DemoToolArgs } from "../scenario/sequence";
+import type { DemoToolArgs } from "../scenario/sequence.ts";
 import { demoStyles } from "../styles/demo-root.styles.ts";
 import {
 	ChevronRight,
@@ -11,8 +11,8 @@ import {
 	SquarePen,
 	TerminalSquare,
 	type IconComponent,
-} from "../ui/icon-registry";
-import { classes } from "../ui/sx";
+} from "../ui/icon-registry.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./tool-block.styles.ts";
 
 export type ToolStatus = "done" | "running";

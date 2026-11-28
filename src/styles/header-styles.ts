@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, constants, lengths, times } from "./public-tokens.stylex";
+import { colors, constants, lengths, times } from "./public-tokens.stylex.ts";
 
 const mobile = "@media (max-width: 900px)";
 const mobileNavHeight = `max(${lengths.navHeight}, calc(env(safe-area-inset-top, 0px) + 44px))`;

@@ -2,7 +2,7 @@ import { Subscription, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 import * as stylex from "@stylexjs/stylex";
-import { selectionStyles } from "../styles/base-styles";
+import { selectionStyles } from "../styles/base-styles.ts";
 
 const selectionStops = [
 	selectionStyles.brightToDay,

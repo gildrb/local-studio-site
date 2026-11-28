@@ -2,8 +2,8 @@ import { Command, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Effect, Schema } from "effect";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { Copy } from "../ui/icon-registry";
-import { classes } from "../ui/sx";
+import { Copy } from "../ui/icon-registry.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./assistant-message-actions.styles.ts";
 
 export const AssistantMessageActionsMessage = UiSchema.TaggedEnum({

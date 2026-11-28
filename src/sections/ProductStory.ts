@@ -1,17 +1,17 @@
 import { Mount, UiSchema } from "@effect/ui";
 import { Html, HtmlSubscription } from "@effect/ui/html";
 import { Effect, Queue, Schema, Stream } from "effect";
-import { setCustomProperty, setStyles } from "../ui/animation";
+import { setCustomProperty, setStyles } from "../ui/animation.ts";
 import { animate, type AnimationPlaybackControls } from "motion";
 import { FeatureDemo } from "@local-studio/demo-ui/story";
-import { productFeatures } from "../content/product";
-import { site } from "../domain/site";
-import { motion } from "../domain/motion";
-import { baseStyles } from "../styles/base-styles";
-import { styles } from "../styles/sections-styles";
-import { renderInlineProse } from "../ui/prose";
-import { storyIndex, storyOptionsTime, storyPosition } from "./product-story-motion";
-import { classes } from "../ui/sx";
+import { productFeatures } from "../content/product.ts";
+import { site } from "../domain/site.ts";
+import { motion } from "../domain/motion.ts";
+import { baseStyles } from "../styles/base-styles.ts";
+import { styles } from "../styles/sections-styles.ts";
+import { renderInlineProse } from "../ui/prose.ts";
+import { storyIndex, storyOptionsTime, storyPosition } from "./product-story-motion.ts";
+import { classes } from "../ui/sx.ts";
 
 const MOBILE_STORY_QUERY = "(max-width: 900px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";

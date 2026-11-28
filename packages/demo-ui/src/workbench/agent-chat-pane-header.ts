@@ -2,8 +2,8 @@ import { Component, Mount, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Effect, Schema } from "effect";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { Menu, PanelRightFilled, PanelRightHollow } from "../ui/icon-registry";
-import { classes } from "../ui/sx";
+import { Menu, PanelRightFilled, PanelRightHollow } from "../ui/icon-registry.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./agent-chat-pane-header.styles.ts";
 
 export const AgentChatPaneHeaderMessage = UiSchema.TaggedEnum({

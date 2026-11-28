@@ -2,8 +2,8 @@ import { UiSchema } from "@effect/ui";
 import { Schema } from "effect";
 import { Html } from "@effect/ui/html";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { formatNumber } from "../lib/formatters";
-import { classes } from "../ui/sx";
+import { formatNumber } from "../lib/formatters.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./token-activity-heatmap.styles.ts";
 
 const DAY_MS = 86_400_000;

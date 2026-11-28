@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { colors, constants, lengths, times } from "./public-tokens.stylex";
+import { colors, constants, lengths, times } from "./public-tokens.stylex.ts";
 
 const desktop = "@media (min-width: 901px)";
 const canHover = "@media (hover: hover)";

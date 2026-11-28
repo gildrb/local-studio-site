@@ -1,11 +1,11 @@
 import { demoStyles } from "../styles/demo-root.styles.ts";
 import { styles } from "./review-panel.styles.ts";
-import { GitBranchIcon } from "../ui/icons";
-import { DEMO_DIFF } from "../scenario/sequence";
-import { DiffPreview } from "../workbench/diff-preview";
-import { classes } from "../ui/sx";
+import { GitBranchIcon } from "../ui/icons.ts";
+import { DEMO_DIFF } from "../scenario/sequence.ts";
+import { DiffPreview } from "../workbench/diff-preview.ts";
+import { classes } from "../ui/sx.ts";
 import type { Html } from "@effect/ui/html";
-import type { HeroDemoMessageValue } from "./HeroDemo";
+import type { HeroDemoMessageValue } from "./HeroDemo.ts";
 
 export function HeroReviewPanel(h: Html.H<HeroDemoMessageValue>, props: { ready: boolean }) {
 	return h.section

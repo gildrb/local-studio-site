@@ -1,11 +1,11 @@
 import { UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
-import { colors, constants, lengths, times } from "../styles/public-tokens.stylex";
-import { classes } from "../ui/sx";
-import { CopyButton } from "./CopyButton";
+import { colors, constants, lengths, times } from "../styles/public-tokens.stylex.ts";
+import { classes } from "../ui/sx.ts";
+import { CopyButton } from "./CopyButton.ts";
 
 interface PromptBlockProps {
 	label: string;

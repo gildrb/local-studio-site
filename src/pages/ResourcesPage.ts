@@ -1,14 +1,14 @@
-import { Head } from "@effect/ui";
+import { pageHead } from "../ui/head.ts";
 import { Html } from "@effect/ui/html";
 import type { View } from "@effect/ui";
 import { Schema } from "effect";
-import { baseStyles } from "../styles/base-styles";
-import { CtaPair } from "../components/Links";
-import { Link } from "../components/Links";
-import { DocsLayout } from "../components/DocsLayout";
-import { PageCta } from "../components/PageCta";
-import { PageIntro } from "../components/PageIntro";
-import { PageShell } from "../components/PageShell";
+import { baseStyles } from "../styles/base-styles.ts";
+import { CtaPair } from "../components/Links.ts";
+import { Link } from "../components/Links.ts";
+import { DocsLayout } from "../components/DocsLayout.ts";
+import { PageCta } from "../components/PageCta.ts";
+import { PageIntro } from "../components/PageIntro.ts";
+import { PageShell } from "../components/PageShell.ts";
 import {
 	docsPath,
 	downloadPath,
@@ -16,12 +16,12 @@ import {
 	routePaths,
 	routes,
 	setupPath,
-} from "../domain/route";
-import { release } from "../domain/release";
-import { site } from "../domain/site";
-import { styles } from "../styles/pages-styles";
-import { classes } from "../ui/sx";
-import { ArrowRightIcon, ArrowUpRightIcon } from "../ui/icons";
+} from "../domain/route.ts";
+import { release } from "../domain/release.ts";
+import { site } from "../domain/site.ts";
+import { styles } from "../styles/pages-styles.ts";
+import { classes } from "../ui/sx.ts";
+import { ArrowRightIcon, ArrowUpRightIcon } from "../ui/icons.ts";
 
 const releaseDateFormatter = new Intl.DateTimeFormat("en-US", {
 	dateStyle: "long",
@@ -396,7 +396,7 @@ export const ResourcesPage = Html.component({
 }).make({
 	init: () => ({}),
 	update: ($) => $.model,
-	head: () => [Head.title(routes[overviewPath].title)],
+	head: () => pageHead(routes[overviewPath].title, overviewPath),
 	view: (h) =>
 		PageShell(h, {
 			children: [

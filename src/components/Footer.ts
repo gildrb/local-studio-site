@@ -1,11 +1,11 @@
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
-import { colors, constants, lengths } from "../styles/public-tokens.stylex";
-import { footerRoutes } from "../domain/route";
-import { site } from "../domain/site";
-import { classes } from "../ui/sx";
-import { Link } from "./Links";
+import { colors, constants, lengths } from "../styles/public-tokens.stylex.ts";
+import { footerRoutes } from "../domain/route.ts";
+import { site } from "../domain/site.ts";
+import { classes } from "../ui/sx.ts";
+import { Link } from "./Links.ts";
 
 const pageWidth = `min(${lengths.pageWidth}, calc(100% - ${lengths.pageGutter}))`;
 

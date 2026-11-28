@@ -1,5 +1,5 @@
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { classes } from "../ui/sx";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./serve-demo.styles.ts";
 import {
 	Brain,
@@ -10,9 +10,9 @@ import {
 	Server,
 	Sparkles,
 	Zap,
-} from "../ui/icon-registry";
-import { STORY_CROP } from "./demo-frame";
-import { DemoShell } from "./demo-shell";
+} from "../ui/icon-registry.ts";
+import { STORY_CROP } from "./demo-frame.ts";
+import { DemoShell } from "./demo-shell.ts";
 import type { Html } from "@effect/ui/html";
 
 const MODEL_TABS = [

@@ -1,8 +1,8 @@
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
-import { assets } from "../domain/asset";
-import { classes } from "../ui/sx";
+import { assets } from "../domain/asset.ts";
+import { classes } from "../ui/sx.ts";
 
 const styles = stylex.create({
 	logo: {

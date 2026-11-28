@@ -1,14 +1,14 @@
-import { Head } from "@effect/ui";
+import { pageHead } from "../ui/head.ts";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
-import { baseStyles } from "../styles/base-styles";
-import { homePath, notFoundSuggestions, notFoundTitle } from "../domain/route";
-import { site } from "../domain/site";
-import { Link } from "../components/Links";
-import { PageIntro } from "../components/PageIntro";
-import { PageShell } from "../components/PageShell";
-import { styles } from "../styles/pages-styles";
-import { classes } from "../ui/sx";
+import { baseStyles } from "../styles/base-styles.ts";
+import { homePath, notFoundSuggestions, notFoundTitle } from "../domain/route.ts";
+import { site } from "../domain/site.ts";
+import { Link } from "../components/Links.ts";
+import { PageIntro } from "../components/PageIntro.ts";
+import { PageShell } from "../components/PageShell.ts";
+import { styles } from "../styles/pages-styles.ts";
+import { classes } from "../ui/sx.ts";
 
 export const NotFoundPage = Html.component({
 	name: "NotFoundPage",
@@ -17,7 +17,7 @@ export const NotFoundPage = Html.component({
 }).make({
 	init: () => ({}),
 	update: ($) => $.model,
-	head: () => [Head.title(notFoundTitle())],
+	head: () => pageHead(notFoundTitle(), "/"),
 	view: (h) =>
 		PageShell(h, {
 			children: [

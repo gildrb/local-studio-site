@@ -2,11 +2,11 @@ import { Mount, UiSchema } from "@effect/ui";
 import { Html, HtmlSubscription } from "@effect/ui/html";
 import { Effect, Queue, Schema, Stream } from "effect";
 import { animate } from "motion";
-import { assets } from "../domain/asset";
-import { motion } from "../domain/motion";
-import { baseStyles } from "../styles/base-styles";
-import { styles } from "../styles/sections-styles";
-import { classes } from "../ui/sx";
+import { assets } from "../domain/asset.ts";
+import { motion } from "../domain/motion.ts";
+import { baseStyles } from "../styles/base-styles.ts";
+import { styles } from "../styles/sections-styles.ts";
+import { classes } from "../ui/sx.ts";
 
 type KittyFeature = {
 	readonly title: string;

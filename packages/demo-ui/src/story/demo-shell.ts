@@ -2,11 +2,11 @@ import { Component, Mount, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 import * as stylex from "@stylexjs/stylex";
-import { BlockDemoTabs } from "../hooks/block-demo-tabs";
-import { TrackLightScheme } from "../hooks/track-media";
+import { BlockDemoTabs } from "../hooks/block-demo-tabs.ts";
+import { TrackLightScheme } from "../hooks/track-media.ts";
 import { demoStyles, lightTheme } from "../styles/demo-root.styles.ts";
-import { DEMO_HEIGHT, resolveFrame, TrackDemoFrame } from "./demo-frame";
-import { classes } from "../ui/sx";
+import { DEMO_HEIGHT, resolveFrame, TrackDemoFrame } from "./demo-frame.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./demo-shell.styles.ts";
 
 const SceneName = Schema.Literals(["control", "serve", "work", "automate", "configure"]);

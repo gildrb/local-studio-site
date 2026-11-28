@@ -1,10 +1,10 @@
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
-import type { AnyContent, AnyChildren } from "../ui/view";
-import { colors, lengths, times } from "../styles/public-tokens.stylex";
-import { classes } from "../ui/sx";
-import { Link } from "./Links";
+import type { AnyContent, AnyChildren } from "../ui/view.ts";
+import { colors, lengths, times } from "../styles/public-tokens.stylex.ts";
+import { classes } from "../ui/sx.ts";
+import { Link } from "./Links.ts";
 
 type TocEntry = readonly [label: string, id: string];
 

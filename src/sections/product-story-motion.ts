@@ -1,4 +1,4 @@
-import { motion } from "../domain/motion";
+import { motion } from "../domain/motion.ts";
 
 export const STORY_HYSTERESIS = 0.02;
 

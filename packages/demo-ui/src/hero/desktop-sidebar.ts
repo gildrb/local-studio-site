@@ -8,13 +8,13 @@ import {
 	PanelLeftFilled,
 	Settings,
 	Smartphone,
-} from "../ui/icon-registry";
-import { NavItemDesktop } from "../shell/left-sidebar-nav";
-import { isRouteActive, tabs } from "../shell/left-sidebar-nav-model";
-import { HeroProjectsNav, type HeroTaskId } from "./projects-nav";
-import { classes } from "../ui/sx";
+} from "../ui/icon-registry.ts";
+import { NavItemDesktop } from "../shell/left-sidebar-nav.ts";
+import { isRouteActive, tabs } from "../shell/left-sidebar-nav-model.ts";
+import { HeroProjectsNav, type HeroTaskId } from "./projects-nav.ts";
+import { classes } from "../ui/sx.ts";
 import type { Html } from "@effect/ui/html";
-import type { HeroDemoMessageValue } from "./HeroDemo";
+import type { HeroDemoMessageValue } from "./HeroDemo.ts";
 
 const DEFAULT_SIDEBAR_WIDTH = 244;
 

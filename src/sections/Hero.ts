@@ -1,14 +1,14 @@
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
-import { assets } from "../domain/asset";
+import { assets } from "../domain/asset.ts";
 import { HeroDemo } from "@local-studio/demo-ui/hero";
-import { machinePath, setupPath } from "../domain/route";
-import { CtaPair, Link } from "../components/Links";
-import { LocalAiLogo } from "../logo/LocalAiLogo";
-import { site } from "../domain/site";
-import { baseStyles } from "../styles/base-styles";
-import { styles } from "../styles/sections-styles";
-import { classes } from "../ui/sx";
+import { machinePath, setupPath } from "../domain/route.ts";
+import { CtaPair, Link } from "../components/Links.ts";
+import { LocalAiLogo } from "../logo/LocalAiLogo.ts";
+import { site } from "../domain/site.ts";
+import { baseStyles } from "../styles/base-styles.ts";
+import { styles } from "../styles/sections-styles.ts";
+import { classes } from "../ui/sx.ts";
 import * as stylex from "@stylexjs/stylex";
 
 const fastClock = {

@@ -1,11 +1,11 @@
 import { demoStyles } from "../styles/demo-root.styles.ts";
 import { styles } from "./files-tree.styles.ts";
-import { ChevronDown, ChevronRight, File } from "../ui/icon-registry";
-import { Folder } from "../ui/icons";
-import { fileTone } from "../files/filesystem-tree-model";
-import { classes } from "../ui/sx";
+import { ChevronDown, ChevronRight, File } from "../ui/icon-registry.ts";
+import { Folder } from "../ui/icons.ts";
+import { fileTone } from "../files/filesystem-tree-model.ts";
+import { classes } from "../ui/sx.ts";
 import type { Html } from "@effect/ui/html";
-import type { HeroDemoMessageValue } from "./HeroDemo";
+import type { HeroDemoMessageValue } from "./HeroDemo.ts";
 
 type FsEntry = { name: string; path: string; rel: string; kind: string; size?: number };
 

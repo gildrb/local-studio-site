@@ -1,11 +1,11 @@
 import { Component, Mount } from "@effect/ui";
 import { Effect, Schema } from "effect";
 import { Html } from "@effect/ui/html";
-import { baseStyles } from "../styles/base-styles";
-import { prepareInlineSvg, sponsors } from "./sponsor-logos";
-import { site } from "../domain/site";
-import { styles } from "../styles/sections-styles";
-import { classes } from "../ui/sx";
+import { baseStyles } from "../styles/base-styles.ts";
+import { prepareInlineSvg, sponsors } from "./sponsor-logos.ts";
+import { site } from "../domain/site.ts";
+import { styles } from "../styles/sections-styles.ts";
+import { classes } from "../ui/sx.ts";
 
 const WriteSponsorSvg = Mount.make(
 	"WriteSponsorSvg",

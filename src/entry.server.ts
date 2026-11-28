@@ -4,9 +4,9 @@ import { Router } from "@effect/ui";
 import { Effect } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 import { document } from "virtual:@effect/ui/document";
-import { App } from "./App";
-import { AppRoute } from "./routes";
-import { routePaths } from "./domain/route";
+import { App } from "./App.ts";
+import { AppRoute } from "./routes.ts";
+import { routePaths } from "./domain/route.ts";
 
 const renderPage = (url: string) =>
 	HtmlServer.renderToHtml(App, Router.props(AppRoute)).pipe(

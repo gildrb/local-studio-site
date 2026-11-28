@@ -1,12 +1,12 @@
-import { baseStyles, type PublicStyle } from "../styles/base-styles";
+import { baseStyles, type PublicStyle } from "../styles/base-styles.ts";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
 import type { View } from "@effect/ui";
-import type { AnyContent } from "../ui/view";
-import { constants, lengths } from "../styles/public-tokens.stylex";
-import { setupPath } from "../domain/route";
-import { classes } from "../ui/sx";
-import { CtaPair } from "./Links";
+import type { AnyContent } from "../ui/view.ts";
+import { constants, lengths } from "../styles/public-tokens.stylex.ts";
+import { setupPath } from "../domain/route.ts";
+import { classes } from "../ui/sx.ts";
+import { CtaPair } from "./Links.ts";
 
 const pageWidth = `min(${lengths.pageWidth}, calc(100% - ${lengths.pageGutter}))`;
 

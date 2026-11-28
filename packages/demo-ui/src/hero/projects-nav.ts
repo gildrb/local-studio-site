@@ -1,9 +1,9 @@
 import { demoStyles } from "../styles/demo-root.styles.ts";
 import { styles } from "./projects-nav.styles.ts";
-import { Folder, FolderOpen } from "../ui/icons";
-import { classes } from "../ui/sx";
+import { Folder, FolderOpen } from "../ui/icons.ts";
+import { classes } from "../ui/sx.ts";
 import type { Html } from "@effect/ui/html";
-import type { HeroDemoMessageValue } from "./HeroDemo";
+import type { HeroDemoMessageValue } from "./HeroDemo.ts";
 
 function SidebarRail(h: Html.H<HeroDemoMessageValue>) {
 	return h.div.class(classes(demoStyles.reset, styles.div3));

@@ -1,15 +1,15 @@
-import { Head } from "@effect/ui";
+import { pageHead } from "../ui/head.ts";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
-import { baseStyles } from "../styles/base-styles";
-import { PromptBlock } from "../components/PromptBlock";
-import { overviewPath, routes, setupPath } from "../domain/route";
-import { CtaPair } from "../components/Links";
-import { PageIntro } from "../components/PageIntro";
-import { PageShell } from "../components/PageShell";
-import { site } from "../domain/site";
-import { styles } from "../styles/pages-styles";
-import { classes } from "../ui/sx";
+import { baseStyles } from "../styles/base-styles.ts";
+import { PromptBlock } from "../components/PromptBlock.ts";
+import { overviewPath, routes, setupPath } from "../domain/route.ts";
+import { CtaPair } from "../components/Links.ts";
+import { PageIntro } from "../components/PageIntro.ts";
+import { PageShell } from "../components/PageShell.ts";
+import { site } from "../domain/site.ts";
+import { styles } from "../styles/pages-styles.ts";
+import { classes } from "../ui/sx.ts";
 import setupPromptTemplate from "../content/setup-prompt.txt?raw";
 
 const setupPrompt = setupPromptTemplate.replace(
@@ -24,7 +24,7 @@ export const PromptPage = Html.component({
 }).make({
 	init: () => ({}),
 	update: ($) => $.model,
-	head: () => [Head.title(routes[setupPath].title)],
+	head: () => pageHead(routes[setupPath].title, setupPath),
 	view: (h) =>
 		PageShell(h, {
 			children: [

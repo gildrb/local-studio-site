@@ -1,7 +1,7 @@
 import type { Html } from "@effect/ui/html";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import type { IconComponent } from "../ui/icon-registry";
-import { classes } from "../ui/sx";
+import type { IconComponent } from "../ui/icon-registry.ts";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./left-sidebar-nav.styles.ts";
 
 export function NavItemDesktop<M>(

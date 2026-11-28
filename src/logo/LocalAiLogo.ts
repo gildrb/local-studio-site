@@ -11,25 +11,25 @@ import {
 	cameraRadiusForFov,
 	createEve5Renderer,
 	type RenderControls,
-} from "../../packages/logo-renderer/src/renderer/render";
+} from "../../packages/logo-renderer/src/renderer/render.ts";
 import {
 	resizeCanvas,
 	type CanvasLayout,
-} from "../../packages/logo-renderer/src/renderer/runtime/canvas-sizing";
+} from "../../packages/logo-renderer/src/renderer/runtime/canvas-sizing.ts";
 import {
 	createDrawLoop,
 	type DrawLoop,
-} from "../../packages/logo-renderer/src/renderer/runtime/frame-loop";
-import { loadMesh } from "../../packages/logo-renderer/src/renderer/runtime/load-mesh";
-import { createAtmosphereSurface } from "../../packages/logo-renderer/src/renderer/runtime/atmosphere-surface";
+} from "../../packages/logo-renderer/src/renderer/runtime/frame-loop.ts";
+import { loadMesh } from "../../packages/logo-renderer/src/renderer/runtime/load-mesh.ts";
+import { createAtmosphereSurface } from "../../packages/logo-renderer/src/renderer/runtime/atmosphere-surface.ts";
 import {
 	createPointerController,
 	syncPointerInteractionMode,
-} from "../../packages/logo-renderer/src/renderer/runtime/pointer-input";
-import type { HeroRuntimeState } from "../../packages/logo-renderer/src/renderer/runtime/state";
-import { assets } from "../domain/asset";
-import { styles } from "../styles/sections-styles";
-import { classes } from "../ui/sx";
+} from "../../packages/logo-renderer/src/renderer/runtime/pointer-input.ts";
+import type { HeroRuntimeState } from "../../packages/logo-renderer/src/renderer/runtime/state.ts";
+import { assets } from "../domain/asset.ts";
+import { styles } from "../styles/sections-styles.ts";
+import { classes } from "../ui/sx.ts";
 
 // The renderer package keeps these internal; copied verbatim for DOM parity.
 const shaderStyles = stylex.create({

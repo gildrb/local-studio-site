@@ -1,6 +1,6 @@
 import type { Html } from "@effect/ui/html";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { classes } from "../ui/sx";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./computer-status-panel.styles.ts";
 
 export function ComputerStatusPanel<M>(

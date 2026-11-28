@@ -1,14 +1,14 @@
-import { Head } from "@effect/ui";
+import { pageHead } from "../ui/head.ts";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
-import { baseStyles } from "../styles/base-styles";
-import { machineSections } from "../agent/machine";
-import { machinePath, routePaths, routes } from "../domain/route";
-import { Link } from "../components/Links";
-import { PageShell } from "../components/PageShell";
-import { site } from "../domain/site";
-import { styles } from "../styles/pages-styles";
-import { classes } from "../ui/sx";
+import { baseStyles } from "../styles/base-styles.ts";
+import { machineSections } from "../agent/machine.ts";
+import { machinePath, routePaths, routes } from "../domain/route.ts";
+import { Link } from "../components/Links.ts";
+import { PageShell } from "../components/PageShell.ts";
+import { site } from "../domain/site.ts";
+import { styles } from "../styles/pages-styles.ts";
+import { classes } from "../ui/sx.ts";
 import localStudioAscii from "../content/local-studio-ascii.txt?raw";
 
 const sections = machineSections();
@@ -20,7 +20,7 @@ export const MachinePage = Html.component({
 }).make({
 	init: () => ({}),
 	update: ($) => $.model,
-	head: () => [Head.title(routes[machinePath].title)],
+	head: () => pageHead(routes[machinePath].title, machinePath),
 	view: (h) =>
 		PageShell(h, {
 			children: [

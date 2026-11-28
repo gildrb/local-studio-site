@@ -2,11 +2,11 @@ import { UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import { classes } from "../ui/sx";
+import { classes } from "../ui/sx.ts";
 import { styles } from "./automate-demo.styles.ts";
-import { Check, Clock, Pause, Play, Plus, Search } from "../ui/icon-registry";
-import { STORY_CROP } from "./demo-frame";
-import { DemoShell } from "./demo-shell";
+import { Check, Clock, Pause, Play, Plus, Search } from "../ui/icon-registry.ts";
+import { STORY_CROP } from "./demo-frame.ts";
+import { DemoShell } from "./demo-shell.ts";
 
 type AutomationFilter = "all" | "active" | "paused";
 type DemoAutomation = {

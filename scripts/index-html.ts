@@ -2,7 +2,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { site } from "../src/domain/site.ts";
-import { routes } from "../src/domain/route.ts";
 import { assets } from "../src/domain/asset.ts";
 import { release } from "../src/domain/release.ts";
 
@@ -83,11 +82,8 @@ const body = `<!doctype html>
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="description" content="${studio} by ${company.name} - local-first workstation for self-hosted LLM backends. Companion: ${kitty}." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="${routes["/"].title} by ${company.name}" />
     <meta property="og:description" content="Local-first workstation for running and using self-hosted language-model backends." />
     <meta property="og:image" content="${site.origin}${String(wordmark)}" />
-    <meta property="og:url" content="${site.origin}/" />
-    <link rel="canonical" href="${site.origin}/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown homepage" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM reference" />
@@ -101,7 +97,6 @@ const body = `<!doctype html>
     <link rel="preload" href="${assets.heroAtmosphereForegroundDay}" as="image" media="(prefers-color-scheme: light)" />
     <link rel="preload" href="${assets.heroAtmosphereForegroundNight}" as="image" media="(prefers-color-scheme: dark)" />
     <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-    <title>${routes["/"].title} by ${company.name}</title>
   </head>
   <body>
     <div id="root"><!--app-html--></div>

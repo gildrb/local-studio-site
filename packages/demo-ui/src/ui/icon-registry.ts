@@ -1,7 +1,7 @@
 import type { Html } from "@effect/ui/html";
-import type { IconOptions } from "./icons";
-import { CloseIcon, Folder, FolderOpen, GitBranchIcon } from "./icons";
-import { PanelLeftFilled, PanelRightFilled, PanelRightHollow } from "./panel-toggle-icons";
+import type { IconOptions } from "./icons.ts";
+import { CloseIcon, Folder, FolderOpen, GitBranchIcon } from "./icons.ts";
+import { PanelLeftFilled, PanelRightFilled, PanelRightHollow } from "./panel-toggle-icons.ts";
 
 export {
 	CloseIcon,

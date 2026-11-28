@@ -1,5 +1,5 @@
 import type { View } from "@effect/ui";
-import type { AnyContent } from "./view";
+import type { AnyContent } from "./view.ts";
 
 /**
  * Erases requirement variance so a component view can return children built
