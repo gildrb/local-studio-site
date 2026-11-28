@@ -48,7 +48,7 @@ async function route(request: Request, env: Env): Promise<Response> {
 	const markdown = await markdownResponse(request, url, pathname, env);
 	if (markdown !== null) return markdown;
 	if (isApiPath(pathname)) return handleApi(request, pathname);
-	const rewrite = lookup(rewrites, url.pathname);
+	const rewrite = lookup(rewrites, pathname);
 	const asset = await env.ASSETS.fetch(
 		rewrite === undefined
 			? request
@@ -62,7 +62,10 @@ async function route(request: Request, env: Env): Promise<Response> {
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const response = await route(request, env);
-		const headers = { ...lookup(headersByPath, new URL(request.url).pathname) };
+		const url = new URL(request.url);
+		const pathname =
+			url.pathname !== "/" && url.pathname.endsWith("/") ? url.pathname.slice(0, -1) : url.pathname;
+		const headers = { ...lookup(headersByPath, pathname) };
 		// Static assets, rewrites, and the 404 page arrive as bare `text/html`.
 		if (response.headers.get("content-type") === "text/html") {
 			headers["Content-Type"] = HTML_CONTENT_TYPE;

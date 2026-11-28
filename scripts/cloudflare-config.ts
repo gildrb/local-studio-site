@@ -27,13 +27,26 @@ const headerRules: Record<string, HeaderValues> = {
 	),
 };
 
-// html_handling is "none", so the homepage and every HTML route map to an explicit file.
-const rewrites: Record<string, string> = {
-	...Object.fromEntries(routePaths.map((source) => [source, "/index.html"])),
-	...Object.fromEntries(
-		["developers", "about", "contact", "privacy"].map((name) => [`/${name}`, `/${name}.html`]),
+// html_handling is "none", so every HTML path maps to its own prerendered file.
+// Each route is listed with and without a trailing slash; the Worker's rewrite
+// lookup also normalizes the pathname before looking up.
+const htmlFilePaths: ReadonlyArray<readonly [string, string]> = [
+	["/", "/index.html"],
+	...routePaths.filter((path) => path !== "/").map((path) => [path, `${path}.html`] as const),
+	...["developers", "about", "contact", "privacy"].map(
+		(name) => [`/${name}`, `/${name}.html`] as const,
 	),
-};
+];
+const rewrites: Record<string, string> = Object.fromEntries(
+	htmlFilePaths.flatMap(([source, target]) =>
+		source === "/"
+			? [[source, target]]
+			: [
+					[source, target],
+					[`${source}/`, target],
+				],
+	),
+);
 
 const workerPaths = new Set([...Object.keys(redirects), ...markdownPages().keys()]);
 
