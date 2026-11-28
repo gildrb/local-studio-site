@@ -1,5 +1,5 @@
-import type { MutableRefObject } from "react";
 import type { MeshData, RenderControls } from "../render";
+import type { ReactRef } from "../react-ref";
 
 // Mutable animation state owned by index.tsx's renderer lifecycle.
 export type HeroRuntimeState = {
@@ -42,4 +42,4 @@ export type HeroRuntimeState = {
 	staticPose: boolean;
 };
 
-export type ControlsRef = MutableRefObject<RenderControls>;
+export type ControlsRef = ReactRef<RenderControls>;

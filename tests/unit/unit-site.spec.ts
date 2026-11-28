@@ -39,22 +39,22 @@ test("first-party source does not hardcode product URLs outside site.ts", () => 
 });
 
 test("footer copyright reads year and product name from site facts", () => {
-	const source = readFileSync("src/components/Footer.tsx", "utf8");
+	const source = readFileSync("src/components/Footer.ts", "utf8");
 	expect(source.includes("site.copyrightYear")).toBe(true);
 	expect(source.includes("site.products.localStudio.name")).toBe(true);
 	expect(source.includes("© 2026")).toBe(false);
 });
 
 test("header and machine chrome labels read the product name from site facts", () => {
-	const header = readFileSync("src/components/Header.tsx", "utf8");
+	const header = readFileSync("src/components/Header.ts", "utf8");
 	expect(header.includes("site.products.localStudio.name")).toBe(true);
 	expect(header.includes('aria-label="Local Studio"')).toBe(false);
-	const machine = readFileSync("src/pages/MachinePage.tsx", "utf8");
+	const machine = readFileSync("src/pages/MachinePage.ts", "utf8");
 	expect(machine.includes("site.products.localStudio.name")).toBe(true);
-	const notFound = readFileSync("src/pages/NotFoundPage.tsx", "utf8");
+	const notFound = readFileSync("src/pages/NotFoundPage.ts", "utf8");
 	expect(notFound.includes("site.products.localStudio.name")).toBe(true);
 	expect(notFound.includes(">Local Studio<")).toBe(false);
-	const docs = readFileSync("src/pages/DocsPage.tsx", "utf8");
+	const docs = readFileSync("src/pages/DocsPage.ts", "utf8");
 	expect(docs.includes("site.products.localStudio.name")).toBe(true);
 	expect(docs.includes(">Local Studio<")).toBe(false);
 });

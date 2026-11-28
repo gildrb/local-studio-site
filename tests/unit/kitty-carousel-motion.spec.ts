@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 import { readFileSync } from "node:fs";
-const source = readFileSync("src/sections/KittyLitter.tsx", "utf8");
+const source = readFileSync("src/sections/KittyLitter.ts", "utf8");
 test("carousel uses interruptible 300ms Motion for clicks and drag settling", () => {
 	for (const text of [
 		"animate(carousel.scrollLeft, target, {",
@@ -8,12 +8,11 @@ test("carousel uses interruptible 300ms Motion for clicks and drag settling", ()
 		"ease: motion.ease,",
 		"animateToIndex(index, true)",
 		"animateToIndex(nextIndex)",
-		"onRequestVisible={animateToIndex}",
 		"if (reducedMotion || document.hidden)",
 		"carousel.scrollLeft = target;",
-		"carouselAnimation.current?.stop();",
-		"dragState.current.startScroll - delta",
-		"onPointerCancel=",
+		"carouselAnimation?.stop();",
+		"dragState.startScroll - delta",
+		'carousel.addEventListener("pointercancel", onPointerCancel)',
 		"event.stopPropagation();",
 	])
 		expect(source).toContain(text);

@@ -1,5 +1,5 @@
-import type { MutableRefObject } from "react";
 import { DEFAULT_IMPRINT_DEVICE_PIXEL_RATIO, bloomRadiusForDevicePixelRatio } from "../render";
+import type { ReactRef } from "../react-ref";
 
 // Owns canvas and hero-logo sizing math for the browser renderer.
 // INVARIANT: load-bearing DPR/back-target alignment; must match getPaddedRenderSize.
@@ -19,8 +19,8 @@ export type CanvasLayout = {
 	height: number;
 };
 
-export type CanvasLayoutRef = MutableRefObject<CanvasLayout>;
-export type DevicePixelRatioRef = MutableRefObject<number>;
+export type CanvasLayoutRef = ReactRef<CanvasLayout>;
+export type DevicePixelRatioRef = ReactRef<number>;
 
 export function getLogicalRenderSize(aspect: number) {
 	return {

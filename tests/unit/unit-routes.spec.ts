@@ -56,17 +56,17 @@ test("same-origin link decisions stay pure", () => {
 });
 
 test("every HTML route has a page module", () => {
-	const source = readFileSync("src/app/pages.ts", "utf8");
-	const names = [
-		"homePath",
-		"docsPath",
-		"setupPath",
-		"downloadPath",
-		"overviewPath",
-		"machinePath",
+	const source = readFileSync("src/App.ts", "utf8");
+	const pages = [
+		"HomePage",
+		"DocsPage",
+		"PromptPage",
+		"DownloadPage",
+		"ResourcesPage",
+		"MachinePage",
 	];
-	for (const name of names) {
-		expect(source.includes(`[${name}]`), name).toBe(true);
+	for (const name of pages) {
+		expect(source.includes(name), name).toBe(true);
 	}
 });
 
@@ -94,8 +94,8 @@ test("HTML titles use the canonical product name", () => {
 });
 
 test("Docs and overview headings come from the route model", () => {
-	const docs = readFileSync("src/pages/DocsPage.tsx", "utf8");
-	const overview = readFileSync("src/pages/ResourcesPage.tsx", "utf8");
+	const docs = readFileSync("src/pages/DocsPage.ts", "utf8");
+	const overview = readFileSync("src/pages/ResourcesPage.ts", "utf8");
 	expect(docs.includes("routes[docsPath].heading")).toBe(true);
 	expect(overview.includes("routes[overviewPath].heading")).toBe(true);
 });

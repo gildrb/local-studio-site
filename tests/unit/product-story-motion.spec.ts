@@ -93,31 +93,21 @@ test("all scenes mount; one is selected", () => {
 });
 
 test("Motion owns transitions; demos stay mounted", () => {
-	const component = readFileSync("src/sections/ProductStory.tsx", "utf8");
-	const controller = readFileSync("src/sections/use-product-story-motion.ts", "utf8");
+	const component = readFileSync("src/sections/ProductStory.ts", "utf8");
 	const styles = readFileSync("src/styles/sections-styles.ts", "utf8");
 	const story = styles.slice(styles.indexOf("\tstory:"), styles.indexOf("\tscreenReaderOnly:"));
 	for (const text of [
 		'import { FeatureDemo } from "@local-studio/demo-ui/story"',
-		"sceneStates.map(({ index, selected })",
-		"selected && styles.storySelectedDemo",
-		"aria-hidden={!selected}",
-		"inert={!selected}",
-		"<m.div",
-		"<m.li",
-		"<m.span",
-		"{...storySceneAnimation(index, activeIndex, reducedMotion)}",
-		"y: selected || reducedMotion ? 0 : 6",
-		"animate={{ opacity: selected ? 1 : 0.55 }}",
-		"duration: reducedMotion ? 0 : motion.featureEntry.duration",
+		"const sceneStates = Array.from({ length: sceneCount }",
+		"const selected = sceneStates[index]?.selected === true",
+		'"aria-hidden": String(!selected)',
+		"inert: selected ? undefined : \"\"",
+		"requestAnimationFrame(update)",
+		"{ passive: true }",
 	])
 		expect(component).toContain(text);
-	for (const text of ["Suspense", "lazy(", "mountedSceneIndexes"])
+	for (const text of ["Suspense", "lazy(", "mountedSceneIndexes", "motion/react"])
 		expect(component).not.toContain(text);
-	for (const text of ["layerAnimations", "registerLayer", "opacity:"])
-		expect(controller).not.toContain(text);
-	for (const text of ["requestAnimationFrame(update)", "{ passive: true }"])
-		expect(controller).toContain(text);
 	for (const text of ['visibility: "hidden"', 'visibility: "visible"'])
 		expect(story).toContain(text);
 	expect(story).not.toContain("transitionProperty:");
@@ -128,12 +118,8 @@ test("Motion owns transitions; demos stay mounted", () => {
 		story.indexOf("	storyScrollTrack:"),
 	);
 	expect(sceneStyles).not.toContain("transform:");
-	for (const text of [
-		"storyIndex(position, currentIndex, sceneCount)",
-		"syncMotion(reducedMotion ? currentIndex : position)",
-	])
-		expect(controller).toContain(text);
-	expect(controller).not.toContain("useSpring");
+	for (const text of ["storyIndex("])
+		expect(component).toContain(text);
 });
 
 test("stationary crossfades blur inactive scenes; reduced motion snaps", () => {

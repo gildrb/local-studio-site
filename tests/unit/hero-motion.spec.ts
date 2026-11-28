@@ -1,7 +1,7 @@
 import { expect, test } from "vite-plus/test";
 import { readFileSync } from "node:fs";
 
-const hero = readFileSync("src/sections/Hero.tsx", "utf8");
+const hero = readFileSync("src/sections/Hero.ts", "utf8");
 const styles = readFileSync("src/styles/sections-styles.ts", "utf8");
 const renderer = readFileSync("packages/logo-renderer/src/renderer/index.tsx", "utf8");
 
@@ -17,19 +17,19 @@ test("hero copy and demo mount fully visible without entrance effects", () => {
 		expect(hero).not.toContain(token);
 	}
 	expect(hero).toContain('import { HeroDemo } from "@local-studio/demo-ui/hero"');
-	expect(hero).toContain('id="product"');
+	expect(hero).toContain('.id("product")');
 });
 
 test("reload shows covered atmosphere and framed logo until the first GPU frame", () => {
-	const logo = readFileSync("src/logo/LocalAiLogo.tsx", "utf8");
-	expect(logo).toContain('useState<"loading" | "ready" | "fallback">("loading")');
-	expect(logo.match(/status !== "ready" &&/g)).toHaveLength(2);
+	const logo = readFileSync("src/logo/LocalAiLogo.ts", "utf8");
+	expect(logo).toContain("RevealedFirstFrame: ($) => $.evolve({ ready: true })");
+	expect(logo.match(/!model\.ready && styles\.heroAtmospherePending/g)).toHaveLength(2);
 	expect(logo).toContain("heroAtmospherePending");
-	expect(logo).toContain("LogoPoster");
+	expect(logo).toContain("posterImage");
 	expect(logo).toContain("heroAtmosphereDay");
 	expect(styles).toContain('objectFit: "cover"');
-	expect(logo).toContain('onPending={() => setStatus("loading")}');
-	expect(logo).toContain('onFallback={() => setStatus("fallback")}');
+	expect(logo).toContain("ReportedPending: ($) => $.evolve({ ready: false })");
+	expect(logo).toContain("ReportedFallback: ($) => $.evolve({ ready: false })");
 	expect(renderer).not.toContain("fallbackPlaceholderTimerRef");
 	expect(renderer).toContain("if (!state.cancelled) handleFallback()");
 	const backdrop = styles.split("heroBackdrop: {")[1]?.split("heroAtmosphere:")[0] ?? "";

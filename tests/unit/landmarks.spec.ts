@@ -6,7 +6,7 @@ function sourceFiles(directory: string): string[] {
 	return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
 		const path = join(directory, entry.name);
 		if (entry.isDirectory()) return sourceFiles(path);
-		return extname(path) === ".tsx" ? [path] : [];
+		return extname(path) === ".ts" ? [path] : [];
 	});
 }
 
@@ -17,9 +17,9 @@ test("site pages own exactly one main landmark and one content id", () => {
 	for (const path of files) {
 		const projectPath = relative(".", path);
 		const source = readFileSync(path, "utf8");
-		if (/<main\b/.test(source)) mains.push(projectPath);
-		if (/id=["']content["']/.test(source)) contentIds.push(projectPath);
+		if (/<main\b|h\.main\b/.test(source)) mains.push(projectPath);
+		if (/id=["']content["']|\.id\("content"\)/.test(source)) contentIds.push(projectPath);
 	}
-	expect(mains).toEqual(["src/components/PageShell.tsx"]);
-	expect(contentIds).toEqual(["src/components/PageShell.tsx"]);
+	expect(mains).toEqual(["src/components/Header.ts"]);
+	expect(contentIds).toEqual(["src/components/Header.ts"]);
 });

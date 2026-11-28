@@ -66,7 +66,7 @@ async function call(pathname: string, method: string, body?: unknown): Promise<R
 
 test("homepage shell has complete metadata and no raw style block", () => {
 	const html = readFileSync("index.html", "utf8");
-	expect(html).toContain('<div id="root"></div>');
+	expect(html).toContain('<div id="root"><!--app-html--></div>');
 	expect(html).not.toContain("<style");
 	expect(html).toContain('property="og:image"');
 	expect(html).toContain('property="og:type" content="website"');

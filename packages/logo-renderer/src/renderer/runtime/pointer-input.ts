@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { ReactRef } from "../react-ref";
 import { evePointerInteractionMode } from "../mobile-motion";
 import { bloomRadiusForDevicePixelRatio, mapClientPointToPaintCell } from "../render";
 import {
@@ -39,8 +39,8 @@ export function createPointerController({
 }: {
 	state: HeroRuntimeState;
 	controlsRef: ControlsRef;
-	canvasRef: RefObject<HTMLCanvasElement | null>;
-	coarsePointerRef: RefObject<boolean>;
+	canvasRef: ReactRef<HTMLCanvasElement | null>;
+	coarsePointerRef: ReactRef<boolean>;
 	canvasLayoutRef: CanvasLayoutRef;
 	devicePixelRatioRef: DevicePixelRatioRef;
 	requestRender: () => void;
