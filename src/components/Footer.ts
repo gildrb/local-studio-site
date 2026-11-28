@@ -29,7 +29,7 @@ const styles = stylex.create({
 		paddingLeft: "0",
 		color: colors.chrome,
 		fontFamily: constants.fontSans,
-		fontSize: "15px",
+		fontSize: "14px",
 		fontWeight: 400,
 		lineHeight: "24px",
 	},

@@ -95,7 +95,7 @@ const styles = stylex.create({
 		marginLeft: "auto",
 		color: colors.fine,
 		fontFamily: constants.fontSans,
-		fontSize: "15px",
+		fontSize: "16px",
 		fontWeight: 400,
 		lineHeight: "24px",
 	},

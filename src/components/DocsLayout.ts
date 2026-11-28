@@ -32,7 +32,7 @@ const styles = stylex.create({
 	},
 	label: {
 		color: colors.dim,
-		fontSize: "15px",
+		fontSize: "16px",
 		lineHeight: "24px",
 	},
 	list: {
@@ -46,7 +46,7 @@ const styles = stylex.create({
 		borderLeftWidth: "1px",
 		borderLeftStyle: "solid",
 		borderLeftColor: colors.borderSoft,
-		fontSize: "15px",
+		fontSize: "16px",
 		lineHeight: "24px",
 	},
 	link: {
@@ -67,7 +67,7 @@ const styles = stylex.create({
 	prose: {
 		minWidth: 0,
 		color: colors.fine,
-		fontSize: "15px",
+		fontSize: "16px",
 		lineHeight: "24px",
 	},
 });

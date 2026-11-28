@@ -41,7 +41,7 @@ const styles = stylex.create({
 		paddingInline: "14px",
 		color: colors.dim,
 		fontFamily: constants.fontSans,
-		fontSize: "15px",
+		fontSize: "16px",
 		fontWeight: 400,
 		lineHeight: "24px",
 	},
