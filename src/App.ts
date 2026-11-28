@@ -1,6 +1,6 @@
 import { Html } from "@effect/ui/html";
-import type { View } from "@effect/ui";
 import { Schema } from "effect";
+import { strictNode } from "./ui/strict-node";
 import { AppRoute } from "./routes";
 import { DocsPage } from "./pages/DocsPage";
 import { DownloadPage } from "./pages/DownloadPage";
@@ -17,14 +17,19 @@ export const App = Html.component({
 	message: Schema.Never,
 }).make({
 	init: ($) => ({ route: $.props.route }),
-	view: (h, model): View.Content<never, any> =>
-		AppRoute.match(model.route, {
-			Home: (route) => HomePage(h, { key: AppRoute.printPath(route) }),
-			Docs: (route) => DocsPage(h, { key: AppRoute.printPath(route) }),
-			Setup: (route) => PromptPage(h, { key: AppRoute.printPath(route) }),
-			Download: (route) => DownloadPage(h, { key: AppRoute.printPath(route) }),
-			Overview: (route) => ResourcesPage(h, { key: AppRoute.printPath(route) }),
-			Machine: (route) => MachinePage(h, { key: AppRoute.printPath(route) }),
-			NotFound: () => NotFoundPage(h, { key: "not-found" }),
-		}),
+	update: ($) => $.model,
+	view: (h, model) =>
+		// Page components are Child nodes whose requirement types only exist
+		// because mount args use `Schema.declare`; the host provides them.
+		strictNode(
+			AppRoute.match(model.route, {
+				Home: (route) => HomePage(h, { key: AppRoute.printPath(route) }),
+				Docs: (route) => DocsPage(h, { key: AppRoute.printPath(route) }),
+				Setup: (route) => PromptPage(h, { key: AppRoute.printPath(route) }),
+				Download: (route) => DownloadPage(h, { key: AppRoute.printPath(route) }),
+				Overview: (route) => ResourcesPage(h, { key: AppRoute.printPath(route) }),
+				Machine: (route) => MachinePage(h, { key: AppRoute.printPath(route) }),
+				NotFound: () => NotFoundPage(h, { key: "not-found" }),
+			}),
+		),
 });

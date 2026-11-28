@@ -61,7 +61,9 @@ const Main =
 				App,
 				Router.props(AppRoute),
 				root,
-				JSON.parse(stateElement.textContent ?? ""),
+				// SAFETY: the state script is written by our own prerender of this page.
+				// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- trusted same-origin JSON
+				JSON.parse(stateElement.textContent ?? "") as Parameters<typeof HtmlHydrate.hydrate>[3],
 			)
 		: BrowserHost.mount(App, Router.props(AppRoute), root);
 

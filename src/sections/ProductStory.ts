@@ -499,12 +499,7 @@ export const ProductStory = Html.component({
 															"aria-hidden": String(!selected),
 															inert: selected ? undefined : "",
 														})
-														.children(
-															FeatureDemo(h, {
-																key: feature.slug,
-																props: { scene: feature.demoScene },
-															}),
-														);
+														.children(FeatureDemo(h, { scene: feature.demoScene }));
 												}),
 											),
 									),

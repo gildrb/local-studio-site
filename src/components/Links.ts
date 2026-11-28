@@ -2,6 +2,7 @@ import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
 import type { View } from "@effect/ui";
+import type { AnyContent } from "../ui/view";
 import { colors, constants, lengths, times } from "../styles/public-tokens.stylex";
 import { downloadLabel, downloadPath } from "../domain/route";
 import { classes } from "../ui/sx";
@@ -211,7 +212,7 @@ export function Link<M>(
 	h: Html.H<M>,
 	options: {
 		readonly href: string;
-		readonly children: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string;
+		readonly children: AnyContent<M> | View.Children<M> | string;
 		readonly sx?: PublicStyle;
 		readonly ariaLabel?: string;
 		readonly target?: string;

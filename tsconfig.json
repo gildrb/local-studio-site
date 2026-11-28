@@ -1,6 +1,9 @@
 {
 	"compilerOptions": {
-		"rewriteRelativeImportExtensions": true
+		"rewriteRelativeImportExtensions": true,
+		"strict": true,
+		"exactOptionalPropertyTypes": true,
+		"noUncheckedIndexedAccess": true
 	},
 	"files": [],
 	"references": [

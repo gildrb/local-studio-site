@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { Mount } from "@effect/ui";
+import { Effect, Queue, Stream } from "effect";
 
 export const DEMO_WIDTH = 1168;
 export const DEMO_HEIGHT = 787;
@@ -22,56 +23,9 @@ export const STORY_CROP: DemoCrop = {
 	mobileCropH: 580,
 };
 
-function mobileStoryQuery(): string {
-	return `(max-width: ${DEMO_MOBILE}px)`;
-}
+export const demoMobileQuery = `(max-width: ${DEMO_MOBILE}px)`;
 
-export function useDemoFrame(crop: DemoCrop) {
-	const hostRef = useRef<HTMLElement>(null);
-	const [frame, setFrame] = useState(() => resolveFrame(false, 1, crop));
-	const fit = crop.fit;
-	const mobileFit = crop.mobileFit;
-	const shiftX = crop.shiftX;
-	const mobileShiftX = crop.mobileShiftX;
-	const shiftY = crop.shiftY;
-	const mobileShiftY = crop.mobileShiftY;
-	const cropH = crop.cropH;
-	const mobileCropH = crop.mobileCropH;
-
-	useLayoutEffect(() => {
-		const host = hostRef.current;
-		if (!host) return;
-		let width = 0;
-		const query = window.matchMedia(mobileStoryQuery());
-		const update = () =>
-			setFrame(
-				resolveFrame(query.matches, width, {
-					fit,
-					mobileFit,
-					shiftX,
-					mobileShiftX,
-					shiftY,
-					mobileShiftY,
-					cropH,
-					mobileCropH,
-				}),
-			);
-		const observer = new ResizeObserver(([entry]) => {
-			width = entry?.contentRect.width ?? 0;
-			update();
-		});
-		observer.observe(host);
-		query.addEventListener("change", update);
-		return () => {
-			query.removeEventListener("change", update);
-			observer.disconnect();
-		};
-	}, [fit, mobileFit, shiftX, mobileShiftX, shiftY, mobileShiftY, cropH, mobileCropH]);
-
-	return { hostRef, ...frame };
-}
-
-function resolveFrame(mobile: boolean, hostWidth: number, crop: DemoCrop) {
+export function resolveFrame(mobile: boolean, hostWidth: number, crop: DemoCrop) {
 	const fit = mobile ? (crop.mobileFit ?? crop.fit) : crop.fit;
 	return {
 		mobile,
@@ -81,3 +35,33 @@ function resolveFrame(mobile: boolean, hostWidth: number, crop: DemoCrop) {
 		cropH: mobile ? (crop.mobileCropH ?? crop.cropH ?? fit) : (crop.cropH ?? fit),
 	};
 }
+
+type FrameMeasure = {
+	readonly mobile: boolean;
+	readonly width: number;
+};
+
+/** Reports the host's content width and the mobile media query as they change. */
+export const TrackDemoFrame = Mount.makeStream("TrackDemoFrame", {}, (node: HTMLElement) =>
+	Stream.callback<FrameMeasure>(
+		Effect.fnUntraced(function* (queue) {
+			let width = 0;
+			const query = window.matchMedia(demoMobileQuery);
+			const update = () => Queue.offerUnsafe(queue, { mobile: query.matches, width });
+			update();
+			const observer = new ResizeObserver(([entry]) => {
+				width = entry?.contentRect.width ?? 0;
+				update();
+			});
+			observer.observe(node);
+			query.addEventListener("change", update);
+			yield* Effect.addFinalizer(() =>
+				Effect.sync(() => {
+					query.removeEventListener("change", update);
+					observer.disconnect();
+				}),
+			);
+			yield* Effect.never;
+		}),
+	),
+);

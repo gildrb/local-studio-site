@@ -1,5 +1,5 @@
 import { DEFAULT_IMPRINT_DEVICE_PIXEL_RATIO, bloomRadiusForDevicePixelRatio } from "../render";
-import type { ReactRef } from "../react-ref";
+import type { ReactRef } from "./react-ref";
 
 // Owns canvas and hero-logo sizing math for the browser renderer.
 // INVARIANT: load-bearing DPR/back-target alignment; must match getPaddedRenderSize.

@@ -2,6 +2,7 @@ import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
 import type { View } from "@effect/ui";
+import type { AnyContent } from "../ui/view";
 import { constants, lengths } from "../styles/public-tokens.stylex";
 import { setupPath } from "../domain/route";
 import { classes } from "../ui/sx";
@@ -77,7 +78,7 @@ const styles = stylex.create({
 interface PageCtaOptions<M> {
 	readonly id: string;
 	readonly title?: string;
-	readonly actions?: View.Content<M, any> | View.Children<M, any> | string;
+	readonly actions?: AnyContent<M> | View.Children<M> | string;
 	readonly variant?: "page" | "home";
 	readonly sx?: PublicStyle;
 }

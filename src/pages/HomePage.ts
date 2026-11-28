@@ -8,9 +8,10 @@ import { Hero } from "../sections/Hero";
 import { Sponsors } from "../sections/Sponsors";
 import { ProductStory } from "../sections/ProductStory";
 import { KittyLitter } from "../sections/KittyLitter";
+import type { AnyChildren } from "../ui/view";
 
 // Eager sections: the prerender contains them inline, so first paint is final.
-function HomeSections<M>(h: Html.H<M>) {
+function HomeSections<M>(h: Html.H<M>): AnyChildren<M> {
 	return [
 		Sponsors(h, { key: "sponsors" }),
 		ProductStory(h, { key: "product-story" }),
@@ -29,6 +30,6 @@ export const HomePage = Html.component({
 	head: () => [Head.title(routes[homePath].title)],
 	view: (h) =>
 		PageShell(h, {
-			children: [Hero(h, { key: "hero" }), HomeSections(h)],
+			children: [Hero(h, { key: "hero" }), ...HomeSections(h)],
 		}),
 });

@@ -159,6 +159,7 @@ const RunLogoShader = Mount.makeStream("RunLogoShader", {}, (container: HTMLDivE
 			let state: HeroRuntimeState | null = null;
 			let drawLoop: DrawLoop | null = null;
 			let invalidatePointerCanvasRect: () => void = () => {};
+			let dprWatcher: ReturnType<typeof watchDevicePixelRatio> | undefined;
 			let runFrame = 0;
 			let runLoop: () => void = () => {};
 			let disposeRuntime: (() => void) | undefined;
@@ -286,7 +287,6 @@ const RunLogoShader = Mount.makeStream("RunLogoShader", {}, (container: HTMLDivE
 				});
 				invalidatePointerCanvasRect = pointerController.invalidateCanvasRect;
 
-				let dprWatcher: ReturnType<typeof watchDevicePixelRatio> | undefined;
 				const stopSetup = () => {
 					freshState.cancelled = true;
 					pointerController.detach();
@@ -347,12 +347,12 @@ const RunLogoShader = Mount.makeStream("RunLogoShader", {}, (container: HTMLDivE
 							bloom: true,
 							backRefraction: false,
 						});
-						let disposed = false;
+						let gpuDisposed = false;
 						let drawLoopDispose: ReturnType<typeof createDrawLoop> | undefined;
 						let unsubscribeGpuError = () => {};
 						const dispose = () => {
-							if (disposed) return;
-							disposed = true;
+							if (gpuDisposed) return;
+							gpuDisposed = true;
 							drawLoop = null;
 							drawLoopDispose?.dispose();
 							unsubscribeGpuError();
@@ -364,13 +364,13 @@ const RunLogoShader = Mount.makeStream("RunLogoShader", {}, (container: HTMLDivE
 						};
 						disposeRuntime = dispose;
 						unsubscribeGpuError = gpu.onError(() => {
-							if (freshState.cancelled || disposed) return;
+							if (freshState.cancelled || gpuDisposed) return;
 							reportFallback();
 							freshState.cancelled = true;
 							dispose();
 						});
 						void gpu.gpu.lost.then((info) => {
-							if (freshState.cancelled || disposed || info?.reason === "destroyed") return;
+							if (freshState.cancelled || gpuDisposed || info?.reason === "destroyed") return;
 							reportFallback();
 							freshState.cancelled = true;
 							dispose();
@@ -390,10 +390,10 @@ const RunLogoShader = Mount.makeStream("RunLogoShader", {}, (container: HTMLDivE
 								void gpu.device.queue
 									.flush()
 									.then(() => {
-										if (!freshState.cancelled && !disposed) reportFirstFrame();
+										if (!freshState.cancelled && !gpuDisposed) reportFirstFrame();
 									})
 									.catch(() => {
-										if (freshState.cancelled || disposed) return;
+										if (freshState.cancelled || gpuDisposed) return;
 										reportFallback();
 										freshState.cancelled = true;
 										dispose();
@@ -418,7 +418,7 @@ const RunLogoShader = Mount.makeStream("RunLogoShader", {}, (container: HTMLDivE
 				};
 			};
 
-			const dprWatcher = watchDevicePixelRatio((dpr) => {
+			dprWatcher = watchDevicePixelRatio((dpr) => {
 				devicePixelRatioRef.current = dpr;
 				requestRender();
 				invalidatePointerCanvasRect();

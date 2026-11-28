@@ -1,4 +1,4 @@
-import type { ReactRef } from "../react-ref";
+import type { ReactRef } from "./react-ref";
 import { evePointerInteractionMode } from "../mobile-motion";
 import { bloomRadiusForDevicePixelRatio, mapClientPointToPaintCell } from "../render";
 import {

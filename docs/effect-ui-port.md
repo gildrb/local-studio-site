@@ -76,6 +76,7 @@ anywhere). Branch `effect-ui`.
 ## Status (foundation commit bb5391c)
 
 Mine, compiles clean against @effect/ui except App/main cascades:
+
 - src/routes.ts (AppRoute), src/ui/sx.ts, src/ui/icons.ts, src/App.ts,
   src/main.ts (hydrate on prerendered routes, mount otherwise),
   src/entry.server.ts (HttpRouter.addAll + prerender list),
@@ -89,6 +90,7 @@ Mine, compiles clean against @effect/ui except App/main cascades:
   installed.
 
 ### Learned API facts (use in remaining ports)
+
 - `view` must return ONE `View.Content` (no arrays/fragments): compose with
   `.children([...])`; nested arrays must be spread.
 - Element events: mouseenter/mouseleave (no pointerenter/pointerover);
@@ -110,6 +112,7 @@ Mine, compiles clean against @effect/ui except App/main cascades:
   mount (see SyncSheet in Header.ts).
 
 ### Still open
+
 1. Children ports: src/pages (7), src/sections + hooks + logo
    (sub-737a9f76), packages/demo-ui (sub-7104b063) - running.
 2. App/main cascades clear once pages are components; App renders ONE page

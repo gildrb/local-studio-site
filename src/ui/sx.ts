@@ -1,5 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
-import type { CompiledStyles, InlineStyles, StyleXArray } from "@stylexjs/stylex/lib/types/StyleXTypes";
+import type {
+	CompiledStyles,
+	InlineStyles,
+	StyleXArray,
+} from "@stylexjs/stylex/lib/types/StyleXTypes";
 
 type StyleArg = StyleXArray<
 	boolean | null | undefined | CompiledStyles | Readonly<[CompiledStyles, InlineStyles]>

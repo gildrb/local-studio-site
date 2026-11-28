@@ -101,7 +101,7 @@ test("Motion owns transitions; demos stay mounted", () => {
 		"const sceneStates = Array.from({ length: sceneCount }",
 		"const selected = sceneStates[index]?.selected === true",
 		'"aria-hidden": String(!selected)',
-		"inert: selected ? undefined : \"\"",
+		'inert: selected ? undefined : ""',
 		"requestAnimationFrame(update)",
 		"{ passive: true }",
 	])
@@ -118,8 +118,7 @@ test("Motion owns transitions; demos stay mounted", () => {
 		story.indexOf("	storyScrollTrack:"),
 	);
 	expect(sceneStyles).not.toContain("transform:");
-	for (const text of ["storyIndex("])
-		expect(component).toContain(text);
+	for (const text of ["storyIndex("]) expect(component).toContain(text);
 });
 
 test("stationary crossfades blur inactive scenes; reduced motion snaps", () => {

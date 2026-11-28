@@ -1,7 +1,7 @@
 import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
-import type { View } from "@effect/ui";
+import type { AnyContent, AnyChildren } from "../ui/view";
 import { colors, lengths, times } from "../styles/public-tokens.stylex";
 import { classes } from "../ui/sx";
 import { Link } from "./Links";
@@ -76,7 +76,7 @@ interface DocsLayoutOptions<M> {
 	readonly toc: readonly TocEntry[];
 	readonly path: string;
 	readonly label: string;
-	readonly children: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string;
+	readonly children: AnyContent<M> | AnyChildren<M> | string;
 	readonly sx?: PublicStyle;
 }
 

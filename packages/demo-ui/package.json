@@ -5,15 +5,13 @@
 	"type": "module",
 	"exports": {
 		".": "./src/index.ts",
-		"./hero": "./src/hero/HeroDemo.tsx",
-		"./story": "./src/story/FeatureDemo.tsx"
+		"./hero": "./src/hero/HeroDemo.ts",
+		"./story": "./src/story/FeatureDemo.ts"
 	},
 	"dependencies": {
+		"@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@main",
 		"@stylexjs/stylex": "0.19.0",
-		"@tabler/icons-react": "3.46.0"
-	},
-	"peerDependencies": {
-		"preact": "10.29.8"
+		"effect": "^4.1.7"
 	},
 	"demoPackage": {
 		"product": "Local Studio",

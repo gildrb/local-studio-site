@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
-import type { View } from "@effect/ui";
+import type { AnyContent, AnyChildren } from "../ui/view";
 import { Shell } from "./Header";
 import { classes } from "../ui/sx";
 
@@ -10,7 +10,7 @@ const unwrap = stylex.create({ unwrap: { display: "contents" } });
 
 interface PageShellOptions<M> {
 	readonly backHref?: string;
-	readonly children: View.Content<M, any> | View.Children<M, any> | string;
+	readonly children: AnyContent<M> | AnyChildren<M> | string;
 }
 
 export function PageShell<M>(h: Html.H<M>, options: PageShellOptions<M>) {
@@ -18,10 +18,7 @@ export function PageShell<M>(h: Html.H<M>, options: PageShellOptions<M>) {
 		key: "shell",
 		props: options.backHref === undefined ? {} : { backHref: options.backHref },
 		slots: {
-			content: h.div
-				.key("page-content")
-				.class(classes(unwrap.unwrap))
-				.children(options.children),
+			content: h.div.key("page-content").class(classes(unwrap.unwrap)).children(options.children),
 		},
 	});
 }

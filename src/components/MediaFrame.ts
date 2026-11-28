@@ -2,6 +2,7 @@ import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
 import type { Html } from "@effect/ui/html";
 import type { View } from "@effect/ui";
+import type { AnyContent } from "../ui/view";
 import { colors, constants, lengths } from "../styles/public-tokens.stylex";
 import { classes } from "../ui/sx";
 
@@ -15,7 +16,7 @@ interface MediaFrameImage {
 }
 
 interface MediaFrameOptions<M> {
-	readonly caption?: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string | undefined;
+	readonly caption?: AnyContent<M> | View.Children<M> | string | undefined;
 	readonly sx?: PublicStyle;
 	readonly image: MediaFrameImage;
 }
@@ -68,13 +69,16 @@ export function MediaFrame<M>(h: Html.H<M>, options: MediaFrameOptions<M>) {
 	if (options.image.height !== undefined) imageAttrs["height"] = String(options.image.height);
 	if (options.image.loading !== undefined) imageAttrs["loading"] = options.image.loading;
 	if (options.image.decoding !== undefined) imageAttrs["decoding"] = options.image.decoding;
-	return h.figure.class(classes(baseStyles.element, styles.frame, options.sx)).children(
-		options.caption === undefined
-			? []
-			: [h.figcaption.class(classes(baseStyles.element, styles.caption)).children(options.caption)],
-		h.img
-			.class(classes(baseStyles.element, baseStyles.image, styles.image))
-			.attrs(imageAttrs)
-			
-	);
+	return h.figure
+		.class(classes(baseStyles.element, styles.frame, options.sx))
+		.children(
+			options.caption === undefined
+				? []
+				: [
+						h.figcaption
+							.class(classes(baseStyles.element, styles.caption))
+							.children(options.caption),
+					],
+			h.img.class(classes(baseStyles.element, baseStyles.image, styles.image)).attrs(imageAttrs),
+		);
 }

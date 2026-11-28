@@ -1,11 +1,9 @@
 import { Activity, Boxes, Clock, ServerCog, TrendingUp } from "../ui/icon-registry";
-import type { ReactNode } from "react";
+import type { IconComponent } from "../ui/icon-registry";
 
-// Any component rendering an SVG icon; styled through className and stroke width.
-export type IconComponent = (props: {
-	className?: string | undefined;
-	strokeWidth?: number | undefined;
-}) => ReactNode;
+// An icon view function from the Effect UI registry; styled through className
+// and stroke width.
+export type { IconComponent };
 
 export const tabs = [
 	{ href: "/", label: "Status", icon: Activity },

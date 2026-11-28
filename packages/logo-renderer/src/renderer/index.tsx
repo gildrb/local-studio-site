@@ -351,11 +351,17 @@ export function LocalAiLogoShader({
 		});
 		devicePixelRatioRef.current = dprWatcher.dpr;
 
+		// React's coarse-pointer ref carries `null` before the first read.
+		const coarsePointerFlag = {
+			get current() {
+				return coarsePointerRef.current ?? false;
+			},
+		};
 		const pointerController = createPointerController({
 			state,
 			controlsRef,
 			canvasRef,
-			coarsePointerRef,
+			coarsePointerRef: coarsePointerFlag,
 			canvasLayoutRef,
 			devicePixelRatioRef,
 			requestRender,

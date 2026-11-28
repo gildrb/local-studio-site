@@ -1,7 +1,6 @@
 export {
 	Activity,
 	ArrowUp,
-	Brain,
 	Check,
 	ChevronDown,
 	ChevronLeft,
@@ -30,7 +29,7 @@ export {
 	SquarePen,
 	TerminalSquare,
 	Zap,
-	type TablerIcon,
+	type IconComponent,
 } from "./ui/icon-registry";
 export { CloseIcon, Folder, FolderOpen, GitBranchIcon } from "./ui/icons";
 export { NavItemDesktop } from "./shell/left-sidebar-nav";

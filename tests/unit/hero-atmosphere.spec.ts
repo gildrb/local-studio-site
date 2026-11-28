@@ -76,10 +76,12 @@ function createFixture(failAtmosphere = false, intro = false) {
 		},
 	};
 	// SAFETY: The frame loop only reads and writes canvas width/height; no DOM methods run.
-	const canvas = { width: 640, height: 320 } as HTMLCanvasElement;
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture; the loop never calls the omitted GPU surface.
+	const canvas = { width: 640, height: 320 } as unknown as HTMLCanvasElement;
 	// SAFETY: Only resize runs on this surface; mocked renderers never submit GPU work.
-	// @ts-expect-error CPU-only fixture intentionally omits unused GPU resources.
-	const surface = { resize() {} } as Surface;
+	// SAFETY: CPU-only fixture intentionally omits unused GPU resources.
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture; the loop never calls the omitted GPU surface.
+	const surface = { resize() {} } as unknown as Surface;
 	const atmosphere: AtmosphereFixture = {
 		current: { target: surface, foregroundTarget: surface, logoRect: [0.1, 0.2, 0.8, 0.3] },
 	};
@@ -425,23 +427,29 @@ function createPassFixture(
 	};
 	const passes: { options: unknown; effect: unknown }[] = [];
 	// SAFETY: renderAtmosphere only calls pass; this recorder submits no GPU work.
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture
 	const frame = {
 		pass(options: Parameters<Frame["pass"]>[0], effect: Parameters<Frame["pass"]>[1]) {
 			passes.push({ options, effect });
 		},
-	} as Frame;
+	} as unknown as Frame;
 	// SAFETY: The pass only reads size and passes target identity to the mocked frame.
-	// @ts-expect-error CPU-only fixture intentionally omits unused GPU resources.
-	const target = { size: [768, 384] } as Surface;
+	// SAFETY: CPU-only fixture intentionally omits unused GPU resources.
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture; the loop never calls the omitted GPU surface.
+	const target = { size: [768, 384] } as unknown as Surface;
 	// SAFETY: The foreground target is only forwarded to the mocked frame.
-	// @ts-expect-error CPU-only fixture intentionally omits unused GPU resources.
-	const foregroundTarget = { size: [768, 384] } as Surface;
+	// SAFETY: CPU-only fixture intentionally omits unused GPU resources.
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture; the loop never calls the omitted GPU surface.
+	const foregroundTarget = { size: [768, 384] } as unknown as Surface;
 	// SAFETY: Only view identity is read; no texture methods or real GPU handles are used.
-	const scene = { view: { label: "scene" } } as Texture;
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture; the loop never calls the omitted GPU surface.
+	const scene = { view: { label: "scene" } } as unknown as Texture;
 	// SAFETY: Only view identity is read; no texture methods or real GPU handles are used.
-	const depth = { view: { label: "depth" } } as Texture;
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture; the loop never calls the omitted GPU surface.
+	const depth = { view: { label: "depth" } } as unknown as Texture;
 	const sampler = { label: "sampler" };
 	// SAFETY: The pass accesses only these resources; effects record set calls without GPU work.
+	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CPU-only fixture
 	const resources = {
 		isLight: false,
 		orbitTarget,

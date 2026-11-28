@@ -1,13 +1,15 @@
+import type { Html } from "@effect/ui/html";
 import { demoStyles } from "../styles/demo-root.styles.ts";
-import * as stylex from "@stylexjs/stylex";
+import { classes } from "../ui/sx";
 import { styles } from "./diff-preview.styles.ts";
+
 export type DiffPreviewLineKind = "addition" | "context" | "deletion" | "hunk" | "meta";
 
 type DiffPreviewLine = {
-	content: string;
-	id: string;
-	kind: DiffPreviewLineKind;
-	marker: string;
+	readonly content: string;
+	readonly id: string;
+	readonly kind: DiffPreviewLineKind;
+	readonly marker: string;
 };
 
 const rowStyles = {
@@ -16,7 +18,7 @@ const rowStyles = {
 	deletion: styles.rowDeletion,
 	hunk: styles.rowHunk,
 	meta: styles.rowMeta,
-};
+} as const;
 
 const markerStyles = {
 	addition: styles.markerAddition,
@@ -24,7 +26,7 @@ const markerStyles = {
 	deletion: styles.markerDeletion,
 	hunk: styles.markerHunk,
 	meta: styles.markerMeta,
-};
+} as const;
 
 function parseLine(line: string): Omit<DiffPreviewLine, "id"> {
 	if (line.startsWith("diff --git") || line.startsWith("index ")) {
@@ -48,43 +50,47 @@ function parseLine(line: string): Omit<DiffPreviewLine, "id"> {
 	return { content: line, kind: "context", marker: "" };
 }
 
-export function DiffPreview({ body }: { body: string }) {
-	const sources = body.replace(/\r\n?/g, "\n").split("\n");
-	const lines = sources.map((source, position) => ({
+export function DiffPreview<M>(h: Html.H<M>, props: { readonly body: string }) {
+	const sources = props.body.replace(/\r\n?/g, "\n").split("\n");
+	const lines: DiffPreviewLine[] = sources.map((source, position) => ({
 		...parseLine(source),
 		id: `${source}:${sources.slice(0, position).filter((candidate) => candidate === source).length}`,
 	}));
 	const additions = lines.filter((line) => line.kind === "addition").length;
 	const deletions = lines.filter((line) => line.kind === "deletion").length;
-	return (
-		<div {...stylex.props(demoStyles.reset, styles.div62)}>
-			<div {...stylex.props(demoStyles.reset, styles.div63)}>
-				<span {...stylex.props(demoStyles.reset, styles.span64)}>Changes</span>
-				<span {...stylex.props(demoStyles.reset, styles.span65)}>
-					<span {...stylex.props(demoStyles.reset, styles.span66)}>+{additions}</span>
-					<span {...stylex.props(demoStyles.reset, styles.span67)}>−{deletions}</span>
-				</span>
-			</div>
-			<div {...stylex.props(demoStyles.reset, styles.div70)}>
-				{lines.map((line) => (
-					<div
-						key={line.id}
-						{...stylex.props(
+	return h.div.class(classes(demoStyles.reset, styles.div62)).children(
+		h.div
+			.class(classes(demoStyles.reset, styles.div63))
+			.children(
+				h.span.class(classes(demoStyles.reset, styles.span64)).children("Changes"),
+				h.span
+					.class(classes(demoStyles.reset, styles.span65))
+					.children(
+						h.span.class(classes(demoStyles.reset, styles.span66)).children(`+${additions}`),
+						h.span.class(classes(demoStyles.reset, styles.span67)).children(`−${deletions}`),
+					),
+			),
+		h.div.class(classes(demoStyles.reset, styles.div70)).children(
+			lines.map((line) =>
+				h.div
+					.key(line.id)
+					.class(
+						classes(
 							demoStyles.reset,
 							styles.row,
 							rowStyles[line.kind],
-							line.content ? styles.lineTall : styles.lineShort,
-						)}
-					>
-						<span {...stylex.props(demoStyles.reset, styles.marker, markerStyles[line.kind])}>
-							{line.marker}
-						</span>
-						<span {...stylex.props(demoStyles.reset, styles.span81)}>
-							{line.content || "\u00a0"}
-						</span>
-					</div>
-				))}
-			</div>
-		</div>
+							line.content === "" ? styles.lineShort : styles.lineTall,
+						),
+					)
+					.children(
+						h.span
+							.class(classes(demoStyles.reset, styles.marker, markerStyles[line.kind]))
+							.children(line.marker),
+						h.span
+							.class(classes(demoStyles.reset, styles.span81))
+							.children(line.content === "" ? "\u00a0" : line.content),
+					),
+			),
+		),
 	);
 }

@@ -96,7 +96,8 @@ const MeasureMenuOffset = Mount.makeStream(
 					const measure = () => {
 						if (trigger === null) return;
 						const triggerText =
-							trigger.getBoundingClientRect().left - node.getBoundingClientRect().left +
+							trigger.getBoundingClientRect().left -
+							node.getBoundingClientRect().left +
 							Number.parseFloat(getComputedStyle(trigger).paddingLeft);
 						Queue.offerUnsafe(queue, triggerText);
 					};
@@ -107,7 +108,7 @@ const MeasureMenuOffset = Mount.makeStream(
 				(remove) => Effect.sync(remove),
 			),
 		),
-)
+);
 
 // Keeps `#content` and the footer inert while the mobile sheet is open, and
 // reports viewport crossings between the mobile and desktop layouts.
@@ -147,7 +148,7 @@ const SyncSheet = Mount.makeStream(
 				),
 			),
 		),
-)
+);
 
 const FocusMenuItem = Command.make(
 	"FocusMenuItem",
@@ -208,52 +209,51 @@ const FocusSheetToggle = Command.make("FocusSheetToggle", {}, () =>
 	}),
 );
 
-	function menuItems(
-		h: Html.H<HeaderMessage>,
-		items: readonly NavLink[],
-		options: {
-			readonly sx?: PublicStyle;
-			readonly itemSx?: PublicStyle;
-			readonly desktop?: boolean;
-		},
-	) {
-		return h.ul
-			.class(classes(baseStyles.list, baseStyles.element, options.sx))
-			.attrs(options.desktop ? { role: "none" } : {})
-			.children(
-				items.map((item) =>
-					h.li
-						.key(item.label)
-						.class(classes(baseStyles.element))
-						.attrs(options.desktop ? { role: "none" } : {})
-						.children(
-							item.external
-								? h.a
-										.class(
-											classes(
-												baseStyles.element,
-												baseStyles.interactive,
-												baseStyles.focusable,
-												options.itemSx,
-											),
-										)
-										.attrs({
-											href: item.href,
-											target: "_blank",
-											rel: "noreferrer",
-											...(options.desktop ? { role: "menuitem" } : {}),
-										})
-										.on("click", () => HeaderMessage.ClickedNavLink())
-										.children(item.label)
-								: Link(h, { href: item.href, sx: options.itemSx, children: item.label }).on(
-										"click",
-										() => HeaderMessage.ClickedNavLink(),
-									),
-						),
-				),
-			);
-	}
-
+function menuItems(
+	h: Html.H<HeaderMessage>,
+	items: readonly NavLink[],
+	options: {
+		readonly sx?: PublicStyle;
+		readonly itemSx?: PublicStyle;
+		readonly desktop?: boolean;
+	},
+) {
+	return h.ul
+		.class(classes(baseStyles.list, baseStyles.element, options.sx))
+		.attrs(options.desktop ? { role: "none" } : {})
+		.children(
+			items.map((item) =>
+				h.li
+					.key(item.label)
+					.class(classes(baseStyles.element))
+					.attrs(options.desktop ? { role: "none" } : {})
+					.children(
+						item.external
+							? h.a
+									.class(
+										classes(
+											baseStyles.element,
+											baseStyles.interactive,
+											baseStyles.focusable,
+											options.itemSx,
+										),
+									)
+									.attrs({
+										href: item.href,
+										target: "_blank",
+										rel: "noreferrer",
+										...(options.desktop ? { role: "menuitem" } : {}),
+									})
+									.on("click", () => HeaderMessage.ClickedNavLink())
+									.children(item.label)
+							: Link(h, { href: item.href, sx: options.itemSx, children: item.label }).on(
+									"click",
+									() => HeaderMessage.ClickedNavLink(),
+								),
+					),
+			),
+		);
+}
 
 export const Shell = Html.component({
 	name: "Shell",
@@ -283,7 +283,9 @@ export const Shell = Html.component({
 			desktopMenu(toSurface($.model.surface)) === menu && keyboard
 				? $.evolve({ surface: "closed" }).run(FocusMenuTrigger.make({ menu }).pipe(Command.asNoop))
 				: $.evolve({
-						surface: fromSurface(reduceNav(toSurface($.model.surface), { type: "openDesktop", menu })),
+						surface: fromSurface(
+							reduceNav(toSurface($.model.surface), { type: "openDesktop", menu }),
+						),
 					}),
 		HoveredTrigger: ($, { menu }) =>
 			$.evolve({ hoverLeft: false, surface: `desktop-${menu}` as EncodedSurface }),
@@ -417,13 +419,7 @@ export const Shell = Html.component({
 
 		const back = h.props.backHref !== undefined;
 		return h.div
-			.class(
-				classes(
-					baseStyles.element,
-					shellStyles.shell,
-					back && shellStyles.backShell,
-				),
-			)
+			.class(classes(baseStyles.element, shellStyles.shell, back && shellStyles.backShell))
 			.class(h.props.className ?? "")
 			.children([
 				SkySelection(h, { key: "sky", view: () => h.slot }),
@@ -431,185 +427,188 @@ export const Shell = Html.component({
 				...(back
 					? [
 							h.header
-						.key("back-nav")
-						.class(classes(baseStyles.element, shellStyles.backNav))
-						.children(
-							Link(h, {
-								href: h.props.backHref ?? "/",
-								sx: shellStyles.brand,
-								ariaLabel: site.products.localStudio.name,
-								children: BrandLogo(h),
-							}),
-							Link(h, {
-								href: h.props.backHref ?? "/",
-								sx: shellStyles.backLink,
-								children: [ArrowLeftIcon(h, { size: 16, strokeWidth: 1.5 }), "Back"],
-							}),
-						),
-					]
+								.key("back-nav")
+								.class(classes(baseStyles.element, shellStyles.backNav))
+								.children(
+									Link(h, {
+										href: h.props.backHref ?? "/",
+										sx: shellStyles.brand,
+										ariaLabel: site.products.localStudio.name,
+										children: BrandLogo(h),
+									}),
+									Link(h, {
+										href: h.props.backHref ?? "/",
+										sx: shellStyles.backLink,
+										children: [ArrowLeftIcon(h, { size: 16, strokeWidth: 1.5 }), "Back"],
+									}),
+								),
+						]
 					: [
 							...(mobileOpen
 								? [h.div.key("spacer").class(classes(baseStyles.element, headerStyles.spacer))]
 								: []),
 							h.header
-				.class(classes(baseStyles.element, headerStyles.nav, mobileOpen && headerStyles.navOpen))
-				.onMount(SyncSheet({ open: mobileOpen }).pipe(Mount.map(() => Component.noop)))
-				.on("mouseenter", HeaderMessage.EnteredHeader())
-				.on("mouseleave", HeaderMessage.LeftHeader())
-				.on("keydown", ({ key }) =>
-					key === "Escape" && mobileOpen ? HeaderMessage.PressedEscapeInSheet() : undefined,
-				)
-				.children(
-					h.span
-						.key("backdrop")
-						.class(
-							classes(
-								baseStyles.element,
-								headerStyles.navBackdrop,
-								mobileOpen && headerStyles.navBackdropOpen,
-								openMenu === "products" && headerStyles.navBackdropProducts,
-								openMenu === "resources" && headerStyles.navBackdropResources,
-							),
-						),
-					h.div
-						.key("primary")
-						.class(classes(baseStyles.element, headerStyles.primary))
-						.children(
-							Link(h, { href: homePath, sx: headerStyles.brand, children: BrandLogo(h) }).on(
-								"mouseenter",
-								HeaderMessage.ClickedNavLink(),
-							),
-							h.nav
-								.class(classes(baseStyles.element, headerStyles.links))
-								.attr("aria-label", "Landing navigation")
+								.class(
+									classes(baseStyles.element, headerStyles.nav, mobileOpen && headerStyles.navOpen),
+								)
+								.onMount(SyncSheet({ open: mobileOpen }).pipe(Mount.map(() => Component.noop)))
+								.on("mouseenter", HeaderMessage.EnteredHeader())
+								.on("mouseleave", HeaderMessage.LeftHeader())
+								.on("keydown", ({ key }) =>
+									key === "Escape" && mobileOpen ? HeaderMessage.PressedEscapeInSheet() : undefined,
+								)
 								.children(
-									menu("products", "Products"),
-									menu("resources", "Resources"),
-									h.a
+									h.span
+										.key("backdrop")
+										.class(
+											classes(
+												baseStyles.element,
+												headerStyles.navBackdrop,
+												mobileOpen && headerStyles.navBackdropOpen,
+												openMenu === "products" && headerStyles.navBackdropProducts,
+												openMenu === "resources" && headerStyles.navBackdropResources,
+											),
+										),
+									h.div
+										.key("primary")
+										.class(classes(baseStyles.element, headerStyles.primary))
+										.children(
+											Link(h, {
+												href: homePath,
+												sx: headerStyles.brand,
+												children: BrandLogo(h),
+											}).on("mouseenter", HeaderMessage.ClickedNavLink()),
+											h.nav
+												.class(classes(baseStyles.element, headerStyles.links))
+												.attr("aria-label", "Landing navigation")
+												.children(
+													menu("products", "Products"),
+													menu("resources", "Resources"),
+													h.a
+														.class(
+															classes(
+																baseStyles.element,
+																baseStyles.interactive,
+																baseStyles.focusable,
+																headerStyles.topLink,
+																stylex.defaultMarker(),
+															),
+														)
+														.attrs({ "data-nav-company": "", href: site.company.url })
+														.on("mouseenter", HeaderMessage.ClickedNavLink())
+														.children(
+															h.span
+																.class(classes(baseStyles.element, headerStyles.triggerSurface))
+																.attr("aria-hidden", "true"),
+															"Company",
+														),
+												),
+										),
+									h.div
+										.key("actions")
+										.class(classes(baseStyles.element, headerStyles.actions))
+										.children(
+											Link(h, { href: githubUrl, sx: headerStyles.github, children: "GitHub" }),
+											DownloadButton(h, { sx: headerStyles.button }),
+										),
+									openMenu === null ? [] : megaMenu(h, openMenu, model.megaOffset),
+									h.button
+										.key("toggle")
 										.class(
 											classes(
 												baseStyles.element,
 												baseStyles.interactive,
 												baseStyles.focusable,
-												headerStyles.topLink,
-												stylex.defaultMarker(),
+												baseStyles.button,
+												headerStyles.toggle,
 											),
 										)
-										.attrs({ "data-nav-company": "", href: site.company.url })
-										.on("mouseenter", HeaderMessage.ClickedNavLink())
+										.attrs({
+											type: "button",
+											"aria-label": mobileOpen ? "Close menu" : "Open menu",
+											"aria-expanded": String(mobileOpen),
+											"aria-controls": sheetId,
+										})
+										.on("click", HeaderMessage.ToggledSheet({ open: !mobileOpen }))
 										.children(
-											h.span
-												.class(classes(baseStyles.element, headerStyles.triggerSurface))
-												.attr("aria-hidden", "true"),
-											"Company",
+											mobileOpen
+												? XIcon(h, { size: 22, strokeWidth: 1.5 })
+												: EqualIcon(h, { size: 22, strokeWidth: 1.5 }),
 										),
-								),
-						),
-					h.div
-						.key("actions")
-						.class(classes(baseStyles.element, headerStyles.actions))
-						.children(
-							Link(h, { href: githubUrl, sx: headerStyles.github, children: "GitHub" }),
-							DownloadButton(h, { sx: headerStyles.button }),
-						),
-					openMenu === null ? [] : megaMenu(h, openMenu, model.megaOffset),
-					h.button
-						.key("toggle")
-						.class(
-							classes(
-								baseStyles.element,
-								baseStyles.interactive,
-								baseStyles.focusable,
-								baseStyles.button,
-								headerStyles.toggle,
-							),
-						)
-						.attrs({
-							type: "button",
-							"aria-label": mobileOpen ? "Close menu" : "Open menu",
-							"aria-expanded": String(mobileOpen),
-							"aria-controls": sheetId,
-						})
-						.on("click", HeaderMessage.ToggledSheet({ open: !mobileOpen }))
-						.children(
-							mobileOpen
-								? XIcon(h, { size: 22, strokeWidth: 1.5 })
-								: EqualIcon(h, { size: 22, strokeWidth: 1.5 }),
-						),
-					h.dialog
-						.key("sheet")
-						.class(
-							classes(
-								baseStyles.dialog,
-								baseStyles.element,
-								headerStyles.sheet,
-								mobileOpen && headerStyles.sheetOpen,
-							),
-						)
-						.id(sheetId)
-						.open(mobileOpen)
-						.attrs({
-							"aria-label": "Navigation menu",
-							"aria-hidden": mobileOpen ? undefined : "true",
-							inert: mobileOpen ? undefined : "",
-						})
-						.children(
-							h.nav
-								.class(classes(baseStyles.element, headerStyles.sheetNav))
-								.attr("aria-label", "Mobile navigation")
-								.children(
-									mobileGroup("products", "Products", products),
-									mobileGroup("resources", "Resources", resources),
-									h.a
+									h.dialog
+										.key("sheet")
 										.class(
 											classes(
+												baseStyles.dialog,
 												baseStyles.element,
-												baseStyles.interactive,
-												baseStyles.focusable,
-												headerStyles.sheetItem,
-												headerStyles.sheetLink,
+												headerStyles.sheet,
+												mobileOpen && headerStyles.sheetOpen,
 											),
 										)
-										.attrs({ href: site.company.url })
-										.on("click", () => HeaderMessage.ClickedNavLink())
+										.id(sheetId)
+										.open(mobileOpen)
+										.attrs({
+											"aria-label": "Navigation menu",
+											"aria-hidden": mobileOpen ? undefined : "true",
+											inert: mobileOpen ? undefined : "",
+										})
 										.children(
-											h.span
-												.class(classes(baseStyles.element, headerStyles.triggerSurface))
-												.attr("aria-hidden", "true"),
-											"Company",
+											h.nav
+												.class(classes(baseStyles.element, headerStyles.sheetNav))
+												.attr("aria-label", "Mobile navigation")
+												.children(
+													mobileGroup("products", "Products", products),
+													mobileGroup("resources", "Resources", resources),
+													h.a
+														.class(
+															classes(
+																baseStyles.element,
+																baseStyles.interactive,
+																baseStyles.focusable,
+																headerStyles.sheetItem,
+																headerStyles.sheetLink,
+															),
+														)
+														.attrs({ href: site.company.url })
+														.on("click", () => HeaderMessage.ClickedNavLink())
+														.children(
+															h.span
+																.class(classes(baseStyles.element, headerStyles.triggerSurface))
+																.attr("aria-hidden", "true"),
+															"Company",
+														),
+												),
+											h.div.class(classes(baseStyles.element, headerStyles.sheetActions)).children(
+												Link(h, {
+													href: downloadPath,
+													sx: [headerStyles.button, headerStyles.sheetAction],
+													children: downloadLabel(),
+												}).on("click", () => HeaderMessage.ClickedNavLink()),
+												h.a
+													.class(
+														classes(
+															baseStyles.element,
+															baseStyles.interactive,
+															baseStyles.focusable,
+															headerStyles.button,
+															headerStyles.sheetAction,
+														),
+													)
+													.attrs({ href: githubUrl, target: "_blank", rel: "noreferrer" })
+													.on("click", () => HeaderMessage.ClickedNavLink())
+													.children("GitHub"),
+											),
 										),
 								),
-							h.div.class(classes(baseStyles.element, headerStyles.sheetActions)).children(
-								Link(h, {
-									href: downloadPath,
-									sx: [headerStyles.button, headerStyles.sheetAction],
-									children: downloadLabel(),
-								}).on("click", () => HeaderMessage.ClickedNavLink()),
-								h.a
-									.class(
-										classes(
-											baseStyles.element,
-											baseStyles.interactive,
-											baseStyles.focusable,
-											headerStyles.button,
-											headerStyles.sheetAction,
-										),
-									)
-									.attrs({ href: githubUrl, target: "_blank", rel: "noreferrer" })
-									.on("click", () => HeaderMessage.ClickedNavLink())
-									.children("GitHub"),
-							),
-						),
-				),
-				]),
-			h.main
-				.key("content")
-				.class(classes(baseStyles.element, shellStyles.main, back && shellStyles.backMain))
-				.id("content")
-				.attr("tabindex", "-1")
-				.children(h.slots.content),
-			Footer(h, { sx: back ? shellStyles.backFooter : undefined }),
-		]);
+						]),
+				h.main
+					.key("content")
+					.class(classes(baseStyles.element, shellStyles.main, back && shellStyles.backMain))
+					.id("content")
+					.attr("tabindex", "-1")
+					.children(h.slots.content),
+				Footer(h, { sx: back ? shellStyles.backFooter : undefined }),
+			]);
 	},
 });
 
