@@ -6,14 +6,14 @@ import { colors, constants, lengths } from "../styles/public-tokens.stylex";
 import { classes } from "../ui/sx";
 
 interface PageIntroOptions<M> {
-	readonly actions?: View.Children<M> | undefined;
-	readonly aside?: View.Children<M> | undefined;
-	readonly children?: View.Children<M> | undefined;
-	readonly description: View.Children<M>;
+	readonly actions?: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string | undefined;
+	readonly aside?: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string | undefined;
+	readonly children?: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string | undefined;
+	readonly description: View.Content<M, any> | View.Children<M, any> | string;
 	readonly id: string;
 	readonly layout?: "centered" | "left" | "split";
 	readonly sx?: PublicStyle;
-	readonly title: View.Children<M>;
+	readonly title: View.Content<M, any> | View.Children<M, any> | string;
 }
 
 const pageWidth = `min(${lengths.pageWidth}, calc(100% - ${lengths.pageGutter}))`;

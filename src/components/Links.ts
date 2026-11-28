@@ -211,7 +211,7 @@ export function Link<M>(
 	h: Html.H<M>,
 	options: {
 		readonly href: string;
-		readonly children: View.Content<M> | View.Children<M> | string;
+		readonly children: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string;
 		readonly sx?: PublicStyle;
 		readonly ariaLabel?: string;
 		readonly target?: string;

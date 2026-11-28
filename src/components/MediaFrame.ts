@@ -15,7 +15,7 @@ interface MediaFrameImage {
 }
 
 interface MediaFrameOptions<M> {
-	readonly caption?: View.Children<M> | undefined;
+	readonly caption?: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string | undefined;
 	readonly sx?: PublicStyle;
 	readonly image: MediaFrameImage;
 }

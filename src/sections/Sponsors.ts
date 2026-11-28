@@ -1,0 +1,54 @@
+import { Component, Mount } from "@effect/ui";
+import { Effect, Schema } from "effect";
+import { Html } from "@effect/ui/html";
+import { baseStyles } from "../styles/base-styles";
+import { prepareInlineSvg, sponsors } from "./sponsor-logos";
+import { site } from "../domain/site";
+import { styles } from "../styles/sections-styles";
+import { classes } from "../ui/sx";
+
+const WriteSponsorSvg = Mount.make(
+	"WriteSponsorSvg",
+	{ args: Schema.Struct({ markup: Schema.String }) },
+	(node: HTMLElement, { markup }) =>
+		Effect.sync(() => {
+			node.innerHTML = markup;
+			return Component.noop;
+		}),
+);
+
+export const Sponsors = Html.component({
+	name: "Sponsors",
+	model: Schema.Struct({}),
+	message: Schema.Never,
+}).make({
+	init: () => ({}),
+	update: ($) => $.model,
+	view: (h) =>
+		h.section
+			.class(classes(baseStyles.element, styles.sectionWidth, styles.sponsors))
+			.attr("aria-labelledby", "sponsors-title")
+			.children(
+				h.p
+					.class(classes(baseStyles.element, baseStyles.paragraph, styles.sponsorsTitle))
+					.id("sponsors-title")
+					.children(`Supporters of ${site.company.name}`),
+				h.div.class(classes(baseStyles.element, styles.sponsorsViewport)).children(
+					h.ul.class(classes(baseStyles.list, baseStyles.element, styles.sponsorsList)).children(
+						sponsors.map(({ name, svg, width, height }, index) =>
+							h.li
+								.key(name)
+								.class(classes(baseStyles.element))
+								.children(
+									h.span
+										.class(classes(styles.sponsorLogo, styles.sponsorLogoSize(width, height)))
+										.attrs({ role: "img", "aria-label": name })
+										.onMount(
+											WriteSponsorSvg({ markup: prepareInlineSvg(svg, `sponsor-${index}`) }),
+										),
+								),
+						),
+					),
+				),
+			),
+});

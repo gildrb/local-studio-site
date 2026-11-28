@@ -1,4 +1,5 @@
 import { Html } from "@effect/ui/html";
+import type { View } from "@effect/ui";
 import { Schema } from "effect";
 import { AppRoute } from "./routes";
 import { DocsPage } from "./pages/DocsPage";
@@ -16,7 +17,7 @@ export const App = Html.component({
 	message: Schema.Never,
 }).make({
 	init: ($) => ({ route: $.props.route }),
-	view: (h, model) =>
+	view: (h, model): View.Content<never, any> =>
 		AppRoute.match(model.route, {
 			Home: (route) => HomePage(h, { key: AppRoute.printPath(route) }),
 			Docs: (route) => DocsPage(h, { key: AppRoute.printPath(route) }),

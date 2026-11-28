@@ -72,15 +72,15 @@ const styles = stylex.create({
 	},
 });
 
-interface DocsLayoutOptions {
+interface DocsLayoutOptions<M> {
 	readonly toc: readonly TocEntry[];
 	readonly path: string;
 	readonly label: string;
-	readonly children: View.Children<never>;
+	readonly children: View.Content<M, any> | View.Content<M, any> | View.Children<M, any> | string;
 	readonly sx?: PublicStyle;
 }
 
-export function DocsLayout<M>(h: Html.H<M>, options: DocsLayoutOptions) {
+export function DocsLayout<M>(h: Html.H<M>, options: DocsLayoutOptions<M>) {
 	return h.div.class(classes(baseStyles.element, styles.root, options.sx)).children(
 		h.aside
 			.key("toc")

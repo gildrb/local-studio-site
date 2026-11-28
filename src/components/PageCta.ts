@@ -77,7 +77,7 @@ const styles = stylex.create({
 interface PageCtaOptions<M> {
 	readonly id: string;
 	readonly title?: string;
-	readonly actions?: View.Children<M>;
+	readonly actions?: View.Content<M, any> | View.Children<M, any> | string;
 	readonly variant?: "page" | "home";
 	readonly sx?: PublicStyle;
 }

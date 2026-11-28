@@ -20,6 +20,7 @@ import { ArrowLeftIcon, ChevronDownIcon, EqualIcon, XIcon } from "../ui/icons";
 import { BrandLogo } from "./BrandLogo";
 import { DownloadButton, Link } from "./Links";
 import { Footer } from "./Footer";
+import { SkySelection } from "../hooks/SkySelection";
 
 type NavLink = {
 	readonly label: string;
@@ -425,6 +426,7 @@ export const Shell = Html.component({
 			)
 			.class(h.props.className ?? "")
 			.children([
+				SkySelection(h, { key: "sky", view: () => h.slot }),
 				Link(h, { href: "#content", sx: shellStyles.skipLink, children: "Skip to content" }),
 				...(back
 					? [

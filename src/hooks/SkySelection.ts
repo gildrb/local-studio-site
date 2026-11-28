@@ -1,5 +1,7 @@
+import { Subscription, UiSchema } from "@effect/ui";
+import { Html } from "@effect/ui/html";
+import { Schema } from "effect";
 import * as stylex from "@stylexjs/stylex";
-import { useEffect } from "react";
 import { selectionStyles } from "../styles/base-styles";
 
 const selectionStops = [
@@ -68,8 +70,19 @@ function selectedTextOwners(selection: Selection) {
 	return owners;
 }
 
-export function useSkySelection() {
-	useEffect(() => {
+export const SkySelectionMessage = UiSchema.TaggedEnum({
+	ChangedSelectedText: { count: Schema.Number },
+});
+
+type SkySelectionMessageType = (typeof SkySelectionMessage)["Type"];
+
+// The visual behaviour lives in the Subscription's attach closure; it
+// reports the owner count so the fact reaches the log.
+const TrackTextSelection = Subscription.direct<undefined, SkySelectionMessageType>(
+	"TrackTextSelection",
+	undefined,
+	undefined,
+	(_context, { emit }) => {
 		let owners = new Set<HTMLElement>();
 		let frame = 0;
 
@@ -83,6 +96,7 @@ export function useSkySelection() {
 			const selection = document.getSelection();
 			if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
 			owners = selectedTextOwners(selection);
+			emit(SkySelectionMessage.ChangedSelectedText({ count: owners.size }));
 			for (const owner of owners) {
 				const bounds = owner.getBoundingClientRect();
 				const position = (bounds.top + bounds.height / 2) / window.innerHeight;
@@ -106,5 +120,16 @@ export function useSkySelection() {
 			window.cancelAnimationFrame(frame);
 			clear();
 		};
-	}, []);
-}
+	},
+);
+
+export const SkySelection = Html.component({
+	name: "SkySelection",
+	model: Schema.Struct({}),
+	message: SkySelectionMessage,
+}).make({
+	init: () => ({}),
+	update: ($) => $.model,
+	parts: () => ({}),
+	subscriptions: () => [TrackTextSelection],
+});
