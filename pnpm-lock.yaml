@@ -42,9 +42,6 @@ importers:
       motion:
         specifier: 13.2.0
         version: 13.2.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      valibot:
-        specifier: 1.5.0
-        version: 1.5.0(typescript@7.0.2)
     devDependencies:
       '@playwright/test':
         specifier: 1.63.0
@@ -61,6 +58,9 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
+      valibot:
+        specifier: 1.5.0
+        version: 1.5.0(typescript@7.0.2)
       vgpu:
         specifier: 0.4.1
         version: 0.4.1(patch_hash=383327b490843f50ad783c679a0860b088ff23f0d944b3ce01bc0396d06034de)(supports-color@10.2.2)
