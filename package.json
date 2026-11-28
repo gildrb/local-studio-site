@@ -27,10 +27,12 @@
 		"snapshot:loading-layers": "node packages/logo-renderer/scripts/render-loading-layers.ts"
 	},
 	"dependencies": {
+		"@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@main",
 		"@local-ai/logo-renderer": "workspace:*",
 		"@local-studio/demo-ui": "workspace:*",
 		"@stylexjs/stylex": "0.19.0",
 		"@tabler/icons-react": "3.46.0",
+		"effect": "^4.1.7",
 		"motion": "13.2.0",
 		"preact": "10.29.8",
 		"preact-render-to-string": "6.7.0",

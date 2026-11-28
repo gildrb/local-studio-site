@@ -1,8 +1,10 @@
 import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
+import type { Html } from "@effect/ui/html";
+import type { View } from "@effect/ui";
 import { constants, lengths } from "../styles/public-tokens.stylex";
-import { type ReactNode } from "react";
 import { setupPath } from "../domain/route";
+import { classes } from "../ui/sx";
 import { CtaPair } from "./Links";
 
 const pageWidth = `min(${lengths.pageWidth}, calc(100% - ${lengths.pageGutter}))`;
@@ -72,48 +74,46 @@ const styles = stylex.create({
 	},
 });
 
-export function PageCta({
-	id,
-	title = "AI that stays yours",
-	actions,
-	variant = "page",
-	sx,
-}: {
-	id: string;
-	title?: string;
-	actions?: ReactNode;
-	variant?: "page" | "home";
-	sx?: PublicStyle;
-}) {
-	const home = variant === "home";
-	return (
-		<section
-			id={home ? "downloads" : undefined}
-			{...stylex.props(
+interface PageCtaOptions<M> {
+	readonly id: string;
+	readonly title?: string;
+	readonly actions?: View.Children<M>;
+	readonly variant?: "page" | "home";
+	readonly sx?: PublicStyle;
+}
+
+export function PageCta<M>(h: Html.H<M>, options: PageCtaOptions<M>) {
+	const home = (options.variant ?? "page") === "home";
+	return h.section
+		.class(
+			classes(
 				baseStyles.element,
 				home && baseStyles.sectionAnchor,
 				styles.root,
 				home && styles.home,
-				sx,
-			)}
-			aria-labelledby={id}
-		>
-			<h2
-				id={id}
-				{...stylex.props(
-					baseStyles.element,
-					baseStyles.heading,
-					baseStyles.headingTwo,
-					styles.child,
-					styles.title,
-					home && styles.homeTitle,
-				)}
-			>
-				{title}
-			</h2>
-			<div {...stylex.props(baseStyles.element, styles.child, styles.actions)}>
-				{actions ?? <CtaPair secondary={{ href: setupPath, label: "Setup Prompt" }} />}
-			</div>
-		</section>
-	);
+				options.sx,
+			),
+		)
+		.attrs(home ? { id: "downloads" } : {})
+		.attr("aria-labelledby", options.id)
+		.children(
+			h.h2
+				.class(
+					classes(
+						baseStyles.element,
+						baseStyles.heading,
+						baseStyles.headingTwo,
+						styles.child,
+						styles.title,
+						home && styles.homeTitle,
+					),
+				)
+				.id(options.id)
+				.children(options.title ?? "AI that stays yours"),
+			h.div
+				.class(classes(baseStyles.element, styles.child, styles.actions))
+				.children(
+					options.actions ?? CtaPair(h, { secondary: { href: setupPath, label: "Setup Prompt" } }),
+				),
+		);
 }

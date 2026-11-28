@@ -1,17 +1,19 @@
 import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
+import type { Html } from "@effect/ui/html";
+import type { View } from "@effect/ui";
 import { colors, constants, lengths } from "../styles/public-tokens.stylex";
-import type { ReactNode } from "react";
+import { classes } from "../ui/sx";
 
-interface PageIntroProps {
-	actions?: ReactNode | undefined;
-	aside?: ReactNode | undefined;
-	children?: ReactNode | undefined;
-	description: ReactNode;
-	id: string;
-	layout?: "centered" | "left" | "split";
-	sx?: PublicStyle;
-	title: ReactNode;
+interface PageIntroOptions<M> {
+	readonly actions?: View.Children<M> | undefined;
+	readonly aside?: View.Children<M> | undefined;
+	readonly children?: View.Children<M> | undefined;
+	readonly description: View.Children<M>;
+	readonly id: string;
+	readonly layout?: "centered" | "left" | "split";
+	readonly sx?: PublicStyle;
+	readonly title: View.Children<M>;
 }
 
 const pageWidth = `min(${lengths.pageWidth}, calc(100% - ${lengths.pageGutter}))`;
@@ -92,7 +94,7 @@ const styles = stylex.create({
 		marginLeft: "auto",
 		color: colors.fine,
 		fontFamily: constants.fontSans,
-		fontSize: "16px",
+		fontSize: "15px",
 		fontWeight: 400,
 		lineHeight: "24px",
 	},
@@ -125,68 +127,60 @@ const styles = stylex.create({
 	},
 });
 
-export function PageIntro({
-	actions,
-	aside,
-	children,
-	description,
-	id,
-	layout = "centered",
-	sx,
-	title,
-}: PageIntroProps) {
+export function PageIntro<M>(h: Html.H<M>, options: PageIntroOptions<M>) {
+	const layout = options.layout ?? "centered";
 	const alignedLeft = layout !== "centered";
-	return (
-		<section
-			{...stylex.props(
+	return h.section
+		.class(
+			classes(
 				baseStyles.element,
 				styles.root,
 				layout === "left" && styles.left,
 				layout === "split" && styles.split,
-				sx,
-			)}
-			aria-labelledby={id}
-		>
-			<div {...stylex.props(baseStyles.element, styles.content, alignedLeft && styles.contentWide)}>
-				<h1
-					id={id}
-					tabIndex={-1}
-					{...stylex.props(
-						baseStyles.element,
-						baseStyles.heading,
-						baseStyles.headingOne,
-						baseStyles.focusable,
-						styles.title,
-						alignedLeft && styles.titleLeft,
-						layout === "left" && styles.titleLeftWidth,
-					)}
-				>
-					{title}
-				</h1>
-				<p
-					{...stylex.props(
-						baseStyles.element,
-						baseStyles.paragraph,
-						styles.description,
-						alignedLeft && styles.descriptionLeft,
-					)}
-				>
-					{description}
-				</p>
-				{actions ? (
-					<div
-						{...stylex.props(
-							baseStyles.element,
-							styles.actions,
-							alignedLeft && styles.actionsSplit,
-						)}
-					>
-						{actions}
-					</div>
-				) : null}
-				{children}
-			</div>
-			{aside ? <div {...stylex.props(baseStyles.element)}>{aside}</div> : null}
-		</section>
-	);
+				options.sx,
+			),
+		)
+		.attr("aria-labelledby", options.id)
+		.children(
+			h.div
+				.class(classes(baseStyles.element, styles.content, alignedLeft && styles.contentWide))
+				.children(
+					h.h1
+						.class(
+							classes(
+								baseStyles.element,
+								baseStyles.heading,
+								baseStyles.headingOne,
+								baseStyles.focusable,
+								styles.title,
+								alignedLeft && styles.titleLeft,
+								layout === "left" && styles.titleLeftWidth,
+							),
+						)
+						.id(options.id)
+						.attr("tabindex", "-1")
+						.children(options.title),
+					h.p
+						.class(
+							classes(
+								baseStyles.element,
+								baseStyles.paragraph,
+								styles.description,
+								alignedLeft && styles.descriptionLeft,
+							),
+						)
+						.children(options.description),
+					options.actions === undefined
+						? []
+						: h.div
+								.class(
+									classes(baseStyles.element, styles.actions, alignedLeft && styles.actionsSplit),
+								)
+								.children(options.actions),
+					options.children,
+				),
+			options.aside === undefined
+				? []
+				: h.div.class(classes(baseStyles.element)).children(options.aside),
+		);
 }

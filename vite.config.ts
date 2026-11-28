@@ -6,22 +6,18 @@ const root = import.meta.dirname;
 export default defineConfig(({ command }) => ({
 	appType: "mpa",
 	// Resolve public raw SVGs through their served URL, not the /public filesystem path.
-	// React imports are aliased onto the Preact compatibility layer.
 	resolve: {
 		alias: {
 			"#sponsor-svg": "/images/sponsors",
-			"react-dom/test-utils": "preact/test-utils",
-			"react-dom": "preact/compat",
-			"react/jsx-runtime": "preact/jsx-runtime",
-			react: "preact/compat",
 		},
 	},
 	plugins:
 		lazyPlugins(async () => {
 			if (process.env["VITEST"]) return [wgslVitePlugin()];
-			const [{ default: stylex }, { sitePlugin }] = await Promise.all([
+			const [{ default: stylex }, { sitePlugin }, { plugin: htmlServer }] = await Promise.all([
 				import("@stylexjs/unplugin/vite"),
 				import("./scripts/site-plugin"),
+				import("@effect/ui/html/HtmlServerVite"),
 			]);
 			return [
 				stylex({
@@ -32,6 +28,7 @@ export default defineConfig(({ command }) => ({
 				}),
 				wgslVitePlugin(),
 				sitePlugin(),
+				htmlServer({ entry: "/src/entry.server.ts", origin: "https://localstudio.ai" }),
 			];
 		}) ?? [],
 	server: { host: "127.0.0.1", port: 5173 },
@@ -41,23 +38,6 @@ export default defineConfig(({ command }) => ({
 		target: "esnext",
 		cssCodeSplit: false,
 		manifest: true,
-	},
-	environments: {
-		ssr: {
-			// Bundled with the Preact alias applied: mixing runner-bundled and
-			// externally imported packages loads preact twice and breaks hooks.
-			resolve: {
-				noExternal: true,
-			},
-			build: {
-				ssr: "src/entry-server.tsx",
-				outDir: "node_modules/.cache/localstudio/ssr",
-				copyPublicDir: false,
-				emptyOutDir: true,
-				manifest: false,
-				rolldownOptions: { output: { entryFileNames: "entry-server.mjs" } },
-			},
-		},
 	},
 	pack: {
 		entry: [
@@ -96,7 +76,7 @@ export default defineConfig(({ command }) => ({
 	},
 	lint: {
 		categories: { correctness: "error", suspicious: "error", pedantic: "off" },
-		plugins: ["typescript", "react", "unicorn", "oxc", "import"],
+		plugins: ["typescript", "unicorn", "oxc", "import"],
 		options: {
 			typeAware: true,
 			typeCheck: true,
@@ -134,11 +114,6 @@ export default defineConfig(({ command }) => ({
 			"typescript/no-unsafe-return": "error",
 			"typescript/no-floating-promises": "error",
 			"typescript/no-misused-promises": "warn",
-			// Keep contextual fixture assertions and hook dependencies visible for review.
-			"typescript/no-unsafe-type-assertion": "warn",
-			"react-hooks/exhaustive-deps": "warn",
-			"react/exhaustive-effect-dependencies": "off",
-			"react/react-in-jsx-scope": "off",
 			"import/no-unassigned-import": "off",
 		},
 		overrides: [

@@ -1,8 +1,10 @@
 import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
+import type { Html } from "@effect/ui/html";
+import type { View } from "@effect/ui";
 import { colors, lengths, times } from "../styles/public-tokens.stylex";
-import type { ReactNode } from "react";
-import { LocalLink } from "./LocalLink";
+import { classes } from "../ui/sx";
+import { Link } from "./Links";
 
 type TocEntry = readonly [label: string, id: string];
 
@@ -30,7 +32,7 @@ const styles = stylex.create({
 	},
 	label: {
 		color: colors.dim,
-		fontSize: "16px",
+		fontSize: "15px",
 		lineHeight: "24px",
 	},
 	list: {
@@ -44,7 +46,7 @@ const styles = stylex.create({
 		borderLeftWidth: "1px",
 		borderLeftStyle: "solid",
 		borderLeftColor: colors.borderSoft,
-		fontSize: "16px",
+		fontSize: "15px",
 		lineHeight: "24px",
 	},
 	link: {
@@ -65,43 +67,47 @@ const styles = stylex.create({
 	prose: {
 		minWidth: 0,
 		color: colors.fine,
-		fontSize: "16px",
+		fontSize: "15px",
 		lineHeight: "24px",
 	},
 });
 
-export function DocsLayout({
-	toc,
-	path,
-	label,
-	children,
-	sx,
-}: {
-	toc: readonly TocEntry[];
-	path: string;
-	label: string;
-	children: ReactNode;
-	sx?: PublicStyle;
-}) {
-	return (
-		<div {...stylex.props(baseStyles.element, styles.root, sx)}>
-			<aside {...stylex.props(baseStyles.element, styles.toc)}>
-				<p {...stylex.props(baseStyles.element, baseStyles.paragraph, styles.label)}>
-					On this page
-				</p>
-				<nav aria-label={label} {...stylex.props(baseStyles.element)}>
-					<ul {...stylex.props(baseStyles.list, baseStyles.element, styles.list)}>
-						{toc.map(([title, id]) => (
-							<li key={id} {...stylex.props(baseStyles.element)}>
-								<LocalLink sx={styles.link} href={`${path}#${id}`}>
-									{title}
-								</LocalLink>
-							</li>
-						))}
-					</ul>
-				</nav>
-			</aside>
-			<article {...stylex.props(baseStyles.element, styles.prose)}>{children}</article>
-		</div>
+interface DocsLayoutOptions {
+	readonly toc: readonly TocEntry[];
+	readonly path: string;
+	readonly label: string;
+	readonly children: View.Children<never>;
+	readonly sx?: PublicStyle;
+}
+
+export function DocsLayout<M>(h: Html.H<M>, options: DocsLayoutOptions) {
+	return h.div.class(classes(baseStyles.element, styles.root, options.sx)).children(
+		h.aside
+			.key("toc")
+			.class(classes(baseStyles.element, styles.toc))
+			.children(
+				h.p
+					.class(classes(baseStyles.element, baseStyles.paragraph, styles.label))
+					.children("On this page"),
+				h.nav
+					.class(classes(baseStyles.element))
+					.attr("aria-label", options.label)
+					.children(
+						h.ul.class(classes(baseStyles.list, baseStyles.element, styles.list)).children(
+							options.toc.map(([title, id]) =>
+								h.li
+									.key(id)
+									.class(classes(baseStyles.element))
+									.children(
+										Link(h, { href: `${options.path}#${id}`, sx: styles.link, children: title }),
+									),
+							),
+						),
+					),
+			),
+		h.article
+			.key("prose")
+			.class(classes(baseStyles.element, styles.prose))
+			.children(options.children),
 	);
 }

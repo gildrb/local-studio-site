@@ -1,9 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
 import { type Connect, type Plugin } from "vite";
-import * as v from "valibot";
 import { handleApi, isApiPath } from "../worker/api.ts";
 import { headersFile, redirectsFile } from "./cloudflare-config.ts";
 import {
@@ -15,12 +11,6 @@ import {
 } from "../src/agent/documents.ts";
 import { notFoundHtml, notFoundMarkdown } from "../src/agent/pages.ts";
 import { isRoutePath, markdownPages, normalizePath, redirectFor } from "../src/domain/route.ts";
-
-const siteRenderer = v.object({
-	render: v.pipe(v.function(), v.args(v.tuple([v.string()])), v.returns(v.promise())),
-});
-// vp dev may run its dev server from its own vite-plus-core copy beside the project's;
-// instanceof guards (isRunnableDevEnvironment) fail across copies, so probe shapes.
 
 /** Bridges a Connect request to the Worker's Fetch API handlers. */
 async function serveApi(pathname: string, request: IncomingMessage, response: ServerResponse) {
@@ -101,8 +91,7 @@ function siteMiddleware(development: boolean): Connect.NextHandleFunction {
 				response.setHeader("Content-Signal", "search=yes, ai-input=yes, ai-train=yes");
 				if (pathname === "/") response.setHeader("Link", HOMEPAGE_LINK_HEADER);
 				if (development) response.setHeader("Cache-Control", "no-store");
-				// Keep HTML, assets, transforms, and HMR in Vite's own middleware stack.
-				request.url = `/index.html${url.search}`;
+				// HtmlServerVite's own middleware renders route paths; keep assets and HMR in Vite's stack.
 			}
 			next();
 		} catch (error) {
@@ -133,50 +122,6 @@ export function sitePlugin(): Plugin {
 			// Cloudflare static asset rules; the Worker applies the same rules to its own responses.
 			this.emitFile({ type: "asset", fileName: "_headers", source: headersFile });
 			this.emitFile({ type: "asset", fileName: "_redirects", source: redirectsFile });
-		},
-		buildApp: {
-			order: "post",
-			async handler(builder) {
-				const client = builder.environments["client"];
-				const ssr = builder.environments["ssr"];
-				if (client === undefined || ssr === undefined) {
-					throw new Error("The site build requires client and ssr environments.");
-				}
-				if (!client.isBuilt) await builder.build(client);
-				if (!ssr.isBuilt) await builder.build(ssr);
-				const entry = path.resolve(ssr.config.root, ssr.config.build.outDir, "entry-server.mjs");
-				const module: unknown = await import(pathToFileURL(entry).href);
-				const { render } = v.parse(siteRenderer, module);
-				const index = path.resolve(client.config.root, client.config.build.outDir, "index.html");
-				const markup: unknown = await render(await readFile(index, "utf8"));
-				await writeFile(index, v.parse(v.string(), markup));
-				client.config.logger.info("prerendered homepage");
-			},
-		},
-		transformIndexHtml: {
-			order: "post",
-			async handler(html, context) {
-				if (context.server === undefined) return html;
-				const environment: unknown = context.server.environments["ssr"];
-				const runner: unknown =
-					typeof environment === "object" && environment !== null && "runner" in environment
-						? environment.runner
-						: undefined;
-				const importMethod = v.safeParse(
-					v.function(),
-					typeof runner === "object" && runner !== null && "import" in runner
-						? runner.import
-						: undefined,
-				);
-				if (!importMethod.success) {
-					throw new Error("The site requires Vite's runnable ssr environment.");
-				}
-				// Call the method on the original runner; it depends on its receiver.
-				const module: unknown = await importMethod.output.call(runner, "/src/entry-server.tsx");
-				const { render } = v.parse(siteRenderer, module);
-				const markup: unknown = await render(html);
-				return v.parse(v.string(), markup);
-			},
 		},
 		configureServer(server) {
 			server.middlewares.use(siteMiddleware(true));

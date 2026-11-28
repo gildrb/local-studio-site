@@ -1,25 +1,20 @@
 import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
+import type { Html } from "@effect/ui/html";
+import type { View } from "@effect/ui";
 import { colors, constants, lengths, times } from "../styles/public-tokens.stylex";
-import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { downloadLabel, downloadPath } from "../domain/route";
-import { LocalLink } from "./LocalLink";
-
-interface TextLinkProps extends Omit<AnchorHTMLAttributes, "className" | "style"> {
-	children: ReactNode;
-	href: string;
-	sx?: PublicStyle;
-}
+import { classes } from "../ui/sx";
 
 interface Cta {
-	href: string;
-	label: ReactNode;
+	readonly href: string;
+	readonly label: string;
 }
 
-interface CtaPairProps {
-	primary?: Cta;
-	secondary: Cta;
-	sx?: PublicStyle;
+interface CtaPairOptions {
+	readonly primary?: Cta;
+	readonly secondary: Cta;
+	readonly sx?: PublicStyle;
 }
 
 const downloadCta = {
@@ -44,7 +39,7 @@ const styles = stylex.create({
 			},
 		},
 		fontFamily: constants.fontSans,
-		fontSize: "16px",
+		fontSize: "15px",
 		fontWeight: 400,
 		lineHeight: "24px",
 		textDecoration: "none",
@@ -109,8 +104,8 @@ const styles = stylex.create({
 		},
 		paddingBlock: 0,
 		fontSize: {
-			default: "16px",
-			"@media (max-width: 620px)": "14px",
+			default: "15px",
+			"@media (max-width: 620px)": "15px",
 		},
 		textAlign: "center",
 		lineHeight: "20px",
@@ -122,7 +117,6 @@ const styles = stylex.create({
 		justifyContent: "center",
 		paddingBlock: "0",
 		paddingInline: "16px",
-		borderWidth: "1px",
 		borderStyle: "solid",
 		borderRadius: lengths.radiusControl,
 		color: colors.foreground,
@@ -142,31 +136,97 @@ const styles = stylex.create({
 	},
 });
 
-function TextLink({ children, href, sx, ...props }: TextLinkProps) {
-	return (
-		<LocalLink sx={[styles.textLink, sx]} href={href} {...props}>
-			{children}
-		</LocalLink>
-	);
+export function TextLink<M>(
+	h: Html.H<M>,
+	options: {
+		readonly href: string;
+		readonly label: string;
+		readonly sx?: PublicStyle;
+	},
+) {
+	return h.a
+		.class(
+			classes(
+				baseStyles.element,
+				baseStyles.interactive,
+				baseStyles.focusable,
+				styles.textLink,
+				options.sx,
+			),
+		)
+		.attr("href", options.href)
+		.children(options.label);
 }
 
-export function DownloadButton({ sx }: { sx?: PublicStyle }) {
-	return (
-		<LocalLink sx={[styles.button, sx]} href={downloadCta.href}>
-			{downloadCta.label}
-		</LocalLink>
-	);
+export function DownloadButton<M>(h: Html.H<M>, options: { readonly sx?: PublicStyle }) {
+	return h.a
+		.class(
+			classes(
+				baseStyles.element,
+				baseStyles.interactive,
+				baseStyles.focusable,
+				styles.button,
+				options.sx,
+			),
+		)
+		.attr("href", downloadCta.href)
+		.children(downloadCta.label);
 }
 
-export function CtaPair({ primary = downloadCta, secondary, sx }: CtaPairProps) {
-	return (
-		<div data-cta-pair {...stylex.props(baseStyles.element, styles.group, sx)}>
-			<LocalLink sx={[styles.button, styles.groupItem]} href={primary.href}>
-				{primary.label}
-			</LocalLink>
-			<TextLink sx={[styles.secondary, styles.groupItem]} href={secondary.href}>
-				{secondary.label}
-			</TextLink>
-		</div>
-	);
+export function CtaPair<M>(h: Html.H<M>, options: CtaPairOptions) {
+	const primary = options.primary ?? downloadCta;
+	return h.div
+		.class(classes(baseStyles.element, styles.group, options.sx))
+		.attr("data-cta-pair", "true")
+		.children(
+			h.a
+				.class(
+					classes(
+						baseStyles.element,
+						baseStyles.interactive,
+						baseStyles.focusable,
+						styles.button,
+						styles.groupItem,
+					),
+				)
+				.attr("href", primary.href)
+				.children(primary.label),
+			h.a
+				.class(
+					classes(
+						baseStyles.element,
+						baseStyles.interactive,
+						baseStyles.focusable,
+						styles.secondary,
+						styles.groupItem,
+					),
+				)
+				.attr("href", options.secondary.href)
+				.children(options.secondary.label),
+		);
 }
+
+/** A local anchor with the shared element, interactive and focusable resets. */
+export function Link<M>(
+	h: Html.H<M>,
+	options: {
+		readonly href: string;
+		readonly children: View.Content<M> | View.Children<M> | string;
+		readonly sx?: PublicStyle;
+		readonly ariaLabel?: string;
+		readonly target?: string;
+		readonly rel?: string;
+	},
+) {
+	return h.a
+		.class(classes(baseStyles.element, baseStyles.interactive, baseStyles.focusable, options.sx))
+		.attrs({
+			href: options.href,
+			...(options.ariaLabel !== undefined ? { "aria-label": options.ariaLabel } : {}),
+			...(options.target !== undefined ? { target: options.target } : {}),
+			...(options.rel !== undefined ? { rel: options.rel } : {}),
+		})
+		.children(options.children);
+}
+
+export { downloadCta };

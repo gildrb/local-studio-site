@@ -26,6 +26,9 @@ importers:
 
   .:
     dependencies:
+      '@effect/ui':
+        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui@main
+        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@main(effect@4.1.7)
       '@local-ai/logo-renderer':
         specifier: workspace:*
         version: link:packages/logo-renderer
@@ -38,6 +41,9 @@ importers:
       '@tabler/icons-react':
         specifier: 3.46.0
         version: 3.46.0(patch_hash=50d8579de7f1d238b981da02da7f790bb1699cc651bf45a70bc8c4d8ae52fc7e)(react@19.3.0)
+      effect:
+        specifier: ^4.1.7
+        version: 4.1.7
       motion:
         specifier: 13.2.0
         version: 13.2.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -284,6 +290,12 @@ packages:
 
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
+
+  '@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@main':
+    resolution: {integrity: sha512-BQEdCfMeRnH9tMag+berf0NFFL8cM3eoJ4vUgt8bS3v8/xt+A1IQg6zl95BOyiebhDG0xWvSndIcfWckMfJNlA==, tarball: https://pkg.pr.new/Effect-TS/ui/@effect/ui@main}
+    version: 0.0.0
+    peerDependencies:
+      effect: ^4.1.4
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1442,6 +1454,9 @@ packages:
   earcut@3.2.3:
     resolution: {integrity: sha512-vnS4AVwp1KHAF13i1vp1/2D5evWy3k5u/iW/B81QVsUZtV8cv2tU0b2VNFlqvh4kYwrFMDdjPCfAmfyJW9y14Q==}
 
+  effect@4.1.7:
+    resolution: {integrity: sha512-8QUe2XO3auHF5r7+bfIDWxyXlLA0sso4Sia1QYP+vrYA7qb3sq1u2eJmhyXGmKc8yZ+TY2SNxPozeMdyKmWing==}
+
   electron-to-chromium@1.5.425:
     resolution: {integrity: sha512-QvPtl41EUOnuT1HBvMKgxXRIaHNcagBPs50u7VULzhZXaGfqTbZyE16LQsctZ/RQHlGu+FOWeDTR4mY6YbeF1g==}
 
@@ -2160,6 +2175,10 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.9
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
+
+  '@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@main(effect@4.1.7)':
+    dependencies:
+      effect: 4.1.7
 
   '@emnapi/runtime@1.11.3':
     dependencies:
@@ -2911,6 +2930,8 @@ snapshots:
   dom-accessibility-api@0.5.16: {}
 
   earcut@3.2.3: {}
+
+  effect@4.1.7: {}
 
   electron-to-chromium@1.5.425: {}
 

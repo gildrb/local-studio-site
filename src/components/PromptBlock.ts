@@ -1,7 +1,10 @@
+import { UiSchema } from "@effect/ui";
+import { Html } from "@effect/ui/html";
+import { Schema } from "effect";
 import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
 import { colors, constants, lengths, times } from "../styles/public-tokens.stylex";
-import { useId, useState } from "react";
+import { classes } from "../ui/sx";
 import { CopyButton } from "./CopyButton";
 
 interface PromptBlockProps {
@@ -48,7 +51,7 @@ const styles = stylex.create({
 		},
 		color: colors.fine,
 		fontFamily: constants.fontMono,
-		fontSize: "16px",
+		fontSize: "15px",
 		lineHeight: "24px",
 		whiteSpace: "pre-wrap",
 		overflowWrap: "anywhere",
@@ -89,7 +92,7 @@ const styles = stylex.create({
 		color: colors.foreground,
 		backgroundColor: colors.background,
 		fontFamily: constants.fontSans,
-		fontSize: "16px",
+		fontSize: "15px",
 		fontWeight: 400,
 		lineHeight: "24px",
 		transform: "translate(-50%, 50%)",
@@ -101,49 +104,83 @@ const styles = stylex.create({
 	},
 });
 
-export function PromptBlock({ label, sx, text }: PromptBlockProps) {
-	const [expanded, setExpanded] = useState(false);
-	const contentId = useId();
+export const PromptBlockMessage = UiSchema.TaggedEnum({
+	ToggledExpanded: {},
+});
 
-	return (
-		<section
-			{...stylex.props(
-				baseStyles.element,
-				styles.root,
-				!expanded && styles.collapsedRoot,
-				stylex.defaultMarker(),
-				sx,
-			)}
-			aria-label={label}
-			data-expanded={expanded ? "true" : "false"}
-		>
-			<CopyButton text={text} />
-			<pre
-				id={contentId}
-				{...stylex.props(
+// Stable per text, so the server and the browser agree on the aria ids and
+// two blocks never share one unless they show the same text.
+const contentId = (text: string): string => {
+	let hash = 0;
+	for (let index = 0; index < text.length; index += 1) {
+		hash = (Math.imul(hash, 31) + text.charCodeAt(index)) | 0;
+	}
+	return `prompt-${(hash >>> 0).toString(36)}`;
+};
+
+export const PromptBlock = Html.component({
+	name: "PromptBlock",
+	model: Schema.Struct({ expanded: Schema.Boolean }),
+	props: Schema.Struct({
+		label: Schema.String,
+		text: Schema.String,
+		className: Schema.optional(Schema.String),
+	}),
+	message: PromptBlockMessage,
+}).make({
+	init: () => ({ expanded: false }),
+	update: {
+		ToggledExpanded: ($) => $.evolve({ expanded: !$.model.expanded }),
+	},
+	view: (h, model) =>
+		h.section
+			.class(
+				classes(
 					baseStyles.element,
-					baseStyles.monospace,
-					styles.pre,
-					!expanded && styles.collapsed,
-				)}
-			>
-				<code {...stylex.props(baseStyles.element, baseStyles.monospace, styles.code)}>{text}</code>
-			</pre>
-			<button
-				{...stylex.props(
-					baseStyles.element,
-					baseStyles.interactive,
-					baseStyles.focusable,
-					baseStyles.button,
-					styles.toggle,
-				)}
-				type="button"
-				aria-expanded={expanded}
-				aria-controls={contentId}
-				onClick={() => setExpanded((value) => !value)}
-			>
-				{expanded ? "Show Less" : "Show More"}
-			</button>
-		</section>
-	);
-}
+					styles.root,
+					!model.expanded && styles.collapsedRoot,
+					stylex.defaultMarker(),
+				),
+			)
+			.attrs({
+				"aria-label": h.props.label,
+				"data-expanded": model.expanded ? "true" : "false",
+			})
+			.children(
+				CopyButton(h, { key: "copy", props: { text: h.props.text } }),
+				h.pre
+					.class(
+						classes(
+							baseStyles.element,
+							baseStyles.monospace,
+							styles.pre,
+							!model.expanded && styles.collapsed,
+						),
+					)
+					.id(contentId(h.props.text))
+					.children(
+						h.code
+							.class(classes(baseStyles.element, baseStyles.monospace, styles.code))
+							.children(h.props.text),
+					),
+				h.button
+					.class(
+						classes(
+							baseStyles.element,
+							baseStyles.interactive,
+							baseStyles.focusable,
+							baseStyles.button,
+							styles.toggle,
+						),
+					)
+					.attrs({
+						type: "button",
+						"aria-expanded": String(model.expanded),
+						"aria-controls": contentId(h.props.text),
+					})
+					.on("click", PromptBlockMessage.ToggledExpanded())
+					.children(model.expanded ? "Show Less" : "Show More"),
+			),
+});
+
+export type { PromptBlockProps };

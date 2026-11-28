@@ -104,8 +104,8 @@ const body = `<!doctype html>
     <title>${routes["/"].title} by ${company.name}</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
 `;

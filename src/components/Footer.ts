@@ -1,9 +1,11 @@
 import { baseStyles, type PublicStyle } from "../styles/base-styles";
 import * as stylex from "@stylexjs/stylex";
+import type { Html } from "@effect/ui/html";
 import { colors, constants, lengths } from "../styles/public-tokens.stylex";
 import { footerRoutes } from "../domain/route";
 import { site } from "../domain/site";
-import { LocalLink } from "./LocalLink";
+import { classes } from "../ui/sx";
+import { Link } from "./Links";
 
 const pageWidth = `min(${lengths.pageWidth}, calc(100% - ${lengths.pageGutter}))`;
 
@@ -27,7 +29,7 @@ const styles = stylex.create({
 		paddingLeft: "0",
 		color: colors.chrome,
 		fontFamily: constants.fontSans,
-		fontSize: "14px",
+		fontSize: "15px",
 		fontWeight: 400,
 		lineHeight: "24px",
 	},
@@ -83,44 +85,26 @@ const styles = stylex.create({
 	},
 });
 
-export function Footer({ sx }: { sx?: PublicStyle }) {
-	return (
-		<footer {...stylex.props(baseStyles.element, styles.root, sx)}>
-			<nav {...stylex.props(baseStyles.element, styles.links)} aria-label="Footer navigation">
-				{footerRoutes().map(({ label, path }) => (
-					<LocalLink sx={styles.link} href={path} key={path}>
-						{label}
-					</LocalLink>
-				))}
-				<a
-					{...stylex.props(
-						baseStyles.element,
-						baseStyles.interactive,
-						baseStyles.focusable,
-						styles.link,
-					)}
-					href="/developers"
-				>
-					Developers
-				</a>
-				<a
-					{...stylex.props(
-						baseStyles.element,
-						baseStyles.interactive,
-						baseStyles.focusable,
-						styles.link,
-					)}
-					href="/openapi.json"
-				>
-					API
-				</a>
-			</nav>
-			<span {...stylex.props(baseStyles.element, styles.copyright)}>
-				© {site.copyrightYear}{" "}
-				<span translate="no" {...stylex.props(baseStyles.element)}>
-					{site.products.localStudio.name}
-				</span>
-			</span>
-		</footer>
+export function Footer<M>(h: Html.H<M>, options: { readonly sx?: PublicStyle } = {}) {
+	return h.footer.class(classes(baseStyles.element, styles.root, options.sx)).children(
+		h.nav
+			.class(classes(baseStyles.element, styles.links))
+			.attr("aria-label", "Footer navigation")
+			.children(
+				footerRoutes().map(({ label, path }) =>
+					Link(h, { href: path, sx: styles.link, children: label }),
+				),
+				Link(h, { href: "/developers", sx: styles.link, children: "Developers" }),
+				Link(h, { href: "/openapi.json", sx: styles.link, children: "API" }),
+			),
+		h.span
+			.class(classes(baseStyles.element, styles.copyright))
+			.children(
+				`© ${site.copyrightYear} `,
+				h.span
+					.class(classes(baseStyles.element))
+					.attr("translate", "no")
+					.children(site.products.localStudio.name),
+			),
 	);
 }
