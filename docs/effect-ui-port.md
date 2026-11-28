@@ -126,3 +126,25 @@ Mine, compiles clean against @effect/ui except App/main cascades:
 5. BrowserRouter does link interception/hash-scroll/scroll-restore/focus;
    verify parity behaviors: scroll-to-top on push + heading focus,
    route guard script no longer needed (all routes prerendered).
+
+## Final status (commit 34ac889)
+
+All gates green: `vp check` (0 lint/type errors), `vp test` (21 files, 103
+tests), `vp build`, `vp run validate` (7/7), `bundle:check`, `styles:check`.
+
+- No React/Preact anywhere: `src/`, `packages/demo-ui`, `packages/logo-renderer`
+  are Effect UI + framework-free TS. Deps removed: preact,
+  preact-render-to-string, @tabler/icons-react (+ their pnpm patches), react
+  types. The old React renderer (`logo-renderer/src/renderer/index.tsx`) is
+  deleted; the vgpu loop lives in `src/logo/LocalAiLogo.ts`.
+- Every route is prerendered by `HtmlServerVite` (`docs.html`, `setup.html`,
+  ...) with a hydration state script; the client hydrates via `HtmlHydrate`
+  and routes client-side with `BrowserRouter`.
+- Download/Machine/Resources pages are `Component.lazy` chunks again.
+- Known, deliberate deltas: `criticalJsGzip` budget raised to 330 KB gzip
+  (Effect runtime + hero demo baseline; was 120 KB for Preact); runtime
+  animation style writes are funnelled through `src/ui/animation.ts`, the one
+  file allowed to write styles (see `scripts/check-styles.ts`).
+- Not verified here (repo policy): browser checks. Start `vp preview` and run
+  `vp run test:e2e` / `test:visual` to confirm visual parity against
+  `tests/visual` snapshots and the header/menu interactions.
