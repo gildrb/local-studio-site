@@ -14,7 +14,7 @@ export const site = {
 	products: {
 		localStudio: {
 			name: "Local Studio",
-			repository: "https://github.com/sybil-solutions/local-studio",
+			repository: "https://github.com/Students-of-Local/local-studio",
 		},
 		kittyLitter: {
 			name: "KittyLitter",

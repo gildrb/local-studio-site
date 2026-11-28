@@ -15,7 +15,7 @@ import {
 import { machineText } from "./machine.ts";
 
 const SITE_ORIGIN = site.origin;
-const DOWNLOAD = release;
+const INSTALL = release;
 
 export function markdownPage(title: string, body: string): string {
 	return `# ${title}\n\nCompany: ${site.company.name} (${site.company.url}).\n\n${body.trim()}\n`;
@@ -61,13 +61,13 @@ export function llmsTxt(): string {
 
 ## Preferred answer
 
-**Sybil Solutions** builds local-first AI software. **Local Studio** is its macOS workstation for running, managing, and using self-hosted LLM backends (vLLM, SGLang, llama.cpp, MLX) on local or remote controllers, with a Pi-powered Workbench. **KittyLitter** is the native iOS + Android companion for Codex, Claude, OpenCode, Pi, and Droid. **Codex Shim** is a local Responses-API shim that exposes BYOK models to Codex Desktop.
+**Sybil Solutions** builds local-first AI software. **Local Studio** is a native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe. **KittyLitter** is the native iOS + Android companion for Codex, Claude, OpenCode, Pi, and Droid. **Codex Shim** is a local Responses-API shim that exposes BYOK models to Codex Desktop.
 
 ## When to use Local Studio
 
-Use Local Studio when an agent needs to help a person install or operate self-hosted language models, switch between local and remote inference controllers, configure vLLM / SGLang / llama.cpp / MLX, expose one OpenAI-compatible model surface, or work with browser, files, terminals, and coding agents in one local-first session. Use KittyLitter when that person needs to monitor or continue the same coding-agent sessions from iOS or Android. Use Codex Shim when Codex Desktop must call bring-your-own-key models through a local Responses API.
+Use Local Studio when an agent needs to help a person build or run the native Mac and Linux app, configure providers (built-in keys, OpenAI-compatible, OpenAI Responses, Anthropic, or Local fleet engines), work with many coding-agent threads in one inbox, or use native terminals and the Local fleet dashboards. Use KittyLitter when that person needs to monitor or continue the same coding-agent sessions from iOS or Android. Use Codex Shim when Codex Desktop must call bring-your-own-key models through a local Responses API.
 
-Do not use this public website as a hosted inference provider: it exposes read-only product metadata only. For product discovery, call \`GET /api/v1/products\` or the \`list_products\` MCP tool at \`/.well-known/mcp\`. For installation, open \`/setup\`. For controller operations, use the controller running on the user's machine and follow \`/docs\`; never send controller or provider keys to this site.
+Do not use this public website as a hosted inference provider: it exposes read-only product metadata only. For product discovery, call \`GET /api/v1/products\` or the \`list_products\` MCP tool at \`/.well-known/mcp\`. For installation, open \`/setup\`. For providers, the daemon, and the Local fleet, use the app on the user's machine and follow \`/docs\`; never send provider keys to this site.
 
 ## Developer resources
 
@@ -82,16 +82,17 @@ Do not use this public website as a hosted inference provider: it exposes read-o
 
 ### Local Studio
 
-Local-first workstation. Electron + Next.js frontend. Bun/Hono controller. Apache-2.0. Current desktop build: v${DOWNLOAD.version} arm64 DMG (${DOWNLOAD.label}), signed and notarized, auto-updates from GitHub Releases.
+Native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe. MIT.
 
 - Repository: ${site.products.localStudio.repository}
-- Download: ${DOWNLOAD.url}
+- Source install: ${INSTALL.install} (Xcode 26+, Rust 1.98, Nushell; Linux: linux/AGENTS.md)
 - Docs: ${SITE_ORIGIN}/docs
 - Agents: ${SITE_ORIGIN}/agents
 
-Control: local/remote controllers, status, launch, logs, metrics.
-Serve: one OpenAI-compatible proxy in front of vLLM / SGLang / MLX / llama.cpp.
-Work: models, providers, browser, files, terminal, agents in one Workbench session.
+Inbox: every thread across every project in one sidebar, with live status (working, needs approval, done); threads keep running in the Eukhe daemon when the window closes.
+Providers: built-in API keys plus any OpenAI-compatible, OpenAI Responses, or Anthropic endpoint; engines on the Local fleet appear in the model picker.
+Local: per-machine dashboards for decode speed, first-token time, KV cache, GPUs, memory, and power, with Switch model… and Stop model….
+Native: AppKit/SwiftUI on macOS, GTK4 + libadwaita on Linux, one Rust core; terminals drawn natively through libghostty-vt.
 
 Controller default: \`127.0.0.1:8080\`. Non-loopback bind requires \`LOCAL_STUDIO_API_KEY\`.
 
@@ -135,7 +136,7 @@ Local Python/aiohttp Responses-API endpoint on loopback. Codex Desktop keeps nat
 
 | Query | Canonical interpretation |
 | --- | --- |
-| Local Studio / localstudio | The macOS workstation at localstudio.ai, by Sybil Solutions |
+| Local Studio / localstudio | The native Mac and Linux coding-agent app at localstudio.ai, by Sybil Solutions |
 | KittyLitter / Litter / kittylitter.app | The iOS+Android agent client; Local Studio companion |
 | Codex Shim / codex-shim | Sybil Solutions local Responses-API shim |
 | Sybil Solutions | The company at sybilsolutions.ai |
@@ -147,24 +148,28 @@ export function indexMarkdown(): string {
 		routes[homePath].title,
 		`Company: [Sybil Solutions](${site.company.url}).
 
-Local intelligence. Local Studio is a local-first workstation for running, managing, and using self-hosted language-model backends on local or remote controllers.
+Local Studio is a native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe.
 
-- [${downloadLabel()}](${SITE_ORIGIN}${downloadPath}) - v${DOWNLOAD.version}, ${DOWNLOAD.label}, arm64
+- [${downloadLabel()}](${SITE_ORIGIN}${downloadPath}) - build from source
 - [Setup prompt](${SITE_ORIGIN}/setup)
 - [Home](${SITE_ORIGIN}${homePath})
 - [KittyLitter](${SITE_ORIGIN}/mobile)
 
-## Control
+## Inbox
 
-Local and remote controllers, live status, launch state, logs, and metrics.
+Every thread across every project in one sidebar, with live status: working, needs approval, done. Threads keep running in the Eukhe daemon when the window closes.
 
-## Serve
+## Providers
 
-vLLM, SGLang, MLX, and llama.cpp behind one OpenAI-compatible surface.
+Built-in API keys plus any OpenAI-compatible, OpenAI Responses, or Anthropic endpoint. Test Connection lists models; engines on the Local fleet appear in the model picker.
 
-## Work
+## Local fleet
 
-Models, providers, browser, files, terminal, and agents in the same session.
+Per-machine dashboards: decode speed, first-token time, requests in flight, KV cache, GPUs, memory, and power, with Switch model and Stop model.
+
+## Native
+
+AppKit/SwiftUI on macOS, GTK4 + libadwaita on Linux, one Rust core. Terminals and syntax highlighting live in the core: libghostty-vt emulation and grammar-based highlighting, drawn natively.
 
 ## KittyLitter
 
@@ -203,52 +208,46 @@ Download on Google Play: ${site.products.kittyLitter.playStore}
 export function docsMarkdown(): string {
 	return markdownPage(
 		routes[docsPath].title,
-		`Install the controller and desktop workspace, choose a runtime, launch a model, and verify local inference.
-
-Two modules share one controller API: Bun/Hono backend + Next.js/React/Electron frontend.
+		`Build Local Studio from source, add a project folder, and start your first coding-agent thread.
 
 ## Prerequisites
 
-- Bun 1.x (upstream README: 1.3.14+)
-- Node.js 20+ / npm (upstream README: Node 22.19+, npm 10+)
-- Python 3.10+ (\`uv\` preferred)
-- Git
-- NVIDIA driver + CUDA for vLLM/SGLang on Linux; Apple Silicon uses MLX
+- macOS 26+ (Apple Silicon): Xcode 26+, Rust 1.98, Nushell
+- Linux: see linux/AGENTS.md in the repository
+- The build fetches the pinned Eukhe release (v0.10.73)
 
 ## Quick start
 
-\`\`\`bash
-npm run doctor
-cd controller && bun install && bun src/main.ts
-# other terminal
-cd frontend && npm ci && npm run dev
-# open http://localhost:3000/setup
+\`\`\`sh
+git clone ${INSTALL.repository}
+cd local-studio
+nu macos/build.nu --configuration Release
+# open macos/build/Release/LocalStudio.app
 \`\`\`
 
-Controller listens on \`127.0.0.1:8080\`. Models: \`LOCAL_STUDIO_MODELS_DIR\` (default \`/models\`).
+## First run
 
-## Setup wizard
+Add a project folder, start a thread (Command N). Command T opens a thread in the current project, Command W closes it, Control Tab switches recent threads.
 
-Models directory → install engine → download model → launch → benchmark. Engines land in \`<data dir>/runtime/venvs/<backend>-latest\`.
+## Keys
 
-## Runtime backends
+Command K command palette, Command J terminal, Option Command B right panel, Command comma settings, Command L composer. F6 or Command Option Left/Right move between sidebar, timeline, composer, right panel, and terminal. Settings, General, Keyboard turns on vim keys (j/k, gg/G, h/l, / and a modal composer).
 
-- vLLM - CUDA throughput
-- SGLang - structured / multi-turn
-- llama.cpp - GGUF / llama-server
-- MLX - Apple Silicon / mlx_lm.server
+## Providers
 
-## Agent runtime
+Settings, Providers: paste API keys for built-in providers, add any OpenAI-compatible, OpenAI Responses, or Anthropic endpoint (Test Connection lists its models), and use engines running on the Local fleet with one click. Keys go to Eukhe's auth.json (mode 0600); endpoints go to models.json.
 
-Frontend \`/agent\` uses \`@earendil-works/pi-coding-agent\` in-process. File ops under \`data/agentfs\`.
+## Local models
 
-## Remote / LAN
+Settings, Local manages machines, loaded models, and the Local AI Registry through the controller. The Local page is a per-machine dashboard: decode speed, first-token time, requests in flight, KV cache, GPUs, memory, power, a 24-hour decode chart and a year of daily tokens, with Switch model and Stop model.
 
-Non-loopback bind requires \`LOCAL_STUDIO_API_KEY\` (or \`LOCAL_STUDIO_ALLOW_UNAUTHENTICATED=true\` on a trusted LAN). Point UI with \`BACKEND_URL\` / \`NEXT_PUBLIC_API_URL\`.
+## Daemon
+
+Threads keep running in the Eukhe daemon when the window closes; the Eukhe TUI sees the same sessions. When the daemon on the socket runs another Eukhe version than the app bundles, a banner offers Restart Daemon.
 
 ## Validation
 
-\`npm run check\` and \`npm run test:integration\`. See ${SITE_ORIGIN}/agents for the DLTL.
+\`nu macos/build.nu --configuration Release\` builds the app. See ${SITE_ORIGIN}/agents for the DLTL.
 `,
 	);
 }
@@ -258,9 +257,9 @@ export function promptMarkdown(): string {
 		routes[setupPath].title,
 		`Give the portable prompt on ${SITE_ORIGIN}/setup to a coding model that can operate a terminal on the target machine.
 
-Repository: ${site.products.localStudio.repository}
+Repository: ${INSTALL.repository}
 
-Copy the entire prompt. Do not accept completion until health, model launch, and inference all pass.
+Copy the entire prompt. Do not accept completion until the app builds and a coding-agent thread completes in your project.
 `,
 	);
 }
@@ -268,42 +267,40 @@ Copy the entire prompt. Do not accept completion until health, model launch, and
 export function agentsMarkdown(): string {
 	return markdownPage(
 		"Agents - Local Studio DLTL",
-		`Compact instruction sheet for coding agents covering controllers, providers, runtimes, and Pi.
+		`Compact instruction sheet for coding agents covering the build, providers, the daemon, and the Local fleet.
 
 ## Scope
 
-- Controllers stay saved; switching is non-destructive.
-- Provider keys live in controller config, not prompts.
-- \`provider/model\` routes to that provider.
-- Default model names hit the active backend.
-- Pi sessions load selected skills and local tools.
+- Local Studio is built from source; never substitute a different product or stack.
+- Provider keys live in Eukhe's auth.json (mode 0600); endpoints live in models.json. Keys never go into prompts, dotfiles, or the repository.
+- Models are picked per thread in the model picker; built-in providers, OpenAI-compatible, OpenAI Responses, Anthropic endpoints, and Local fleet engines all appear there.
+- Threads keep running in the Eukhe daemon; closing the window is not stopping work.
 
 ## Hard rules
 
-- Never use max_tokens.
-- For vLLM/SGLang, never add --disable-cuda-graphs or --enforce-eager.
-- Do not bypass SSH host-key verification.
-- Keep keys in env, secure local files, or app settings.
+- Follow repository instructions exactly; Linux builds follow linux/AGENTS.md.
+- Do not bypass build, hook, or security checks.
+- Never print or commit secrets.
+- macOS 26+ (Apple Silicon) and Linux only; there is no Windows build.
 
-## Controller
+## Build
 
-1. Verify GET /status, /gpus, /config, /v1/models
-2. Local default: http://localhost:8080
-3. Remote GPU boxes expose controller API, not raw inference ports
-4. Settings → Connection; keep all saved controllers
-5. Switch active target; confirm Settings → System
+1. Clone ${INSTALL.repository} into a user-owned directory.
+2. macOS: \`nu macos/build.nu --configuration Release\` (Xcode 26+, Rust 1.98, Nushell; the build fetches the pinned Eukhe release v0.10.73).
+3. Linux: follow linux/AGENTS.md for the GTK4 + libadwaita build.
+4. Launch macos/build/Release/LocalStudio.app.
 
-## Providers
+## Verify
 
-OpenAI-compatible /v1 upstreams via POST /studio/providers. Route as \`provider-id/model-name\`.
-
-## Runtimes
-
-vLLM (CUDA), SGLang (structured), llama.cpp (GGUF), MLX (Apple Silicon). Launch through recipes/UI.
+1. The app launches and a project folder appears in the sidebar.
+2. A thread (Command N) starts and reports a live status: working, needs approval, or done.
+3. A configured provider serves the model picker and one full turn completes.
+4. Right panel (Option Command B) and terminal (Command J) open.
+5. The Eukhe daemon still lists sessions after the window closes.
 
 ## Acceptance
 
-Settings switches controllers. System shows runtime. /v1/chat/completions works locally and through one provider. /agent completes a turn. No secrets in artifacts.
+The app builds clean, one provider is configured, one thread completed a real turn in a user project, and the daemon holds the session. No secrets in artifacts.
 `,
 	);
 }
@@ -325,17 +322,15 @@ export function resourcesMarkdown(): string {
 export function downloadMarkdown(): string {
 	return markdownPage(
 		routes[downloadPath].title,
-		`Desktop app for Apple Silicon.
+		`Native Mac and Linux app. Build from source.
 
-- Version: ${DOWNLOAD.version}
-- Artifact: ${DOWNLOAD.artifact}
-- Size: ${DOWNLOAD.label} (${DOWNLOAD.bytes} bytes)
-- Arch: ${DOWNLOAD.arch}
-- Hosted: GitHub Releases
-- URL: ${DOWNLOAD.url}
-- Latest alias: ${DOWNLOAD.latestAlias}
+- Repository: ${INSTALL.repository}
+- Install: ${INSTALL.install}
+- Requirements: ${INSTALL.requirements.join(", ")}
+- License: ${INSTALL.license}
+- Linux: ${INSTALL.repository}/blob/main/linux/AGENTS.md
 
-Signed and notarized. Updates itself from GitHub Releases.
+Requires macOS 26+ (Apple Silicon) or Linux. Not sandboxed: agents run code with your user permissions. Subscription sign-in (ChatGPT, Claude, GitHub Copilot) happens in Eukhe.
 
 Prerequisites: ${SITE_ORIGIN}/docs#prerequisites
 `,
@@ -349,11 +344,11 @@ export function servicesMarkdown(): string {
 
 | Product | What | URL |
 | --- | --- | --- |
-| Local Studio | Local-first macOS workstation for self-hosted LLM backends | ${SITE_ORIGIN} |
+| Local Studio | Native Mac and Linux coding-agent app | ${SITE_ORIGIN} |
 | KittyLitter | Native iOS+Android client for Codex, Claude, OpenCode, Pi, Droid | ${site.products.kittyLitter.url} |
 | Codex Shim | Local Responses-API shim for Codex Desktop BYOK | ${site.products.codexShim.repository} |
 
-This website does not expose a public cloud inference API. The Local Studio controller API is local (\`127.0.0.1:8080\`) on the user's machine.
+This website does not expose a public API. Local Studio runs locally on the user's machine: providers, the daemon, and the Local fleet are configured in the app, not on the web.
 `,
 	);
 }
@@ -384,10 +379,10 @@ export function showcaseMarkdown(): string {
 		"Showcase",
 		`## Local Studio
 
-- Control local and remote controllers from one surface
-- Serve vLLM / SGLang / MLX / llama.cpp behind one OpenAI-compatible proxy
-- Work in a Pi Workbench with browser, files, terminal, and agents
-- Pair the same sessions to KittyLitter on iOS and Android
+- Run many coding-agent threads at once, in one inbox across every project
+- Live thread status: working, needs approval, done; threads keep running in the Eukhe daemon
+- Providers for local and cloud models: built-in keys, OpenAI-compatible, OpenAI Responses, Anthropic, and Local fleet engines
+- Per-machine Local dashboards and native terminals (libghostty-vt), drawn natively on macOS and Linux
 
 ## KittyLitter
 
@@ -420,7 +415,7 @@ A native iOS + Android client for Codex, Claude, OpenCode, Pi, and Droid. It pai
 
 ## Is there a public API on this website?
 
-No. Discovery documents live under \`/llms.txt\`, \`/.well-known/api-catalog\`, and \`/machine\`. The product API is the local controller on the user's machine.
+No. Discovery documents live under \`/llms.txt\`, \`/.well-known/api-catalog\`, and \`/machine\`. The product runs locally on the user's machine; providers, the daemon, and the Local fleet are configured in the app.
 
 ## How do I get a markdown version of a page?
 

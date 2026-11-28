@@ -9,7 +9,7 @@ import { DEMO_HEIGHT, resolveFrame, TrackDemoFrame } from "./demo-frame.ts";
 import { classes } from "../ui/sx.ts";
 import { styles } from "./demo-shell.styles.ts";
 
-const SceneName = Schema.Literals(["control", "serve", "work", "automate", "configure"]);
+const SceneName = Schema.Literals(["inbox", "providers", "local", "palette"]);
 
 const DemoCropSchema = Schema.Struct({
 	fit: Schema.Number,

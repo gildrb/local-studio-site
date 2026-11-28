@@ -1,0 +1,37 @@
+/**
+ * The default light theme of the native Local Studio app
+ * (macos/Sources/Features/Pages/Theme/BuiltInThemeData.swift).
+ */
+export const theme = {
+	canvas: "#fcfcfc",
+	chrome: "#fcfcfc",
+	toolbar: "#fcfcfc",
+	toolbarForeground: "#27272a",
+	toolbarBorder: "#e4e4e7",
+	toolbarControl: "#ffffff",
+	toolbarControlHover: "#f4f4f5",
+	surface: "#ffffff",
+	surfaceRaised: "#fcfcfc",
+	surfaceOverlay: "#ffffff",
+	text: "#27272a",
+	textMuted: "#71717b",
+	border: "#e4e4e7",
+	accent: "#1b4ed8",
+	accentForeground: "#ffffff",
+	secondary: "#fafafa",
+	secondaryForeground: "#27272a",
+	muted: "#fafafa",
+	mutedForeground: "#71717b",
+	error: "#fb2c36",
+	warning: "#fe9a00",
+	success: "#059669",
+	sidebar: "#fafafa",
+	sidebarMutedForeground: "#71717b",
+	sidebarBorder: "#e4e4e7",
+	sidebarRowHover: "#fcfcfc",
+	sidebarRowSelected: "#ffffff",
+	terminalBackground: "#fcfcfc",
+	terminalForeground: "#27272a",
+	working: "#1b4ed8",
+	woke: "#7c3aed",
+} as const;

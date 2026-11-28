@@ -1,23 +1,19 @@
 import { downloadPath } from "./route.ts";
 import { site } from "./site.ts";
 
-const version = "2.11.2";
-const arch = "arm64";
-const artifact = `Local-Studio-${arch}.dmg`;
-const zip = `Local-Studio-${version}-${arch}-mac.zip`;
-const tag = `v${version}`;
-
+/**
+ * Local Studio is built from source; the repository has no downloadable
+ * releases yet. Everything marketing pages say about "the download" flows
+ * through this module.
+ */
 export const release = {
-	version,
-	artifact,
-	zip,
-	bytes: 255_134_313,
-	label: "255 MB",
-	arch,
-	platform: "macOS (Apple Silicon)",
-	published: "2026-08-12",
-	url: `${site.products.localStudio.repository}/releases/download/${tag}/${artifact}`,
+	platform: "macOS 26+ (Apple Silicon) and Linux",
+	license: "MIT",
+	repository: site.products.localStudio.repository,
 	releases: `${site.products.localStudio.repository}/releases`,
-	latestAlias: `${site.products.localStudio.repository}/releases/latest/download/${artifact}`,
+	clone: `${site.products.localStudio.repository}.git`,
+	install: "nu macos/build.nu --configuration Release",
+	requirements: ["Xcode 26+", "Rust 1.98", "Nushell"],
+	linuxNotes: "linux/AGENTS.md",
 	sitePath: downloadPath,
 } as const;

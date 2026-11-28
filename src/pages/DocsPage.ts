@@ -73,7 +73,7 @@ export const DocsPage = Html.component({
 							.children(
 								noBrand(h, site.products.localStudio.name),
 								" ",
-								"is a local-first workstation for running, managing, and using self-hosted LLM backends. Two modules share one controller API: a ",
+								"is a native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe. One Rust core serves ",
 								noBrand(h, "Bun"),
 								"/Hono backend and a Next.js + React frontend with an Electron desktop shell.",
 							),

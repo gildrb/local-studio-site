@@ -39,7 +39,7 @@ export function machineSections(): readonly MachineSection[] {
 		[
 			"PRODUCTS",
 			[
-				`${site.products.localStudio.name} - macOS workstation for local and remote LLM controllers`,
+				`${site.products.localStudio.name} - native Mac and Linux coding-agent app`,
 				`${site.products.kittyLitter.name} - native mobile companion for coding agents`,
 				`${site.products.codexShim.name} - local Responses API shim for Codex Desktop`,
 			],
@@ -47,10 +47,11 @@ export function machineSections(): readonly MachineSection[] {
 		[
 			"LOCAL_STUDIO",
 			[
-				"Local-first workstation for running, managing, and using self-hosted language-model backends.",
-				field("platform", "macOS desktop app (Apple Silicon)"),
-				field("current", `v${release.version} (${release.published})`),
-				field("download", release.url),
+				"Native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe.",
+				field("platform", release.platform),
+				field("license", release.license),
+				field("install", release.install),
+				field("repository", release.repository),
 				...productFeatures.map(
 					(feature) => `${feature.storyTitle}: ${renderInlineMarkdown(feature.storyDescription)}`,
 				),

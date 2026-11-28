@@ -1,15 +1,13 @@
-import { AutomateDemo } from "./automate-demo.ts";
-import { ConfigureDemo } from "./configure-demo.ts";
-import { ControlDemo } from "./control-demo.ts";
-import { ServeDemo } from "./serve-demo.ts";
-import { WorkDemo } from "./work-demo.ts";
+import { InboxDemo } from "./inbox-demo.ts";
+import { LocalDemo } from "./local-demo.ts";
+import { PaletteDemo } from "./palette-demo.ts";
+import { ProvidersDemo } from "./providers-demo.ts";
 
 export const scenes = {
-	control: ControlDemo,
-	serve: ServeDemo,
-	work: WorkDemo,
-	automate: AutomateDemo,
-	configure: ConfigureDemo,
+	inbox: InboxDemo,
+	providers: ProvidersDemo,
+	local: LocalDemo,
+	palette: PaletteDemo,
 } as const;
 
 export type FeatureScene = keyof typeof scenes;

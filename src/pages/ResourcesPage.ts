@@ -23,17 +23,11 @@ import { styles } from "../styles/pages-styles.ts";
 import { classes } from "../ui/sx.ts";
 import { ArrowRightIcon, ArrowUpRightIcon } from "../ui/icons.ts";
 
-const releaseDateFormatter = new Intl.DateTimeFormat("en-US", {
-	dateStyle: "long",
-	timeZone: "UTC",
-});
-const publishedLabel = releaseDateFormatter.format(new Date(`${release.published}T00:00:00Z`));
-
 const toc = [
 	["Start Here", "start-here"],
 	["This Site", "this-site"],
 	["Local Studio", "local-studio"],
-	["Runtimes", "runtimes"],
+	["Local Fleet", "local-fleet"],
 	["KittyLitter", "kittylitter"],
 	["Codex Shim", "codex-shim"],
 	["For Machines", "for-machines"],
@@ -53,17 +47,17 @@ interface OverviewEntry {
 const starts: readonly OverviewEntry[] = [
 	{
 		label: "Documentation",
-		text: "Install the controller and the desktop workspace, choose a runtime backend, launch a model, and verify local inference end to end.",
+		text: "Build the app from source, add a project folder, configure a provider, and verify a coding-agent thread end to end.",
 		href: docsPath,
 	},
 	{
 		label: "Setup Prompt",
-		text: "One portable prompt. Give it to any coding model and it installs Local Studio on the machine it runs on, then proves a real inference request.",
+		text: "One portable prompt. Give it to any coding model and it builds Local Studio on the machine it runs on, then proves a real agent thread completes.",
 		href: setupPath,
 	},
 	{
 		label: "Download for macOS",
-		text: `The signed and notarized Apple Silicon DMG. ${release.label}, v${release.version}, hosted on GitHub Releases with auto-updates.`,
+		text: "Native Mac and Linux app. Built from source with nu macos/build.nu; MIT-licensed at GitHub.",
 		href: downloadPath,
 	},
 ];
@@ -77,24 +71,20 @@ const siteRoutes: readonly OverviewEntry[] = routePaths.map((path) => ({
 
 const studioFacts: readonly OverviewEntry[] = [
 	{
-		label: "Current",
-		text: `v${release.version}, published ${publishedLabel}. Signed, notarized, and self-updating from GitHub Releases.`,
-	},
-	{
 		label: "Platform",
-		text: "macOS desktop app for Apple Silicon.",
+		text: release.platform,
 	},
 	{
-		label: "Controller",
-		text: "Bun + Hono on 127.0.0.1:8080. Owns model lifecycle, recipes, downloads, system state, and the OpenAI-compatible proxy.",
+		label: "Core",
+		text: "One Rust core serves both apps. Terminals run through libghostty-vt with grammar-based highlighting, drawn natively.",
 	},
 	{
-		label: "Frontend",
-		text: "Next.js 16 + React 19 in an Electron shell. The Workbench agent surface lives at /agent.",
+		label: "Daemon",
+		text: "Threads keep running in the Eukhe daemon when the window closes; the Eukhe TUI sees the same sessions.",
 	},
 	{
 		label: "License",
-		text: "Apache-2.0.",
+		text: "MIT.",
 	},
 	{
 		label: "Repository",
@@ -106,35 +96,39 @@ const studioFacts: readonly OverviewEntry[] = [
 
 const studioSurfaces: readonly OverviewEntry[] = [
 	{
-		label: "Control",
-		text: "Launch and evict models, manage recipes and downloads, and watch GPU, process, log, and usage state across local and remote controllers.",
+		label: "Inbox",
+		text: "Every thread across every project in one sidebar, with live status: working, needs approval, done.",
 	},
 	{
-		label: "Serve",
-		text: "vLLM, SGLang, MLX, and llama.cpp behind one OpenAI-compatible proxy: chat, models, tokenization, audio.",
+		label: "Providers",
+		text: "Built-in API keys plus any OpenAI-compatible, OpenAI Responses, or Anthropic endpoint; Local fleet engines appear in the model picker.",
 	},
 	{
-		label: "Work",
-		text: "Models, providers, browser, files, terminal, and agents in one session through the Pi-powered Workbench.",
+		label: "Local fleet",
+		text: "Per-machine dashboards: decode speed, first-token time, KV cache, GPUs, memory, power, and usage charts.",
+	},
+	{
+		label: "Terminal",
+		text: "Native terminals through libghostty-vt emulation with grammar-based highlighting.",
 	},
 ];
 
 const runtimes: readonly OverviewEntry[] = [
 	{
-		label: "vLLM",
-		text: "CUDA throughput serving on Linux and NVIDIA. Configured, discovered, system, Docker, or bundled targets.",
+		label: "Machines",
+		text: "Link Macs and Linux boxes into one fleet through the controller and switch between them.",
 	},
 	{
-		label: "SGLang",
-		text: "Structured and multi-turn serving through discovered or configured Python launch-server targets.",
+		label: "Dashboards",
+		text: "Decode speed, first-token time, requests in flight, KV cache, GPUs, memory, and power per machine.",
 	},
 	{
-		label: "llama.cpp",
-		text: "GGUF models through llama-server. Strong on CPU and modest GPUs.",
+		label: "Registry",
+		text: "The Local AI Registry launches known recipes; loaded models show in the thread model picker.",
 	},
 	{
-		label: "MLX",
-		text: "Apple Silicon serving through mlx_lm.server. The default path on Mac.",
+		label: "Charts",
+		text: "A 24-hour decode chart and a year of daily tokens per machine.",
 	},
 ];
 
@@ -434,7 +428,7 @@ export const ResourcesPage = Html.component({
 						section(h, "local-studio", "Local Studio", [
 							lead(
 								h,
-								"A local-first workstation for running, managing, and using self-hosted LLM backends. Two modules share one controller API, and it keeps the model, the runtime, and the hardware together. Nothing important disappears behind a provider abstraction.",
+								"A native Mac and Linux app for running many coding-agent threads at once on local and cloud models. One Rust core serves both platforms, and providers, the daemon, and the Local fleet stay in one app. Nothing important disappears behind a provider abstraction.",
 							),
 							rowsList(h, studioFacts),
 							h.p
@@ -442,10 +436,10 @@ export const ResourcesPage = Html.component({
 								.children("Day-to-day operation runs through three surfaces."),
 							rowsList(h, studioSurfaces),
 						]),
-						section(h, "runtimes", "Runtimes", [
+						section(h, "local-fleet", "Local Fleet", [
 							lead(
 								h,
-								"Recipes launch through the controller runtime layer; a chat proxy call never launches a model silently. Discovery and saved selections stay with the controller and surface in Settings.",
+								"Settings, Local manages machines, loaded models, and the Local AI Registry through the controller. The Local page is a per-machine dashboard with Switch model and Stop model.",
 							),
 							rowsList(h, runtimes),
 						]),

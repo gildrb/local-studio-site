@@ -9,101 +9,80 @@ const term = (value: string): Inline => ({ kind: "term", term: value });
 
 export const productFeatures = [
 	{
-		slug: "control",
-		demoScene: "control",
-		storyTitle: "Control",
+		slug: "inbox",
+		demoScene: "inbox",
+		storyTitle: "Inbox",
 		storyDescription: [
-			text("Local and remote controllers, live status, launch state, logs, and metrics."),
+			text(
+				"Every thread across every project in one sidebar, with live status: working, needs approval, done.",
+			),
 		],
-		productTitle: "Control the Runtime",
+		productTitle: "Many Threads, One Inbox",
 		productText: [
 			text(
-				"Launch and evict models, manage recipes and downloads, and watch GPU, process, log, and usage state from one controller.",
+				"Start a thread in any project and watch it from one sidebar. Threads keep running in the Eukhe daemon when the window closes; the Eukhe TUI sees the same sessions.",
 			),
 		],
 		image: assets.usageProxy,
-		alt: "Local Studio usage screen showing proxied tokens, requests, sessions, active days, and token activity.",
+		alt: "Local Studio inbox with project threads, live status badges, conversation timeline, and composer.",
 	},
 	{
-		slug: "serve",
-		demoScene: "serve",
-		storyTitle: "Serve",
+		slug: "providers",
+		demoScene: "providers",
+		storyTitle: "Providers",
 		storyDescription: [
-			term("vLLM"),
+			text("Built-in API keys plus any "),
+			term("OpenAI-compatible"),
 			text(", "),
-			term("SGLang"),
-			text(", "),
-			term("MLX"),
-			text(", and "),
-			term("llama.cpp"),
-			text(" behind one OpenAI-compatible surface."),
-		],
-		productTitle: "Run the Backend That Fits",
-		productText: [
-			text("Configure "),
-			term("vLLM"),
-			text(", "),
-			term("SGLang"),
-			text(", "),
-			term("llama.cpp"),
+			term("OpenAI Responses"),
 			text(", or "),
-			term("MLX"),
+			term("Anthropic"),
+			text(" endpoint."),
+		],
+		productTitle: "Bring Every Provider",
+		productText: [
 			text(
-				" targets, then serve them through one OpenAI-compatible proxy. Runtime discovery and saved selections stay with the controller.",
+				"Settings → Providers: paste API keys for built-in providers, add any endpoint (Test Connection lists its models), and use engines running on the Local fleet with one click. Keys go to Eukhe's auth.json (mode 0600).",
 			),
 		],
 		image: assets.configureModels,
-		alt: "Local Studio model configuration screen showing searchable Hugging Face models, hardware fit, and downloads.",
+		alt: "Local Studio provider settings with built-in and custom OpenAI-compatible endpoints.",
 	},
 	{
-		slug: "work",
-		demoScene: "work",
-		storyTitle: "Work",
+		slug: "local",
+		demoScene: "local",
+		storyTitle: "Local",
 		storyDescription: [
-			text("Models, providers, browser, files, terminal, and agents in the same session."),
-		],
-		productTitle: "Work Where Models Run",
-		productText: [
-			text("Use the "),
-			term("Pi"),
 			text(
-				"-powered Workbench for agent sessions with models, providers, browser, files, terminal, and registered tools in one timeline.",
+				"Per-machine dashboards: decode speed, first-token time, KV cache, GPUs, memory, and power.",
+			),
+		],
+		productTitle: "The Local Fleet",
+		productText: [
+			text(
+				"Settings → Local manages machines, loaded models, and the Local AI Registry through the controller, with a 24-hour decode chart, a year of daily tokens, and Switch model… / Stop model….",
 			),
 		],
 		image: assets.workbenchTerminal,
-		alt: "Local Studio workbench with agent reasoning, terminal output, repository changes, and tool activity.",
+		alt: "Local Studio Local page showing a machine dashboard with decode metrics and a 24-hour chart.",
 	},
 	{
-		slug: "automate",
-		demoScene: "automate",
-		storyTitle: "Automate",
+		slug: "palette",
+		demoScene: "palette",
+		storyTitle: "Keyboard",
 		storyDescription: [
-			text("Scheduled health checks, downloads, and reports that run on this machine."),
+			text(
+				"⌘K palette, ⌘N threads, ⌘J terminal, ⌥⌘B right panel — everything works from the keyboard.",
+			),
 		],
-		productTitle: "Keep the Machine Working",
+		productTitle: "Built for the Keyboard",
 		productText: [
 			text(
-				"Automations run on the controller. Proxy checks, model pulls, and recap jobs stay on your hardware.",
+				"F6 or ⌘⌥←/→ move between sidebar, timeline, composer, right panel, and terminal. Settings → General → Keyboard turns on vim keys (j/k, gg/G, h/l, / and a modal composer).",
 			),
 		],
 		image: assets.workbenchTerminal,
-		alt: "Local Studio automations list with scheduled controller tasks.",
-	},
-	{
-		slug: "configure",
-		demoScene: "configure",
-		storyTitle: "Configure",
-		storyDescription: [
-			text("Hardware, runtimes, and controller identity for the machine the models run on."),
-		],
-		productTitle: "Name the Hardware",
-		productText: [
-			text(
-				"Runtimes, devices, and controller settings stay with the machine. Nothing important is hidden in a cloud console.",
-			),
-		],
-		image: assets.configureModels,
-		alt: "Local Studio configure screen showing local hardware and runtime targets.",
+		alt: "Local Studio command palette with new-thread actions and shortcut badges.",
 	},
 ] as const;
 

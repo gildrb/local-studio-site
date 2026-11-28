@@ -60,10 +60,9 @@ const jsonLd = {
 		org,
 		app(studio, `${site.origin}/`, {
 			description:
-				"Local-first macOS workstation for running and using self-hosted language-model backends.",
-			operatingSystem: "macOS",
-			license: "https://www.apache.org/licenses/LICENSE-2.0",
-			downloadUrl: release.latestAlias,
+				"Native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe.",
+			operatingSystem: release.platform,
+			license: "https://github.com/Students-of-Local/local-studio/blob/main/LICENSE",
 			publisher: { "@type": "Organization", name: org.name, url: org.url },
 		}),
 		app(kitty, `${products.kittyLitter.url}/`, {
@@ -80,9 +79,9 @@ const body = `<!doctype html>
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="description" content="${studio} by ${company.name} - local-first workstation for self-hosted LLM backends. Companion: ${kitty}." />
+    <meta name="description" content="${studio} - native Mac and Linux app for running many coding-agent threads at once on local and cloud models. Companion: ${kitty}." />
     <meta property="og:type" content="website" />
-    <meta property="og:description" content="Local-first workstation for running and using self-hosted language-model backends." />
+    <meta property="og:description" content="Native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe." />
     <meta property="og:image" content="${site.origin}${String(wordmark)}" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown homepage" />

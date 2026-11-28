@@ -27,21 +27,18 @@ export const DownloadPage = Html.component({
 					id: "download-page-title",
 					title: downloadLabel(),
 					description: [
-						"The desktop app for running local controllers, models, providers, and coding agents on Apple Silicon.",
+						"Native Mac and Linux app for running many coding-agent threads at once on local and cloud models, built on Eukhe. Build it from source:",
 						h.small
 							.class(classes(baseStyles.element, styles.downloadMeta))
 							.children([
-								h.span
-									.class(classes(baseStyles.element))
-									.children(release.label.replace(" ", "\u00A0")),
-								h.span.class(classes(baseStyles.element)).children(release.arch),
-								h.span.class(classes(baseStyles.element)).children("macOS"),
-								h.span.class(classes(baseStyles.element)).children("hosted on GitHub Releases"),
+								h.span.class(classes(baseStyles.element)).children(release.platform),
+								h.span.class(classes(baseStyles.element)).children("MIT"),
+								h.span.class(classes(baseStyles.element)).children("hosted on GitHub"),
 							]),
 					],
 					actions: CtaPair(h, {
 						sx: styles.downloadCta,
-						primary: { href: release.url, label: "Download DMG" },
+						primary: { href: release.repository, label: "Get the Source" },
 						secondary: {
 							href: `${docsPath}#prerequisites`,
 							label: "Read Prerequisites",

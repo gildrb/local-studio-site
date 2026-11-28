@@ -114,17 +114,16 @@ curl -s ${site.origin}/openapi.json`,
 	"/about": {
 		path: "/about",
 		title: "About",
-		description:
-			"About Local Studio and Sybil Solutions, the team building local-first software for self-hosted AI.",
+		description: "About Local Studio and Sybil Solutions, the team building local-first software.",
 		blocks: [
 			{
 				kind: "paragraph",
 				content: [
-					{ kind: "text", text: "Local Studio is a local-first macOS workstation made by " },
+					{ kind: "text", text: "Local Studio is a native Mac and Linux app made by " },
 					{ kind: "link", href: site.company.url, label: "Sybil Solutions" },
 					{
 						kind: "text",
-						text: ". It helps people run, manage, and use self-hosted language-model backends without turning their work into a cloud account. The product brings controllers, models, providers, a browser, files, terminals, and coding agents into one Workbench.",
+						text: ". It helps people run many coding-agent threads at once on local and cloud models without turning their work into a cloud account. The product brings the thread inbox, providers, the Local fleet, native terminals, and coding agents into one native app, built on Eukhe.",
 					},
 				],
 			},
@@ -133,7 +132,7 @@ curl -s ${site.origin}/openapi.json`,
 				content: [
 					{
 						kind: "text",
-						text: "The workstation supports local and remote controllers and common inference runtimes including vLLM, SGLang, llama.cpp, and MLX. Its OpenAI-compatible proxy gives applications one surface while model execution remains under the operator's control. The desktop source is public under Apache-2.0, and signed Apple Silicon builds are published through GitHub Releases.",
+						text: "Providers cover built-in API keys plus any OpenAI-compatible, OpenAI Responses, or Anthropic endpoint, and engines on the Local fleet appear in the model picker. Model execution stays under the operator's control. The source is public under MIT at github.com/Students-of-Local/local-studio; build it from source with nu macos/build.nu.",
 					},
 				],
 			},
@@ -154,7 +153,7 @@ curl -s ${site.origin}/openapi.json`,
 						text: "This website is the canonical product and documentation index for Local Studio. Use the ",
 					},
 					{ kind: "link", href: "/docs", label: "documentation" },
-					{ kind: "text", text: " to install the workstation, the " },
+					{ kind: "text", text: " to build the app, the " },
 					{ kind: "link", href: "/setup", label: "setup prompt" },
 					{ kind: "text", text: " for agent-assisted installation, or the " },
 					{ kind: "link", href: "/developers", label: "developer portal" },

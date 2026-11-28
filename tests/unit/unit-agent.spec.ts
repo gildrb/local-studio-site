@@ -133,12 +133,11 @@ test("agent documents use canonical site facts", () => {
 	expect(llms).toContain(site.company.x);
 });
 
-test("release URLs are derived from the Local Studio repository", () => {
-	expect(release.url.startsWith(`${site.products.localStudio.repository}/releases/download/`)).toBe(
-		true,
-	);
+test("release facts point at the Local Studio repository", () => {
+	expect(release.repository).toBe(site.products.localStudio.repository);
 	expect(release.releases).toBe(`${site.products.localStudio.repository}/releases`);
-	expect(release.latestAlias).toBe(
-		`${site.products.localStudio.repository}/releases/latest/download/${release.artifact}`,
-	);
+	expect(release.clone).toBe(`${site.products.localStudio.repository}.git`);
+	expect(release.install).toContain("nu macos/build.nu");
+	expect(release.platform).toContain("macOS");
+	expect(release.platform).toContain("Linux");
 });
