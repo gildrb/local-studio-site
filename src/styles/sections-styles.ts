@@ -215,7 +215,7 @@ export const styles = stylex.create({
 		},
 	},
 	sponsors: {
-		marginTop: "96px",
+		marginTop: "0px",
 	},
 	sponsorsTitle: {
 		marginTop: 0,
