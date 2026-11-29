@@ -508,7 +508,7 @@ export const Shell = Html.component({
 										.key("actions")
 										.class(classes(baseStyles.element, headerStyles.actions))
 										.children(
-											Link(h, { href: githubUrl, sx: headerStyles.github, children: "GitHub" }),
+											Link(h, { href: githubUrl, sx: headerStyles.github, children: "Source" }),
 											DownloadButton(h, { sx: headerStyles.button }),
 										),
 									openMenu === null ? [] : megaMenu(h, openMenu, model.megaOffset),
@@ -596,7 +596,7 @@ export const Shell = Html.component({
 													)
 													.attrs({ href: githubUrl, target: "_blank", rel: "noreferrer" })
 													.on("click", () => HeaderMessage.ClickedNavLink())
-													.children("GitHub"),
+													.children("Source"),
 											),
 										),
 								),
