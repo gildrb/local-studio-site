@@ -272,10 +272,7 @@ export const styles = stylex.create({
 		pointerEvents: "none",
 		userSelect: "none",
 	},
-	sponsorLogoSize: (width: number, height: number) => ({
-		width,
-		height,
-	}),
+
 	story: {
 		paddingTop: lengths.storyGap,
 		paddingRight: 0,
@@ -348,12 +345,12 @@ export const styles = stylex.create({
 		padding: 0,
 		listStyle: "none",
 	},
-	storyOptionsOffset: (offset: string) => ({
+	storyOptionsOffsetReset: {
 		transform: {
-			default: `translateY(${offset})`,
+			default: "none",
 			"@media (max-width: 900px)": "none",
 		},
-	}),
+	},
 	storyOption: {
 		position: "relative",
 		display: "flex",
@@ -389,12 +386,12 @@ export const styles = stylex.create({
 		borderTopStyle: "solid",
 		borderTopColor: colors.borderSoft,
 	},
-	storyOptionPosition: (offset: string) => ({
+	storyOptionPositionMobile: {
 		transform: {
 			default: "none",
-			"@media (max-width: 900px)": `translate3d(0, ${offset}, 0)`,
+			"@media (max-width: 900px)": "none",
 		},
-	}),
+	},
 	storyFirstOption: {
 		borderTopWidth: 0,
 	},
@@ -472,15 +469,13 @@ export const styles = stylex.create({
 		visibility: "hidden",
 		pointerEvents: "none",
 	},
-	storyDemoOrder: (order: number) => ({
-		zIndex: order,
-	}),
+
 	storySelectedDemo: {
 		opacity: 1,
 		visibility: "visible",
 		pointerEvents: "auto",
 	},
-	storyScrollTrack: (height: string) => ({
+	storyScrollTrack: {
 		position: "relative",
 		zIndex: 0,
 		marginTop: {
@@ -488,8 +483,7 @@ export const styles = stylex.create({
 			"@media (max-width: 900px)": `calc(${mobileNavHeight} - 100svh)`,
 		},
 		pointerEvents: "none",
-		height,
-	}),
+	},
 	screenReaderOnly: {
 		position: "absolute",
 		width: "1px",

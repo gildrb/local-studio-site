@@ -41,7 +41,8 @@ export const Sponsors = Html.component({
 								.class(classes(baseStyles.element))
 								.children(
 									h.span
-										.class(classes(styles.sponsorLogo, styles.sponsorLogoSize(width, height)))
+										.class(classes(styles.sponsorLogo))
+										.style({ width: `${width}px`, height: `${height}px` })
 										.attrs({ role: "img", "aria-label": name })
 										.onMount(
 											WriteSponsorSvg({ markup: prepareInlineSvg(svg, `sponsor-${index}`) }),

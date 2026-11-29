@@ -413,9 +413,10 @@ export const ProductStory = Html.component({
 													baseStyles.list,
 													baseStyles.element,
 													styles.storyOptions,
-													styles.storyOptionsOffset(optionsOffset),
+													styles.storyOptionsOffsetReset,
 												),
 											)
+											.style(mobile === false ? { transform: `translateY(${optionsOffset})` } : {})
 											.attr("data-story-options", "")
 											.attrs({
 												"aria-label": `${site.products.localStudio.name} capabilities`,
@@ -430,10 +431,17 @@ export const ProductStory = Html.component({
 															classes(
 																baseStyles.element,
 																styles.storyOption,
-																styles.storyOptionPosition(index < activeIndex ? "-10px" : "10px"),
+																styles.storyOptionPositionMobile,
 																index === 0 && styles.storyFirstOption,
 																selected && styles.storySelectedOption,
 															),
+														)
+														.style(
+															mobile === true
+																? {
+																		transform: `translate3d(0, ${index < activeIndex ? "-10px" : "10px"}, 0)`,
+																	}
+																: {},
 														)
 														.onMount(entryMount(index, selected))
 														.children(
@@ -489,7 +497,7 @@ export const ProductStory = Html.component({
 															classes(
 																baseStyles.element,
 																styles.storyDemoTransition,
-																styles.storyDemoOrder(sceneCount - index),
+
 																selected && styles.storySelectedDemo,
 															),
 														)
@@ -507,12 +515,8 @@ export const ProductStory = Html.component({
 							),
 						h.div
 							.key("scroll-track")
-							.class(
-								classes(
-									baseStyles.element,
-									styles.storyScrollTrack(`calc(${sceneCount + 1} * clamp(300px, 42svh, 420px))`),
-								),
-							)
+							.class(classes(baseStyles.element, styles.storyScrollTrack))
+							.style({ height: `calc(${sceneCount + 1} * clamp(300px, 42svh, 420px))` })
 							.attr("aria-hidden", "true"),
 					),
 			);
