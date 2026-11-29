@@ -6,7 +6,6 @@ import { PageShell } from "../components/PageShell.ts";
 import { homePath, routes } from "../domain/route.ts";
 import { Hero } from "../sections/Hero.ts";
 import { Sponsors } from "../sections/Sponsors.ts";
-import { ProductStory } from "../sections/ProductStory.ts";
 import { KittyLitter } from "../sections/KittyLitter.ts";
 import type { AnyChildren } from "../ui/view.ts";
 
@@ -14,7 +13,6 @@ import type { AnyChildren } from "../ui/view.ts";
 function HomeSections<M>(h: Html.H<M>): AnyChildren<M> {
 	return [
 		Sponsors(h, { key: "sponsors" }),
-		ProductStory(h, { key: "product-story" }),
 		KittyLitter(h, { key: "kitty-litter" }),
 		PageCta(h, { id: "download-title", variant: "home" }),
 	];

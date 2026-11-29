@@ -42,12 +42,12 @@ const shaderStyles = stylex.create({
 		position: "absolute",
 		zIndex: 1,
 		top: {
-			default: "clamp(72px, 11svh, 120px)",
+			default: "clamp(48px, 7svh, 88px)",
 			"@media (max-width: 900px)": "24px",
 		},
 		left: "50%",
 		width: {
-			default: "clamp(720px, 58vw, 940px)",
+			default: "clamp(680px, 54vw, 880px)",
 			"@media (max-width: 900px)": "min(96vw, 620px)",
 		},
 		aspectRatio: "1.52",
