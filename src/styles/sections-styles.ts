@@ -26,16 +26,15 @@ export const styles = stylex.create({
 		overflowX: "clip",
 		overflowY: "visible",
 		isolation: "isolate",
-		// The 3D render sits `desktopNavHeight` below the navbar; the hero ends
-		// the same distance below the render, so both gaps are equal. The
-		// render's height is its width divided by the container aspect (1.52).
-		minHeight: {
-			default: "calc(clamp(72px, 11svh, 120px) * 2 + clamp(720px, 58vw, 940px) / 1.52)",
-			"@media (max-width: 900px)": "calc(48px + min(96vw, 620px) / 1.52)",
+		// The measured rhythm is text-to-text: navbar text -> headline and CTA
+		// -> the sponsor strip use the same padding.
+		paddingTop: {
+			default: "clamp(96px, 12svh, 160px)",
+			"@media (max-width: 900px)": "96px",
 		},
 		paddingBottom: {
-			default: "0px",
-			"@media (max-width: 900px)": "0px",
+			default: "clamp(96px, 12svh, 160px)",
+			"@media (max-width: 900px)": "96px",
 		},
 	},
 	heroBackdrop: {
@@ -45,11 +44,12 @@ export const styles = stylex.create({
 	},
 	heroAtmosphere: {
 		position: "absolute",
-		inset: 0,
+		top: "-25svh",
+		left: "-20%",
 		zIndex: 0,
 		display: "block",
-		width: "100%",
-		height: "100%",
+		width: "140%",
+		height: "calc(100% + 25svh)",
 		pointerEvents: "none",
 	},
 	heroAtmospherePending: { visibility: "hidden" },
