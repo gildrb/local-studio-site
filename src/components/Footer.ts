@@ -34,16 +34,10 @@ const styles = stylex.create({
 		lineHeight: "24px",
 	},
 	copyright: {
-		order: {
-			default: 1,
-			"@media (max-width: 620px)": 2,
-		},
+		order: 2,
 	},
 	links: {
-		order: {
-			default: 2,
-			"@media (max-width: 620px)": 1,
-		},
+		order: 1,
 		display: {
 			default: "flex",
 			"@media (max-width: 620px)": "grid",
@@ -54,8 +48,8 @@ const styles = stylex.create({
 		},
 		flexWrap: "wrap",
 		justifyContent: {
-			default: "flex-end",
-			"@media (max-width: 620px)": "stretch",
+			default: "flex-start",
+			"@media (max-width: 620px)": "flex-start",
 		},
 		columnGap: {
 			default: 0,
