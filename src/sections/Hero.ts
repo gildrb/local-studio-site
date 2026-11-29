@@ -1,32 +1,13 @@
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 import { assets } from "../domain/asset.ts";
-import { HeroDemo } from "@local-studio/demo-ui/hero";
 import { machinePath, setupPath } from "../domain/route.ts";
 import { CtaPair, Link } from "../components/Links.ts";
 import { LocalAiLogo } from "../logo/LocalAiLogo.ts";
-import { site } from "../domain/site.ts";
 import { baseStyles } from "../styles/base-styles.ts";
 import { styles } from "../styles/sections-styles.ts";
 import { classes } from "../ui/sx.ts";
 import * as stylex from "@stylexjs/stylex";
-
-const fastClock = {
-	now: () => Date.now(),
-	timeout: (callback: () => void, delay: number) => {
-		void delay;
-		return window.setTimeout(callback, 0);
-	},
-	clear: (id: ReturnType<typeof setTimeout>) => {
-		window.clearTimeout(id);
-	},
-};
-
-function useHeroClock() {
-	const location = globalThis.window?.location;
-	if (!location) return undefined;
-	return new URLSearchParams(location.search).has("demoClock") ? fastClock : undefined;
-}
 
 export const Hero = Html.component({
 	name: "Hero",
@@ -36,7 +17,6 @@ export const Hero = Html.component({
 	init: () => ({}),
 	update: ($) => $.model,
 	view: (h) => {
-		const clock = useHeroClock();
 		return h.section
 			.class(classes(baseStyles.element, stylex.defaultMarker(), styles.hero))
 			.id("top")
@@ -102,28 +82,6 @@ export const Hero = Html.component({
 									.class(classes(baseStyles.element, styles.heroActions))
 									.children(CtaPair(h, { secondary: { href: setupPath, label: "Setup Prompt" } })),
 							),
-					),
-				h.div
-					.key("stage")
-					.class(
-						classes(
-							baseStyles.element,
-							baseStyles.sectionAnchor,
-							styles.sectionWidth,
-							styles.heroStage,
-						),
-					)
-					.id("product")
-					.children(
-						clock === undefined
-							? HeroDemo(h, {
-									key: "demo",
-									props: { repositoryUrl: site.products.localStudio.repository },
-								})
-							: HeroDemo(h, {
-									key: "demo",
-									props: { clock, repositoryUrl: site.products.localStudio.repository },
-								}),
 					),
 			);
 	},

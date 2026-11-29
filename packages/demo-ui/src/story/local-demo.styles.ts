@@ -10,7 +10,7 @@ export const styles = stylex.create({
 		backgroundColor: theme.canvas,
 		color: theme.text,
 		fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
-		fontSize: "13px",
+		fontSize: "16px",
 		lineHeight: "18px",
 		textAlign: "left",
 		padding: "16px 18px",
@@ -45,13 +45,13 @@ export const styles = stylex.create({
 		borderRadius: "999px",
 		color: theme.success,
 		backgroundColor: "rgba(5, 150, 105, 0.12)",
-		fontSize: "11px",
+		fontSize: "16px",
 		fontWeight: 600,
 	},
 	model: {
 		marginLeft: "auto",
 		color: theme.mutedForeground,
-		fontSize: "12px",
+		fontSize: "16px",
 	},
 	metrics: {
 		display: "grid",
@@ -67,7 +67,7 @@ export const styles = stylex.create({
 	},
 	metricLabel: {
 		color: theme.mutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	metricValue: {
 		fontWeight: 600,
@@ -87,7 +87,7 @@ export const styles = stylex.create({
 	},
 	chartCaption: {
 		color: theme.mutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	actions: {
 		display: "flex",
@@ -101,7 +101,7 @@ export const styles = stylex.create({
 		borderColor: theme.border,
 		backgroundColor: theme.toolbarControl,
 		color: theme.text,
-		fontSize: "12px",
+		fontSize: "16px",
 		fontWeight: 500,
 	},
 });

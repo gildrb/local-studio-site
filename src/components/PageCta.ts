@@ -21,13 +21,13 @@ const styles = stylex.create({
 		justifyContent: "center",
 		marginInline: "auto",
 		padding: {
-			default: "150px 0",
-			"@media (max-width: 620px)": "100px 0",
+			default: "96px 0",
+			"@media (max-width: 620px)": "64px 0",
 		},
 		textAlign: "center",
 	},
 	home: {
-		minHeight: "650px",
+		minHeight: "320px",
 		paddingBlock: 0,
 	},
 	child: {

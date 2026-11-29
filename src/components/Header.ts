@@ -628,8 +628,6 @@ function megaMenu(h: Html.H<HeaderMessage>, menu: MenuId, offset: number) {
 			"aria-label": `${label} menu`,
 			role: "menu",
 		})
-		.popover("auto", true)
-		.on("toggle", ({ open }) => HeaderMessage.DismissedPopover({ menu, open }))
 		.on(
 			"keydown",
 			({ key }) =>

@@ -16,7 +16,7 @@ export const styles = stylex.create({
 		boxShadow: "0 18px 48px rgba(0, 0, 0, 0.22)",
 		overflow: "hidden",
 		fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
-		fontSize: "13px",
+		fontSize: "16px",
 		lineHeight: "18px",
 		textAlign: "left",
 	},
@@ -45,11 +45,11 @@ export const styles = stylex.create({
 	rowActiveHint: {
 		color: theme.accentForeground,
 		opacity: 0.75,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	hint: {
 		color: theme.mutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	shortcut: {
 		padding: "1px 6px",
@@ -57,7 +57,7 @@ export const styles = stylex.create({
 		borderWidth: "1px",
 		borderStyle: "solid",
 		borderColor: theme.border,
-		fontSize: "10px",
+		fontSize: "16px",
 	},
 	footer: {
 		display: "flex",
@@ -67,6 +67,6 @@ export const styles = stylex.create({
 		borderTopStyle: "solid",
 		borderTopColor: theme.border,
 		color: theme.mutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 });

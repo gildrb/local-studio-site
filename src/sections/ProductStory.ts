@@ -1,9 +1,8 @@
 import { Mount, UiSchema } from "@effect/ui";
 import { Html, HtmlSubscription } from "@effect/ui/html";
 import { Effect, Queue, Schema, Stream } from "effect";
-import { setCustomProperty, setStyles } from "../ui/animation.ts";
+import { setStyles } from "../ui/animation.ts";
 import { animate, type AnimationPlaybackControls } from "motion";
-import { FeatureDemo } from "@local-studio/demo-ui/story";
 import { productFeatures } from "../content/product.ts";
 import { site } from "../domain/site.ts";
 import { motion } from "../domain/motion.ts";
@@ -129,40 +128,6 @@ const AnimateOptionDescription = Mount.makeStream(
 
 // Visibility swaps instantly (the motion transition gave it duration 0);
 // opacity and the content-blur variable animate over the swap duration.
-const AnimateStoryScene = Mount.makeStream(
-	"AnimateStoryScene",
-	{
-		args: Schema.Struct({ visible: Schema.Boolean, blur: Schema.String, duration: Schema.Number }),
-	},
-	(node: HTMLElement, _args, changes) =>
-		Stream.callback<ProductStoryMessageType>(
-			Effect.fnUntraced(function* () {
-				let controls: AnimationPlaybackControls | undefined;
-				const run = (next: {
-					readonly visible: boolean;
-					readonly blur: string;
-					readonly duration: number;
-				}) =>
-					Effect.sync(() => {
-						if (next.duration < 0) return;
-						setStyles(node, { visibility: next.visible ? "visible" : "hidden" });
-						controls?.cancel();
-						if (next.duration === 0) {
-							setStyles(node, { opacity: "1" });
-							setCustomProperty(node, "--story-content-blur", next.blur);
-							return;
-						}
-						controls = animate(
-							node,
-							{ opacity: 1, "--story-content-blur": next.blur },
-							{ duration: next.duration, ease: motion.ease },
-						);
-					});
-				yield* Stream.runForEach(changes, run);
-				yield* Effect.addFinalizer(() => Effect.sync(() => controls?.cancel()));
-			}),
-		),
-);
 
 // The scroll-driven story engine from use-product-story-motion: measures the
 // stage, follows the window scroll, drives the options timeline and reports
@@ -378,12 +343,6 @@ export const ProductStory = Html.component({
 				blur: selected || reducedMotion ? "blur(0px)" : "blur(8px)",
 				duration: mobile === null ? idle : swapDuration,
 			});
-		const sceneMount = (selected: boolean) =>
-			AnimateStoryScene({
-				visible: selected,
-				blur: selected || reducedMotion ? "0px" : "8px",
-				duration: mobile === null ? idle : swapDuration,
-			});
 
 		return h.section
 			.class(
@@ -474,41 +433,6 @@ export const ProductStory = Html.component({
 																		.children(renderInlineProse(h, feature.storyDescription)),
 																),
 														);
-												}),
-											),
-									),
-								h.div
-									.key("visual-home")
-									.class(classes(baseStyles.element, styles.storyVisualHome))
-									.children(
-										h.figure
-											.key("visual")
-											.class(classes(baseStyles.element, styles.storyVisual))
-											.attr(
-												"data-active-feature",
-												productFeatures[Math.round(activeIndex)]?.storyTitle ?? "",
-											)
-											.children(
-												productFeatures.map((feature, index) => {
-													const selected = sceneStates[index]?.selected === true;
-													return h.div
-														.key(feature.slug)
-														.class(
-															classes(
-																baseStyles.element,
-																styles.storyDemoTransition,
-
-																selected && styles.storySelectedDemo,
-															),
-														)
-														.onMount(sceneMount(selected))
-														.attrs({
-															"data-story-scene": feature.slug,
-															"data-story-scene-index": String(index),
-															"aria-hidden": String(!selected),
-															inert: selected ? undefined : "",
-														})
-														.children(FeatureDemo(h, { scene: feature.demoScene }));
 												}),
 											),
 									),

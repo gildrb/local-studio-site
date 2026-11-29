@@ -47,7 +47,7 @@ export const styles = stylex.create({
 		textOverflow: "ellipsis",
 		whiteSpace: "nowrap",
 		fontFamily: constants.fontMono,
-		fontSize: "13px",
+		fontSize: "16px",
 		lineHeight: "calc(0.25rem * 5)",
 		color: tokens.hl2,
 	},

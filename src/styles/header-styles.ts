@@ -9,7 +9,7 @@ const pageWidth = `min(${lengths.pageWidth}, calc(100% - ${lengths.pageGutter}))
 
 export const headerStyles = stylex.create({
 	nav: {
-		fontSize: "14px",
+		fontSize: "16px",
 		position: { default: "sticky", [mobile]: "sticky" },
 		zIndex: 30,
 		top: 0,
@@ -108,7 +108,7 @@ export const headerStyles = stylex.create({
 			"@media (max-width: 620px)": "7px",
 		},
 		borderRadius: lengths.radiusControl,
-		fontSize: "14px",
+		fontSize: "16px",
 		fontWeight: 400,
 		lineHeight: "24px",
 		textDecoration: "none",
@@ -213,7 +213,7 @@ export const headerStyles = stylex.create({
 			},
 		},
 		fontFamily: constants.fontSans,
-		fontSize: "14px",
+		fontSize: "16px",
 		fontWeight: 400,
 		lineHeight: "24px",
 		cursor: "pointer",
@@ -428,7 +428,7 @@ export const headerStyles = stylex.create({
 		minWidth: 0,
 		minHeight: "44px",
 		justifyContent: "center",
-		fontSize: "14px",
+		fontSize: "16px",
 		whiteSpace: "nowrap",
 	},
 	textLink: {

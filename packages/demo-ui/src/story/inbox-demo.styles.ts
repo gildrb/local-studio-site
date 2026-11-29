@@ -10,7 +10,7 @@ export const styles = stylex.create({
 		backgroundColor: theme.canvas,
 		color: theme.text,
 		fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
-		fontSize: "13px",
+		fontSize: "16px",
 		lineHeight: "18px",
 		textAlign: "left",
 	},
@@ -35,20 +35,20 @@ export const styles = stylex.create({
 	},
 	sidebarTitle: {
 		fontWeight: 600,
-		fontSize: "13px",
+		fontSize: "16px",
 	},
 	newThreadButton: {
 		padding: "2px 8px",
 		borderRadius: "6px",
 		backgroundColor: theme.accent,
 		color: theme.accentForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 		fontWeight: 600,
 	},
 	projectLabel: {
 		padding: "10px 12px 4px",
 		color: theme.sidebarMutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 		fontWeight: 600,
 		textTransform: "uppercase",
 		letterSpacing: "0.04em",
@@ -74,7 +74,7 @@ export const styles = stylex.create({
 		outlineColor: theme.border,
 	},
 	statusGlyph: {
-		fontSize: "11px",
+		fontSize: "16px",
 		textAlign: "center",
 	},
 	threadTitle: {
@@ -92,10 +92,10 @@ export const styles = stylex.create({
 		alignItems: "center",
 		gap: "6px",
 		color: theme.sidebarMutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	statusBadge: {
-		fontSize: "11px",
+		fontSize: "16px",
 		fontWeight: 500,
 	},
 	shortcut: {
@@ -105,7 +105,7 @@ export const styles = stylex.create({
 		borderStyle: "solid",
 		borderColor: theme.sidebarBorder,
 		color: theme.sidebarMutedForeground,
-		fontSize: "10px",
+		fontSize: "16px",
 	},
 	main: {
 		display: "flex",
@@ -133,12 +133,12 @@ export const styles = stylex.create({
 		borderRadius: "999px",
 		backgroundColor: theme.muted,
 		color: theme.mutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	rightPanelHint: {
 		marginLeft: "auto",
 		color: theme.mutedForeground,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	timeline: {
 		display: "flex",
@@ -169,7 +169,7 @@ export const styles = stylex.create({
 		borderLeftStyle: "solid",
 		borderLeftColor: theme.border,
 		color: theme.mutedForeground,
-		fontSize: "12px",
+		fontSize: "16px",
 	},
 	assistantText: {
 		color: theme.text,
@@ -185,7 +185,7 @@ export const styles = stylex.create({
 		borderStyle: "solid",
 		borderColor: theme.border,
 		backgroundColor: theme.surfaceRaised,
-		fontSize: "12px",
+		fontSize: "16px",
 	},
 	toolName: {
 		fontWeight: 600,
@@ -198,7 +198,7 @@ export const styles = stylex.create({
 	},
 	toolState: {
 		color: theme.success,
-		fontSize: "11px",
+		fontSize: "16px",
 	},
 	diffRow: {
 		display: "flex",
@@ -209,7 +209,7 @@ export const styles = stylex.create({
 		borderStyle: "solid",
 		borderColor: theme.border,
 		backgroundColor: theme.surfaceRaised,
-		fontSize: "12px",
+		fontSize: "16px",
 	},
 	file: {
 		fontWeight: 600,
@@ -245,7 +245,7 @@ export const styles = stylex.create({
 		display: "flex",
 		alignItems: "center",
 		gap: "10px",
-		fontSize: "11px",
+		fontSize: "16px",
 		color: theme.mutedForeground,
 	},
 	modelPicker: {

@@ -10,7 +10,7 @@ export const styles = stylex.create({
 		backgroundColor: theme.canvas,
 		color: theme.text,
 		fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
-		fontSize: "13px",
+		fontSize: "16px",
 		lineHeight: "18px",
 		textAlign: "left",
 		padding: "16px 18px",
@@ -49,14 +49,14 @@ export const styles = stylex.create({
 	},
 	providerKind: {
 		color: theme.mutedForeground,
-		fontSize: "12px",
+		fontSize: "16px",
 	},
 	connected: {
 		padding: "2px 8px",
 		borderRadius: "999px",
 		color: theme.success,
 		backgroundColor: "rgba(5, 150, 105, 0.12)",
-		fontSize: "11px",
+		fontSize: "16px",
 		fontWeight: 600,
 	},
 	button: {
@@ -67,7 +67,7 @@ export const styles = stylex.create({
 		borderColor: theme.border,
 		backgroundColor: theme.toolbarControl,
 		color: theme.text,
-		fontSize: "12px",
+		fontSize: "16px",
 		fontWeight: 500,
 	},
 	buttonAccent: {
@@ -75,11 +75,11 @@ export const styles = stylex.create({
 		borderRadius: "6px",
 		backgroundColor: theme.accent,
 		color: theme.accentForeground,
-		fontSize: "12px",
+		fontSize: "16px",
 		fontWeight: 600,
 	},
 	footnote: {
 		color: theme.mutedForeground,
-		fontSize: "12px",
+		fontSize: "16px",
 	},
 });

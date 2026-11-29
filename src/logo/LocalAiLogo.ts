@@ -275,6 +275,12 @@ const RunLogoShader = Mount.makeStream("RunLogoShader", {}, (container: HTMLDivE
 					reportFallback();
 					return;
 				}
+				// On narrow viewports the padded bloom pass swallows the mesh and
+				// the render degenerates into fog; the poster is the accurate visual.
+				if (container.clientWidth < 560) {
+					reportFallback();
+					return;
+				}
 
 				const pointerController = createPointerController({
 					state: freshState,

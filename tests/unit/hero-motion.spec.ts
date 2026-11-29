@@ -16,8 +16,8 @@ test("hero copy and demo mount fully visible without entrance effects", () => {
 	]) {
 		expect(hero).not.toContain(token);
 	}
-	expect(hero).toContain('import { HeroDemo } from "@local-studio/demo-ui/hero"');
-	expect(hero).toContain('.id("product")');
+	// The software demo is removed for now; the hero mounts only the 3D logo.
+	expect(hero).not.toContain("demo-ui");
 });
 
 test("reload shows covered atmosphere and framed logo until the first GPU frame", () => {
