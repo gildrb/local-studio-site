@@ -3,6 +3,8 @@ import * as stylex from "@stylexjs/stylex";
 const lightScheme = "@media (prefers-color-scheme: light)";
 
 export const colors = stylex.defineVars({
+	ctaBorder: stylex.types.color({ default: "#ffffff" }),
+	ctaHoverVeil: stylex.types.color({ default: "rgba(255, 255, 255, 0.12)" }),
 	background: stylex.types.color({ default: "#000000", [lightScheme]: "#ffffff" }),
 	foreground: stylex.types.color({ default: "#f7f8f8", [lightScheme]: "#0a0a0a" }),
 	fine: stylex.types.color({ default: "#e8e8e8", [lightScheme]: "#404040" }),

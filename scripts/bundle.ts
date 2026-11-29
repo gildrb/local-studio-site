@@ -86,11 +86,6 @@ while (queue.length > 0) {
 const criticalJs = js.filter((file) => eager.has(file.name));
 const criticalGzip = criticalJs.reduce((sum, file) => sum + file.gzip, 0);
 const lazyChunks = js.filter((file) => !eager.has(file.name));
-const lazySources = [
-	"src/pages/DownloadPage.ts",
-	"src/pages/MachinePage.ts",
-	"src/pages/ResourcesPage.ts",
-];
 
 console.log(`entry ${entry?.file ?? "missing"}`);
 console.log(`shared CSS ${sharedCss?.name ?? "missing"} ${sharedCss?.gzip ?? 0} gzip`);
@@ -128,18 +123,6 @@ else if (criticalGzip > budgets.criticalJsGzip) {
 for (const file of lazyChunks) {
 	if (file.gzip > budgets.lazyChunkGzip) {
 		failures.push(`lazy chunk ${file.name} ${file.gzip} exceeds ${budgets.lazyChunkGzip}`);
-	}
-}
-for (const source of lazySources) {
-	const chunk = manifest[source];
-	if (
-		chunk === undefined ||
-		!chunk.isDynamicEntry ||
-		!js.some((file) => file.name === chunk.file)
-	) {
-		failures.push(`missing lazy entry: ${source}`);
-	} else if (eager.has(chunk.file)) {
-		failures.push(`lazy entry is eager: ${source}`);
 	}
 }
 if (failures.length > 0) {

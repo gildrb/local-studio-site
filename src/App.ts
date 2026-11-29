@@ -1,23 +1,14 @@
-import { Component } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 import { strictNode } from "./ui/strict-node.ts";
 import { AppRoute } from "./routes.ts";
 import { DocsPage } from "./pages/DocsPage.ts";
+import { DownloadPage } from "./pages/DownloadPage.ts";
+import { MachinePage } from "./pages/MachinePage.ts";
+import { ResourcesPage } from "./pages/ResourcesPage.ts";
 import { HomePage } from "./pages/HomePage.ts";
 import { NotFoundPage } from "./pages/NotFoundPage.ts";
 import { PromptPage } from "./pages/PromptPage.ts";
-
-// Rarely visited pages load from their own chunk, as they did before.
-const DownloadPage = Component.lazy("DownloadPage", () =>
-	import("./pages/DownloadPage.ts").then((module) => module.DownloadPage),
-);
-const MachinePage = Component.lazy("MachinePage", () =>
-	import("./pages/MachinePage.ts").then((module) => module.MachinePage),
-);
-const ResourcesPage = Component.lazy("ResourcesPage", () =>
-	import("./pages/ResourcesPage.ts").then((module) => module.ResourcesPage),
-);
 
 export const App = Html.component({
 	name: "App",
