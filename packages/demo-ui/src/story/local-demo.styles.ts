@@ -2,26 +2,6 @@ import * as stylex from "@stylexjs/stylex";
 import { theme } from "./native-theme.stylex.ts";
 
 export const styles = stylex.create({
-	page: {
-		display: "grid",
-		gap: "14px",
-		width: "100%",
-		height: "100%",
-		backgroundColor: theme.canvas,
-		color: theme.text,
-		fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
-		fontSize: "16px",
-		lineHeight: "18px",
-		textAlign: "left",
-		padding: "16px 18px",
-	},
-	pageTitle: {
-		fontSize: "17px",
-		fontWeight: 700,
-	},
-	pageSubtitle: {
-		color: theme.mutedForeground,
-	},
 	machineCard: {
 		display: "grid",
 		gap: "10px",
@@ -88,20 +68,5 @@ export const styles = stylex.create({
 	chartCaption: {
 		color: theme.mutedForeground,
 		fontSize: "16px",
-	},
-	actions: {
-		display: "flex",
-		gap: "8px",
-	},
-	button: {
-		padding: "4px 10px",
-		borderRadius: "6px",
-		borderWidth: "1px",
-		borderStyle: "solid",
-		borderColor: theme.border,
-		backgroundColor: theme.toolbarControl,
-		color: theme.text,
-		fontSize: "16px",
-		fontWeight: 500,
 	},
 });

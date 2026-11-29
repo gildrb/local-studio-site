@@ -1,6 +1,7 @@
 import { Html } from "@effect/ui/html";
 import { classes } from "../ui/sx.ts";
 import { demoStyles } from "../styles/demo-root.styles.ts";
+import { scene } from "./native-scenes.stylex.ts";
 import { styles } from "./local-demo.styles.ts";
 import { STORY_CROP } from "./demo-frame.ts";
 import { DemoShell } from "./demo-shell.ts";
@@ -23,10 +24,10 @@ export const LocalDemo = <M>(h: Html.H<M>) =>
 		props: { label: "Local fleet", scene: "local", crop: STORY_CROP },
 		slots: {
 			content: [
-				h.div.class(classes(demoStyles.reset, styles.page)).children(
-					h.h3.class(classes(demoStyles.reset, styles.pageTitle)).children("Settings → Local"),
+				h.div.class(classes(demoStyles.reset, scene.page)).children(
+					h.h3.class(classes(demoStyles.reset, scene.title)).children("Settings → Local"),
 					h.p
-						.class(classes(demoStyles.reset, styles.pageSubtitle))
+						.class(classes(demoStyles.reset, scene.subtitle))
 						.children(
 							"Per-machine dashboard through the controller: machines, loaded models, and the Local AI Registry.",
 						),
@@ -67,10 +68,11 @@ export const LocalDemo = <M>(h: Html.H<M>) =>
 								.class(classes(demoStyles.reset, styles.chartCaption))
 								.children("24-hour decode activity · a year of daily tokens below the fold"),
 							h.div
-								.class(classes(demoStyles.reset, styles.actions))
+								.class(classes(demoStyles.reset))
+								.style({ display: "flex", gap: "8px" })
 								.children(
-									h.span.class(classes(demoStyles.reset, styles.button)).children("Switch model…"),
-									h.span.class(classes(demoStyles.reset, styles.button)).children("Stop model…"),
+									h.span.class(classes(demoStyles.reset, scene.pill)).children("Switch model…"),
+									h.span.class(classes(demoStyles.reset, scene.pill)).children("Stop model…"),
 								),
 						),
 				),

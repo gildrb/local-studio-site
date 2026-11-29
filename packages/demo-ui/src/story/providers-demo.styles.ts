@@ -2,36 +2,6 @@ import * as stylex from "@stylexjs/stylex";
 import { theme } from "./native-theme.stylex.ts";
 
 export const styles = stylex.create({
-	page: {
-		display: "grid",
-		gap: "14px",
-		width: "100%",
-		height: "100%",
-		backgroundColor: theme.canvas,
-		color: theme.text,
-		fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
-		fontSize: "16px",
-		lineHeight: "18px",
-		textAlign: "left",
-		padding: "16px 18px",
-	},
-	pageTitle: {
-		fontSize: "17px",
-		fontWeight: 700,
-	},
-	pageSubtitle: {
-		color: theme.mutedForeground,
-	},
-	card: {
-		display: "grid",
-		gap: "10px",
-		padding: "12px 14px",
-		borderRadius: "10px",
-		borderWidth: "1px",
-		borderStyle: "solid",
-		borderColor: theme.border,
-		backgroundColor: theme.surface,
-	},
 	providerRow: {
 		display: "grid",
 		gridTemplateColumns: "minmax(0, 1fr) auto",
@@ -58,28 +28,5 @@ export const styles = stylex.create({
 		backgroundColor: "rgba(5, 150, 105, 0.12)",
 		fontSize: "16px",
 		fontWeight: 600,
-	},
-	button: {
-		padding: "4px 10px",
-		borderRadius: "6px",
-		borderWidth: "1px",
-		borderStyle: "solid",
-		borderColor: theme.border,
-		backgroundColor: theme.toolbarControl,
-		color: theme.text,
-		fontSize: "16px",
-		fontWeight: 500,
-	},
-	buttonAccent: {
-		padding: "4px 10px",
-		borderRadius: "6px",
-		backgroundColor: theme.accent,
-		color: theme.accentForeground,
-		fontSize: "16px",
-		fontWeight: 600,
-	},
-	footnote: {
-		color: theme.mutedForeground,
-		fontSize: "16px",
 	},
 });
