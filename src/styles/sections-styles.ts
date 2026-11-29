@@ -26,9 +26,12 @@ export const styles = stylex.create({
 		overflowX: "clip",
 		overflowY: "visible",
 		isolation: "isolate",
+		// The 3D render is absolutely positioned at the same offset from the
+		// navbar as the sponsor strip sits below it, so the rhythm is symmetric.
+		minHeight: "calc(clamp(48px, 7svh, 88px) * 2 + clamp(680px, 54vw, 880px) / 1.52 + 200px)",
 		paddingBottom: {
-			default: "40px",
-			"@media (max-width: 900px)": "28px",
+			default: "clamp(48px, 7svh, 88px)",
+			"@media (max-width: 900px)": "48px",
 		},
 	},
 	heroBackdrop: {
