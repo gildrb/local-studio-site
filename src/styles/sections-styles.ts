@@ -26,12 +26,16 @@ export const styles = stylex.create({
 		overflowX: "clip",
 		overflowY: "visible",
 		isolation: "isolate",
-		// The 3D render is absolutely positioned at the same offset from the
-		// navbar as the sponsor strip sits below it, so the rhythm is symmetric.
-		minHeight: "calc(clamp(48px, 7svh, 88px) * 2 + clamp(680px, 54vw, 880px) / 1.52 + 200px)",
+		// The 3D render sits `desktopNavHeight` below the navbar; the hero ends
+		// the same distance below the render, so both gaps are equal. The
+		// render's height is its width divided by the container aspect (1.52).
+		minHeight: {
+			default: "calc(clamp(72px, 11svh, 120px) * 2 + clamp(720px, 58vw, 940px) / 1.52)",
+			"@media (max-width: 900px)": "calc(48px + min(96vw, 620px) / 1.52)",
+		},
 		paddingBottom: {
-			default: "clamp(48px, 7svh, 88px)",
-			"@media (max-width: 900px)": "48px",
+			default: "0px",
+			"@media (max-width: 900px)": "0px",
 		},
 	},
 	heroBackdrop: {
