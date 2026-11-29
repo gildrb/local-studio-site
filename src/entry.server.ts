@@ -15,8 +15,10 @@ const renderPage = (url: string) =>
 	);
 
 // Every app route renders per request in dev and prerenders in a build.
-export default HttpRouter.addAll(
-	routePaths.map((path) => HttpRouter.route("GET", path, renderPage(path))),
-);
+export default HttpRouter.addAll([
+	...routePaths.map((path) => HttpRouter.route("GET", path, renderPage(path))),
+	// Unknown paths render the app's own NotFound page.
+	HttpRouter.route("GET", "/*", renderPage("/nope")),
+]);
 
 export const prerender = ["/", "/docs", "/setup", "/download", "/overview", "/machine"];

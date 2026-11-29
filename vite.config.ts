@@ -27,8 +27,10 @@ export default defineConfig(({ command }) => ({
 					unstable_moduleResolution: { type: "commonJS", rootDir: root },
 				}),
 				wgslVitePlugin(),
-				sitePlugin(),
+				// htmlServer first: its SSR middleware must run before the site
+				// plugin's 404 fallback in the post-middleware phase.
 				htmlServer({ entry: "/src/entry.server.ts", origin: "https://localstudio.ai" }),
+				sitePlugin(),
 			];
 		}) ?? [],
 	server: { host: "127.0.0.1", port: 5173 },
